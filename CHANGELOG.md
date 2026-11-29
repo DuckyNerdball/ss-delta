@@ -23,10 +23,14 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
   by hash from `ss-delta/textures/import/<title ID>/` (press **F9** to reload
   the import folder live), and `[debug] export_textures` (`off`, `png`, `dds`)
   dumps game textures to `ss-delta/textures/export/<title ID>/`.
-* **Asian region (`PCSD00079`) frontend support**
-  ([Vita3K#10](https://github.com/vita-recomps/Vita3K/pull/10), contributed by
-  Lionsre): adds `PCSD00079` title, save, and DLC recognition along with Asian
-  language options in the `ss-delta` frontend.
+* **Asia (`PCSD00079`) support** builds and runs update 1.30 with
+  Traditional Chinese, Simplified Chinese and Korean text, Japanese
+  voices by default, and the optional English Voice-over Pack.
+  Thanks to Lionsre for [#43](https://github.com/vita-recomps/ss-delta/pull/43),
+  [Vita3K#10](https://github.com/vita-recomps/Vita3K/pull/10) and
+  [vita-recomp-kit#3](https://github.com/vita-recomps/vita-recomp-kit/pull/3),
+  and to arcforce233 for the dump and testing offer in
+  [#37](https://github.com/vita-recomps/ss-delta/issues/37).
 
 ### Fixed
 

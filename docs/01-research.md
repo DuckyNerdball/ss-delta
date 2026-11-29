@@ -166,6 +166,65 @@ addresses), against the US ones:
 * The EU game boots in `ss-delta.exe` on the JIT and on native code (see
   02-baseline).
 
+### AS version (PCSD00079 1.30)
+
+The Asian NoNpDrm dump has base version 1.00 and update 1.30. Its
+content ID is `HP9000-PCSD00079_00-SOULSACDELTAAS00`. The update's
+SFO has `c_date=20140728`; its eboot has build stamp
+`Jul 28 2014 20:15:58` and module NID `0xAE2CCD8C`. The US/EU
+builds are dated 20140729 and share NID `0xD66AEBF4`.
+
+| Installed eboot | Bytes | SHA-256 |
+|---|---:|---|
+| NoNpDrm 1.30 | 6,999,072 | `3e326586642236500b0f87aecc6a53f5ffed1457bf471cf5c91f7428c7145542` |
+| NoNpDrm 1.00 | 6,798,368 | `0f9c203ff9c72079507dbe4cdd9fbf1b28473366d0870b449666d9a7afc3691d` |
+| Legacy Vita3K FSELF, 1.30 | 13,543,649 | `2f097eb945124005f9f83dfa627637b183f1af03f1a0644b40f98cdc9adecf64` |
+
+The 1.00 hash is from an install of only the base app. The FSELF was
+reconstructed from the retail SELF header and decrypted ELF with the
+pre-`57202418` layout described below. The same reconstruction reproduced
+the known US FSELF hash byte for byte.
+
+* The eboot needs its own recompiled module. Its code hash is
+  `43fdc1c484b060be` vs. `f6f20671281686e3` for US/EU. The early code
+  through `0x816b47b8` retains the override sites. All 12 overrides
+  applied from `overrides/eboot.json`, with zero fallback functions.
+* The comparison found 11 changed functions around
+  `0x816b4689`–`0x816c1ec3`. Subsequent code moves down by `0x68`
+  bytes, then `0x60` after `0x81a1b0e0`. Segment 0 is `0xc92b1c`
+  bytes, `0x80` smaller than US/EU. Segment 1 remains `0x51fd8`
+  bytes on disk and `0x188f0c` bytes in memory, with the same
+  static data/BSS layout and all 13 globals the frontend uses at the
+  same addresses. The live save's Life/Magic fields move by `+0x38`
+  to offsets `0x17cf10` and `0x17cf12` from `*0x81c98618`.
+  The on-disk save fields and the live Lacrima offset (`0x8c`) are
+  unchanged. The Max levels cheat selects the live layout by eboot NID.
+* Six class addresses in read-only data moved down by `0x80` bytes.
+  The frontend checks both values for each class.
+
+| Class | US/EU | AS |
+|---|---|---|
+| Intro controller | `0x81c5ede0` | `0x81c5ed60` |
+| Intro logo | `0x81c5ee14` | `0x81c5ed94` |
+| Buff string | `0x81c5abbc` | `0x81c5ab3c` |
+| Quest | `0x81c7a40c` | `0x81c7a38c` |
+| Player | `0x81c61f6c` | `0x81c61eec` |
+| Memory Clod task | `0x81c5d004` | `0x81c5cf84` |
+
+* None of the ten modules dumped from this NoNpDrm install has
+  `R_ARM_NONE` relocations. The shared kit also accepts that no-op
+  relocation for dumps that contain it.
+* Japanese voices ship in `voice_jp` and `voice_patchv_jp`. The
+  English Voice-over Pack (`HP9000-PCSD00079_00-SSS000CVN0000001`) supplies
+  `voice_ue.pfs`, `voice_ue.pk` and `voice_ue.pkh`.
+* Traditional Chinese, Simplified Chinese and Korean are selectable.
+  Other system languages fall back to Traditional Chinese. The
+  `tw`, `cn`, `kr`, `jp` and font button atlases match the existing
+  `button_atlases.inc`. The only hash difference is in the base archive's
+  Brazilian Portuguese `com_001_005`, which the Asia game does not select.
+  The save icon
+  `app0:/resource/data/icon/tw/icon_G_tw.png` is present in the dump.
+
 ### Dumps decrypted by an older Vita3K [local, 2026-11-22; GitHub issue #9]
 
 Until upstream commit `57202418` (Dec 2024, "packages: Implement decrypt

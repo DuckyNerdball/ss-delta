@@ -1,4 +1,4 @@
-ss-delta: Soul Sacrifice Delta (US PCSA00152 or EU PCSF00532, 1.30) on macOS
+ss-delta: Soul Sacrifice Delta 1.30 (US PCSA00152, EU PCSF00532, AS PCSD00079) on macOS
 (13.3 or newer, Apple Silicon).
 
 "Soul Sacrifice Delta.app" in this folder is the game: double-click it, or
@@ -36,8 +36,10 @@ Saves already on the device stay. The APK also builds the game on the device
 itself from your dump, with no PC: install it there and start it (Android in
 https://github.com/vita-recomps/ss-delta/blob/main/docs/INSTALLING.md).
 
-The US and EU games are the same build: either one runs. When both are
-installed, the US one does; --title-id PCSF00532 starts the EU one.
+US and EU share the recompiled modules. Asia needs its own recompiled eboot,
+so keep it in a separate installation. The frontend picks the first installed
+title in US, EU, Asia order. To select EU, pass --title-id PCSF00532. To
+select Asia, pass --title-id PCSD00079.
 
 Settings: press F1, or hold Select (the View button) on a gamepad for a
 second, to open the settings menu over the paused game (Up/Down choose,
@@ -87,8 +89,9 @@ Language: the game has no language option of its own; it uses the console's
 language, which the game sets from Language on the menu's Game page
 ([game] language in ss-delta.ini; takes effect at the next start). The US
 game has English, French, Spanish and Portuguese (Brazil), the EU game
-English, French, Spanish, German and Italian; a language the installed game
-lacks gives English.
+English, French, Spanish, German and Italian, and the Asia game Traditional
+Chinese, Simplified Chinese and Korean. Other choices fall back to English
+on US/EU or Traditional Chinese on Asia.
 
 Button prompts: Xbox, Nintendo or keyboard labels in place of the PlayStation
 symbols, from Button prompts on the menu's Game page ([game] button_labels =
@@ -126,16 +129,17 @@ made from your own copy of that game (INSTALLING on the project's page).
 Sortiara, who fights beside you in the early story, can join your allies:
 [game] sortiara_ally = true (off by default). The game keeps her once it saves.
 
-The Japanese Voice-over Pack is a separate add-on (the one for your
-version, US or EU). If you have it (a decrypted folder or .zip, or its .pkg
-with its work.bin or .rif beside it), add it without building again:
+US and EU take the Japanese Voice-over Pack. Asia includes Japanese voices
+and takes the English Voice-over Pack. You can add your region's pack (a
+decrypted folder or .zip, or its .pkg with its work.bin or .rif beside it)
+without building again:
   "Soul Sacrifice Delta.app/Contents/MacOS/ss-delta" --dump "<the pack>"
 or with --install, the add-on alone in the importer. In the game: Options,
-Lang/Sub Settings, Voice Language, Japanese.
+Lang/Sub Settings, Voice Language, Japanese (US/EU) or English (Asia).
 
 Mods made for rePatch, such as the Undub patch (Japanese voices from the
-start), are added the same way: unpack its .7z and give the folder that
-holds rePatch (or a .zip of it), for the US or the EU game alike. The mod
+start on US/EU), are added the same way: unpack the .7z and give the folder
+that holds rePatch (or a .zip of it). The mod
 is kept in fs/ux0/rePatch, the game's files stay as they are; Mods
 (rePatch) on the menu's Game page ([game] repatch) turns it off. A
 packaged mod (a .zip with an ss-delta-mod.json in it, such as the original
@@ -144,8 +148,8 @@ it is merged with the Undub instead of replacing it, in either order.
 "Soul Sacrifice Delta.app/Contents/MacOS/ss-delta" --remove-mod <id> takes
 one out again.
 
-Saves are in the Vita file system (ux0/user/00/savedata/PCSA00152, or
-PCSF00532 for the EU game). To use a save from a Vita (decrypted, e.g. with
+Saves are in ux0/user/00/savedata under your title ID (PCSA00152, PCSF00532
+or PCSD00079). To use a save from a Vita (decrypted, e.g. with
 VitaShell or Apollo), or from the Windows or Linux port, run in Terminal, in
 this folder:
   "Soul Sacrifice Delta.app/Contents/MacOS/ss-delta" --import-save <folder or .zip> [--slot 2]

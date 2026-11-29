@@ -76,7 +76,7 @@ This is an ss-delta packaged mod: add this .zip as it is, without unpacking it.
   * Windows, Linux, macOS: start the game with --install and add it in the importer, or run
     ss-delta --install-content "{ZIP_NAME}"
   * Android: long-press the app's icon > Add an add-on, and pick the .zip.
-It works with the US and the EU game, and with the Undub patch installed before or after it.
+It works with the US, EU and AS games, and with the Undub patch installed before or after it.
 
 In the game: Portraiture > Appearance > Raiments: Top, marked NEW (Add-ons (DLC) must be on).
 Wear one as both top and bottom (Triangle, "Match with Above", in the bottom list).
@@ -180,7 +180,7 @@ def delta_title(fs, title):
     if not installed:
         sys.exit(f'no Soul Sacrifice Delta 1.30 ({", ".join(DELTA_TITLES)}) installed in {fs}')
     if len(installed) > 1:
-        sys.exit(f'both {" and ".join(installed)} are installed in {fs}: pick one with --title')
+        sys.exit(f'multiple regions are installed in {fs} ({", ".join(installed)}): pick one with --title')
     return installed[0]
 
 

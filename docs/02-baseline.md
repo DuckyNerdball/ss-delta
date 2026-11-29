@@ -2275,3 +2275,51 @@ In later scratch runs on the same console, Windows logged two new
 finished. The gameplay check at 30 fps produced no new watchdog report.
 The timing points to shutdown as a possible trigger. The event records
 do not identify the GPU command that stalled.
+
+## Asia 1.30 (PCSD00079)
+
+Verified on Windows with an isolated NoNpDrm install, both firmware PUPs,
+and the English Voice-over Pack. The [binary comparison](01-research.md#as-version-pcsd00079-130)
+records the hashes and class addresses.
+
+* PC and Android setup checks accepted the retail 1.30 executable and
+  the reconstructed legacy Vita3K FSELF. Both checks rejected the
+  base-only install with the specific message that its 1.30 update was
+  missing.
+* PC setup installed the base, update and voice pack and dumped all ten
+  modules. Recompilation reported zero fallback functions across all ten.
+  The eboot reported 33,961 recompiled functions, 12 overrides and code
+  hash `43fdc1c484b060be`. The local MSVC debug-information probe failed,
+  so the scratch package was completed with the release Zig toolchain
+  and contained all ten DLLs.
+* The journal displayed Traditional Chinese, Simplified Chinese and
+  Korean. The English setting displayed Traditional Chinese. The
+  existing atlases redrew Xbox prompts in the prison hub and keyboard
+  prompts from `com_001_005` and `com_001_000` in a quest.
+* A save imported into `savedata/PCSD00079` exported byte-for-byte and
+  loaded into the prison hub. The slot metadata pointed to
+  `app0:/resource/data/icon/tw/icon_G_tw.png`. With both save cheats
+  enabled, an Asia save loaded from its primary file and reached the
+  hub with 9,999,999 Lacrima and Life/Magic 99/99. Max levels uses the
+  Asia offsets and waits for the game to clear the save image checksum.
+* English was available in Lang/Sub Settings with the add-on installed.
+  Librom dialogue read from the base game's `voice_jp.pk` with the
+  default voices and from the add-on's `voice_ue.pk` with English selected.
+* Add-ons updated `system.bin` and granted the 41 standard gifts and
+  five Blank Page slots. Sacrifice memory logged one Memory Clod taken
+  as spent and saved the new pact page. Sortiara joined the allies.
+  The packaged Original Raiments merged with Spirits' offerings and the
+  game granted ARKS Armor and Dragonslayer. Each of the 20 Spirits' offerings had
+  a localized name in the three Asia language tables, including
+  Falconfeather (`601800`).
+* NativeCPU skipped all four Asia boot logos and entered Stage Select
+  quest `q_e0101` (ST03A) with a 60 fps target, the patched loading
+  path, and zero native-to-JIT calls at shutdown. The quest and player
+  objects had the Asia vtables. The health and offering cheats restored
+  the scratch player's HP from 300 to 1,000 and offering uses from 3
+  to 15. The one-hit-kill factor was set, invincibility enabled, and
+  Lasting offerings reported patching 38 self-buffs.
+* The same frontend skipped all five US boot logos, granted add-ons
+  and ran ST03A on the existing US AOT modules. The Western quest and
+  player vtables still matched and the same health, offering-use and
+  one-hit-kill checks passed.

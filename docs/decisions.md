@@ -771,6 +771,13 @@ the data different (01-research, "EU version").
 **Rejected:** a second executable or `game.json` per region. It would
 double the build, the release and the docs for a binary that is the same.
 
+**Update (2026-11-29):** The same executable and `overrides/eboot.json`
+also support Asia (`PCSD00079`). The frontend accepts either game's
+class addresses where the Asia build's read-only data moved by 0x80.
+Max levels selects the live save layout from the loaded eboot's NID.
+Asia has a distinct recompiled `eboot`. Use a separate install for Asia
+when keeping a US/EU build.
+
 
 ## D20 — Linux: a native build of the same frontend; the setup compiles with zig (accepted, 2026-11-17)
 

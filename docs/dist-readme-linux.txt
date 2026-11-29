@@ -1,4 +1,4 @@
-ss-delta: Soul Sacrifice Delta (US PCSA00152 or EU PCSF00532, 1.30) on Linux
+ss-delta: Soul Sacrifice Delta 1.30 (US PCSA00152, EU PCSF00532, AS PCSD00079) on Linux
 (x86-64; Steam Deck).
 
 Start ss-delta.x86_64 (from a file manager, or ./ss-delta.x86_64 in a
@@ -32,9 +32,10 @@ Saves already on the device stay. The APK also builds the game on the device
 itself from your dump, with no PC: install it there and start it (Android in
 https://github.com/vita-recomps/ss-delta/blob/main/docs/INSTALLING.md).
 
-The US and EU games are the same build: either one runs. When both are
-installed, the US one does; ./ss-delta.x86_64 --title-id PCSF00532 starts the
-EU one.
+US and EU share the recompiled modules. Asia needs its own recompiled eboot,
+so keep it in a separate installation. The frontend picks the first installed
+title in US, EU, Asia order. To select EU, pass --title-id PCSF00532. To
+select Asia, pass --title-id PCSD00079.
 
 Steam Deck: the importer adds the game to Steam as a non-Steam game (its "Add
 the game to Steam" box; Steam must be running), so it starts from Game Mode. If
@@ -86,8 +87,9 @@ Language: the game has no language option of its own; it uses the console's
 language, which ss-delta.x86_64 sets from Language on the menu's Game page
 ([game] language in ss-delta.ini; takes effect at the next start). The US
 game has English, French, Spanish and Portuguese (Brazil), the EU game
-English, French, Spanish, German and Italian; a language the installed game
-lacks gives English.
+English, French, Spanish, German and Italian, and the Asia game Traditional
+Chinese, Simplified Chinese and Korean. Other choices fall back to English
+on US/EU or Traditional Chinese on Asia.
 
 Button prompts: Xbox, Nintendo or keyboard labels in place of the PlayStation
 symbols, from Button prompts on the menu's Game page ([game] button_labels =
@@ -125,16 +127,17 @@ made from your own copy of that game (INSTALLING on the project's page).
 Sortiara, who fights beside you in the early story, can join your allies:
 [game] sortiara_ally = true (off by default). The game keeps her once it saves.
 
-The Japanese Voice-over Pack is a separate add-on (the one for your
-version, US or EU). If you have it (a decrypted folder or .zip, or its .pkg
-with its work.bin or .rif beside it), add it without building again:
+US and EU take the Japanese Voice-over Pack. Asia includes Japanese voices
+and takes the English Voice-over Pack. You can add your region's pack (a
+decrypted folder or .zip, or its .pkg with its work.bin or .rif beside it)
+without building again:
   ./ss-delta.x86_64 --dump "<the pack>"
 or with ./ss-delta.x86_64 --install, the add-on alone in the importer. In
-the game: Options, Lang/Sub Settings, Voice Language, Japanese.
+the game: Options, Lang/Sub Settings, Voice Language, Japanese (US/EU) or English (Asia).
 
 Mods made for rePatch, such as the Undub patch (Japanese voices from the
-start), are added the same way: unpack its .7z and give the folder that
-holds rePatch (or a .zip of it), for the US or the EU game alike. The mod
+start on US/EU), are added the same way: unpack the .7z and give the folder
+that holds rePatch (or a .zip of it). The mod
 is kept in fs/ux0/rePatch, the game's files stay as they are; Mods
 (rePatch) on the menu's Game page ([game] repatch) turns it off. A
 packaged mod (a .zip with an ss-delta-mod.json in it, such as the original
@@ -142,8 +145,8 @@ game's raiments) is added the same way, as it is, without unpacking it:
 it is merged with the Undub instead of replacing it, in either order.
 ./ss-delta.x86_64 --remove-mod <id> takes one out again.
 
-Saves are in the Vita file system (ux0/user/00/savedata/PCSA00152, or
-PCSF00532 for the EU game). To use a save from a Vita (decrypted, e.g. with
+Saves are in ux0/user/00/savedata under your title ID (PCSA00152, PCSF00532
+or PCSD00079). To use a save from a Vita (decrypted, e.g. with
 VitaShell or Apollo), or from the Windows port, run
   ./ss-delta.x86_64 --import-save <folder or .zip> [--slot 2]
 The game has three save slots (default 1); the save folder as it was is kept

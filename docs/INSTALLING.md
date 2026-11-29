@@ -34,12 +34,13 @@ game on your computer or device from **your own dump** of it.
 | Disk space | about 4 GB for the game's folder, and up to 2 GB more while it builds |
 | Internet | the first start downloads the PS Vita firmware from Sony (the compiler comes with the release), unless you kept it ([offline](#without-internet)) |
 
-**Your own copy of the game, at update 1.30**, either version:
+**Your own copy of the game, at update 1.30**:
 
 | Version | Title ID |
 |---|---|
 | US | PCSA00152 |
 | EU | PCSF00532 |
+| Asia (AS) | PCSD00079 |
 
 Any of these forms works:
 
@@ -61,10 +62,11 @@ invalid"). Make a NoNpDrm dump:
 1. Install the NoNpDrm plugin and start the game once. It writes a
    licence that works anywhere:
    `ux0:nonpdrm/license/app/PCSA00152/6488b73b912a753a492e2714e9b38bc7.rif`
-   (`PCSF00532` for EU).
+   (use `PCSF00532` for EU or `PCSD00079` for Asia).
 2. Copy `ux0:app/PCSA00152`, `ux0:patch/PCSA00152` (the 1.30 update) and
    `ux0:nonpdrm/license` into one folder on the PC, as `app/PCSA00152`,
-   `patch/PCSA00152` and `license/`. Copy them as they are, not with
+   `patch/PCSA00152` and `license/`. Use the title ID from the table
+   above for your region. Copy them as they are, not with
    VitaShell's "Open decrypted".
 3. Give that folder as the **Game**. Instead of copying `license/`, the
    `.rif` can also be given as its **Licence**.
@@ -75,27 +77,31 @@ Add-ons from the Vita need their NoNpDrm licences too
 The add-ons' content (raiments, hoods, additional pacts) is part of update
 1.30; ss-delta unlocks it.
 
-The **Japanese Voice-over Pack** is a separate add-on. If you have it, add
-it as an add-on in the importer: the pack for your version
-(`UP9000-PCSA00152_00-SSS000CVN0000001` for US,
-`EP9000-PCSF00532_00-SSS000CVN0000001` for EU; the other region's pack
-installs for the other version's title and isn't used), as a decrypted
-dump (a NoNpDrm folder or `.zip`, with its licence as
+Use your region's voice pack in the importer's **Add-ons** row. Asia
+includes Japanese voices, and US/EU include English voices.
+
+| Region | Optional voice pack | Content ID |
+|---|---|---|
+| US | Japanese Voice-over Pack | `UP9000-PCSA00152_00-SSS000CVN0000001` |
+| EU | Japanese Voice-over Pack | `EP9000-PCSF00532_00-SSS000CVN0000001` |
+| Asia | English Voice-over Pack | `HP9000-PCSD00079_00-SSS000CVN0000001` |
+
+Add it as a decrypted dump (a NoNpDrm folder or `.zip`, with its licence as
 `sce_sys/package/work.bin` or in `license/addcont/...`) or as its `.pkg`
 with its licence (a `work.bin` or `.rif` beside the `.pkg` is found by
 itself). Then choose it in the game: Options → Lang/Sub Settings → Voice
-Language → Japanese.
+Language → Japanese (US/EU) or English (Asia).
 
 [MODS](MODS.md) is a short step-by-step guide to adding mods.
 
 **Mods made for rePatch**, such as the
 [Undub patch](https://archive.org/details/soul_sacrifice_delta_undub_patch)
-(Japanese voices from the very start, also without the pack), are added
+(Japanese voices from the very start on US/EU), are added
 the same way, as an add-on. Unpack the `.7z` and give its folder (the one
 that holds `rePatch`), or a `.zip` of it. ss-delta keeps the mod beside the
 game, in `fs/ux0/rePatch/`, so the game's own files stay as they are. A
-mod made for one region (the undub's `PCSA00152` folder) also works with
-the other region's game, with no renaming. **Mods (rePatch)** on the
+mod made for another region can be installed under your title ID
+automatically. **Mods (rePatch)** on the
 settings menu's Game page (`[game] repatch` in `ss-delta.ini`) turns them
 off. To remove a mod, delete its folder in `fs/ux0/rePatch/`.
 
@@ -120,7 +126,7 @@ need Python 3 and two scripts from this repository's
 folder, `og-raiments.py` and `lspk.py`, side by side:
 
 ```
-python og-raiments.py --original "<the original game>" --vita-fs "<ss-delta>/fs" --exe "<ss-delta>/ss-delta.exe"
+python -I og-raiments.py --original "<the original game>" --vita-fs "<ss-delta>/fs" --exe "<ss-delta>/ss-delta.exe"
 ```
 
 It reads the raiments' models from your copy of the original, makes the
@@ -133,7 +139,9 @@ Wear one as both top and bottom (△ "Match with Above" in the bottom
 list); with another bottom, that bottom covers its legs. The
 [gallery](GALLERY.md#from-the-original-game-mod) shows both.
 
-* It works with the Undub installed before or after it.
+* It works with all three regions and with the Undub installed before or
+  after it. Use `--title PCSD00079` to select Asia when several regions
+  are installed.
 * `ss-delta --remove-mod og-raiments` (or `og-raiments.py --remove`)
   takes it out again. Put on another raiment first: a save that wears one
   of the two shows no body without the mod until you choose another
@@ -367,9 +375,9 @@ the main settings of `ss-delta.ini` on the game's page, and back up the
 saves. After an update it builds the game again from the same dump; when
 it runs the setup again with nothing new (the same release and dump), the
 setup says "Already built" at once. Its
-setup also takes the Japanese Voice-over Pack and a rePatch mod such as
-the Undub patch (both optional, on its Add-ons step); adding one later
-installs only that.
+setup also takes your region's optional voice pack and rePatch mods such
+as the Undub patch in the Add-ons step. Adding one later installs only
+that add-on.
 
 ## Playing
 
@@ -415,10 +423,16 @@ installs only that.
   Play they change only your own sorcerer.
 * **Language:** Language on the settings menu's Game page. The US game has
   English, French, Spanish and Portuguese (Brazil), the EU game English,
-  French, Spanish, German and Italian.
+  French, Spanish, German and Italian, and the Asia game Traditional
+  Chinese, Simplified Chinese and Korean. Text falls back to Traditional
+  Chinese on Asia and English on US/EU.
 * **Screenshots:** F12, into `ss-delta/screenshots`.
-* **Both versions installed:** the US one starts; `--title-id PCSF00532`
-  starts the EU one.
+* **Multiple regions:** by default the frontend picks the first installed
+  title in US, EU, Asia order. Use `--title-id PCSF00532` for EU or
+  `--title-id PCSD00079` for Asia. US and EU share their recompiled
+  modules. Asia needs its own recompiled `eboot`. On desktop, keep
+  separate ss-delta folders for Asia and US/EU. On Android, build the
+  app from one region per install.
 
 ### Controls
 
@@ -533,7 +547,8 @@ The bindings can also be changed by hand: close the game and edit
 ## Saves
 
 Saves are in the game's folder, in the Vita file system:
-`fs/ux0/user/00/savedata/PCSA00152` (`PCSF00532` for the EU game). The game
+`fs/ux0/user/00/savedata/PCSA00152` (or `savedata/PCSF00532` for EU and
+`savedata/PCSD00079` for Asia). The game
 has three save slots.
 
 To use a save from a Vita (decrypted, for example with VitaShell or Apollo),
@@ -639,7 +654,8 @@ To move to a newer release, unpack it over your game's folder (replace the
 files), then start the game with `--install` and build again from the same
 dump: saves and settings are kept. Coming from a release before 0.3.0 (a
 separate setup and playable folder): build the new release, then copy the
-old folder's `fs/ux0/user/00/savedata/PCSA00152` (or `PCSF00532`) and
+old folder's `fs/ux0/user/00/savedata/PCSA00152` (or `PCSF00532` for EU
+or `PCSD00079` for Asia) and
 `ss-delta.ini` into the new one.
 
 ## Uninstalling

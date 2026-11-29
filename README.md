@@ -34,8 +34,8 @@
 
 ## About
 
-ss-delta runs **Soul Sacrifice Delta** (PS Vita, US PCSA00152 or EU
-PCSF00532, v1.30) natively. The game's code, and the firmware modules it
+ss-delta runs **Soul Sacrifice Delta** (PS Vita, US PCSA00152, EU PCSF00532,
+or Asia PCSD00079, v1.30) natively. The game's code, and the firmware modules it
 loads, are recompiled ahead of time to C++ and run natively inside a fork of
 Vita3K, which supplies the rest of the console.
 
@@ -104,8 +104,8 @@ Compared with running the game in Vita3K:
 * **The game's languages:** English, French, Spanish and Portuguese (Brazil)
   in the US game, English, French, Spanish, German and Italian in the EU
   one (Language in the settings menu).
-* **Japanese voices:** the Japanese Voice-over Pack add-on, and rePatch
-  mods such as the Undub patch, installed beside the game.
+* **Voice packs:** the Japanese Voice-over Pack and Undub patch for US/EU,
+  and the English Voice-over Pack for Asia, which includes Japanese voices.
 * **Mods:** rePatch mods and packaged mods such as
   [The Original Raiments](https://www.moddb.com/mods/the-original-raiments-arks-armor-dragonslayer)
   (ModDB), added in seconds ([how to install mods](docs/MODS.md)).

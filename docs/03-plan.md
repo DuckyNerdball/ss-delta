@@ -831,6 +831,21 @@ built without the JIT.
 
 **Exit:** an EU dump installs and plays like a US one.
 
+## Asia version (PCSD00079)
+
+[D19](decisions.md), [binary comparison](01-research.md#as-version-pcsd00079-130),
+and [verification](02-baseline.md#asia-130-pcsd00079).
+
+* ☑ The frontend and launcher recognize the Asia title, save path and text
+  languages. The frontend checks the read-only class addresses for both
+  eboot layouts.
+* ☑ PC setup and the Android version check recognize the retail and legacy
+  Vita3K 1.30 files and diagnose a missing update on 1.00.
+* ☑ The English Voice-over Pack installs under the Asia title. Spirits'
+  offerings and The Original Raiments merge under the same title.
+* ☑ A fresh Windows install produced all ten native DLLs and ran ST03A
+  on NativeCPU. The shared frontend also passed the US quest regression.
+
 ## Phase 11 — Linux, targeting the Steam Deck (L) ◐
 
 The owner asked for it on 2026-11-17. Research:

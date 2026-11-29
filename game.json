@@ -1,5 +1,5 @@
 {
-  "_comment": "Read by third_party/recomp/tools (install-game.py, make-dist.py; see gameproject.py). PCSF00532 (EU) is the same build as PCSA00152 (US): identical code, the same recompiled modules (docs/01-research.md, EU version). The modules are recompiled at their load addresses; adhoc_matching loads only in Ad Hoc Play and is recompiled for the address it takes there (D15).",
+  "_comment": "Read by third_party/recomp/tools (see gameproject.py). PCSA00152 (US) and PCSF00532 (EU) share 1.30 code. PCSD00079 (AS) has its own 1.30 eboot and uses the same instruction overrides (docs/01-research.md). Modules are recompiled at their load addresses. adhoc_matching loads only in Ad Hoc Play and is recompiled for the address it takes there (D15).",
   "id": "ss-delta",
   "name": "Soul Sacrifice Delta",
   "title_id": "PCSA00152",
@@ -9,10 +9,12 @@
     "a1055b12371c4fa7cb2f153d19729ccfae577de582d0cf9e731be83805d27197": "1.30 (EU)",
     "b194d16907ce9ff0323155fff7d8bb76394f40298b04ac91d2d54b841a078189": "1.30 (US, decrypted by Vita3K)",
     "1730d04bf05e36d04875a8a6d3a24dcfe00ffda54dd362cc91578f42c4248a28": "1.30 (EU, decrypted by Vita3K)",
-    "b50fd6030ef245d8e57bda1d8cad0e6017572b1f1ff093a984cedb5da9477827": "1.30 (AS, decrypted FSELF)"
+    "3e326586642236500b0f87aecc6a53f5ffed1457bf471cf5c91f7428c7145542": "1.30 (AS)",
+    "2f097eb945124005f9f83dfa627637b183f1af03f1a0644b40f98cdc9adecf64": "1.30 (AS, decrypted by Vita3K)"
   },
   "eboot_sha256_other": {
-    "339fb27bf34794adac8eaad6eab18bcd25603dee598acfec9332834e3bf8a870": "1.00 (US)"
+    "339fb27bf34794adac8eaad6eab18bcd25603dee598acfec9332834e3bf8a870": "1.00 (US)",
+    "0f9c203ff9c72079507dbe4cdd9fbf1b28473366d0870b449666d9a7afc3691d": "1.00 (AS)"
   },
   "modules": {
     "eboot": "eboot",

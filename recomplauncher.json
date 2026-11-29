@@ -15,7 +15,7 @@
     },
     {
       "id": "voice",
-      "label": "Optional: the Japanese Voice-over Pack add-on for your version (US: UP9000-PCSA00152_00-SSS000CVN0000001, EU: EP9000-PCSF00532_00-SSS000CVN0000001): its decrypted folder or .zip, or its .pkg with its work.bin or .rif beside it. In the game: Options, Lang/Sub Settings, Voice Language.",
+      "label": "Optional voice pack. Add its decrypted folder or .zip, or its .pkg with its work.bin or .rif beside it. US and EU use the Japanese Voice-over Pack (UP9000-PCSA00152_00-SSS000CVN0000001 or EP9000-PCSF00532_00-SSS000CVN0000001). Asia includes Japanese voices and uses the English Voice-over Pack (HP9000-PCSD00079_00-SSS000CVN0000001). To switch voices, open Options, Lang/Sub Settings, Voice Language in the game.",
       "role": "dlc",
       "optional": true,
       "formats": [
@@ -25,7 +25,7 @@
     },
     {
       "id": "mod",
-      "label": "Optional: a rePatch mod such as the Undub patch (the folder that holds its rePatch folder, or a .zip of it; extract a .7z first), or a packaged mod (.zip with ss-delta-mod.json, such as The Original Raiments). For the US or the EU game alike.",
+      "label": "Optional mod for the US, EU or AS game. Add the folder that holds rePatch or a .zip of it (extract a .7z first), or a packaged mod (.zip with ss-delta-mod.json, such as The Original Raiments).",
       "role": "dlc",
       "optional": true,
       "formats": [

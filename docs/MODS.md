@@ -7,9 +7,10 @@ ss-delta takes two kinds of mods for *Soul Sacrifice Delta*:
 | **rePatch mod** | a folder named `rePatch` (often in a `.7z`), made for the Vita's rePatch plugin | [Undub patch](https://archive.org/details/soul_sacrifice_delta_undub_patch): Japanese voices from the start |
 | **Packaged mod** | a `.zip` with an `ss-delta-mod.json` inside, made for ss-delta | [The Original Raiments: ARKS Armor and Dragonslayer](https://www.moddb.com/mods/the-original-raiments-arks-armor-dragonslayer) (ModDB) |
 
-Both work with the US and the EU game, and with each other, in either
-order. ss-delta keeps mods beside the game in `fs/ux0/rePatch/`, so the
-game's own files are never changed.
+Both mod formats work with the US, EU and Asia games and can be installed
+in either order. ss-delta keeps mods beside the game in `fs/ux0/rePatch/`.
+The Asia release includes Japanese voices by default, so it needs no
+Undub patch.
 
 ## Before you start
 
@@ -82,9 +83,8 @@ explains why they're missing from Delta.
 
 * **Nothing changed in the game:** check that Mods (rePatch) is on and that
   the log lists the mod. A `.7z` is ignored; unpack it.
-* **"installed for PCSF00532" (or PCSA00152) for a mod made for the other
-  region:** that's expected. ss-delta puts a mod under the title you have
-  installed.
+* **A mod's install log shows your title ID** (`PCSA00152`, `PCSF00532`
+  or `PCSD00079`), even if the mod's folder uses another region's ID.
 * **The Undub and the raiments together:** add them in any order. A
   packaged mod is merged into the archive the game reads, so it doesn't
   replace the Undub.
