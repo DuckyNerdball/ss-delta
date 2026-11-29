@@ -8,6 +8,17 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ### New
 
+* **Language packs as packaged mods**
+  ([Vita3K#11](https://github.com/vita-recomps/Vita3K/pull/11),
+  [#34](https://github.com/vita-recomps/ss-delta/issues/34), contributed by
+  Abdeygodin): packaged mods (`"ss-delta-mod": 1`) that declare `"language"`
+  (with optional `"language_label"` and `"base_language"`, per region or
+  shared) are listed under **Settings → Game → Language** and accepted by
+  `[game] language`. Only the selected pack is merged on launch (by player 1,
+  last after plain mods, skipping rewrites when `.merged` already matches);
+  switching back to a built-in language or removing the pack with
+  `--remove-mod` strips it while preserving plain mods and any underlying
+  rePatch archive members.
 * **40 and 45 fps frame-rate targets** can be selected live under
   **Settings → Display** or set via `[display] frame_rate`. The emulated
   vblank rate follows each target for even pacing on matching displays.
