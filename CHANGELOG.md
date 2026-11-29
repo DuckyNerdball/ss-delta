@@ -8,6 +8,16 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ### New
 
+* **Android custom Vulkan driver ZIP import and startup crash recovery**
+  ([#29](https://github.com/vita-recomps/ss-delta/issues/29), based on
+  ELLINDON's [Vita3K#4](https://github.com/vita-recomps/Vita3K/pull/4)):
+  open **Settings → Debug → Import driver ZIP** to pick a custom Vulkan driver
+  package (such as Turnip) via Android's document picker. Packages are checked
+  for safe paths, cumulative uncompressed size, `meta.json`/`driver_name.txt`,
+  and ARM64 ELF shared libraries, then appear immediately under **Settings →
+  Debug → GPU driver**. If a custom driver crashes during startup, the next
+  launch automatically resets `[debug] gpu_driver` to `system` and falls back
+  to the device's own Vulkan driver.
 * **Android touch layout editor** ([#29](https://github.com/vita-recomps/ss-delta/issues/29),
   [#38](https://github.com/vita-recomps/ss-delta/issues/38), based on
   ELLINDON's [Vita3K#3](https://github.com/vita-recomps/Vita3K/pull/3)):
