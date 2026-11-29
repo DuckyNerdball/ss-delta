@@ -1427,6 +1427,11 @@ at 45 fps (44.99 fps, 22.23 ms mean).
   13.45–13.78 units, rose 2.25–2.29 units, and spent 0.613–0.624 s in
   the rush state at 40 fps. At 45 fps the corresponding ranges were
   13.51–13.66 units, 2.35–2.36 units, and 0.611–0.625 s.
+  With the lock-on target held at the same position, forward casts
+  settled 19.35, 19.80 and 20.00 units from the start at 40, 45 and
+  60 fps. Rush duration was 0.677, 0.698 and 0.677 s, respectively.
+  The first 40 fps cast hit a 131 ms frame while Vulkan built five
+  pipelines. The 40 fps figures above are from the warm repeat.
 
 ## Blue haze in ST02A: colour outputs clamped (2026-10-18, fixed)
 
