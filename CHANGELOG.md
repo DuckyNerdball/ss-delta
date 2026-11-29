@@ -8,6 +8,11 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ### New
 
+* **40 and 45 fps frame-rate targets** can be selected live under
+  **Settings → Display** or set via `[display] frame_rate`. The emulated
+  vblank rate follows each target for even pacing on matching displays.
+  Thanks to ELLINDON ([Vita3K#6](https://github.com/vita-recomps/Vita3K/pull/6),
+  [#29](https://github.com/vita-recomps/ss-delta/issues/29)).
 * **Native 3D resolution** adds a 480×272 option alongside 720×408 (the
   Vita setting) and 960×544 (the default). Choose a mode under **Settings →
   Display → Native 3D resolution** and restart the game to apply it. HUD

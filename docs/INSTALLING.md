@@ -402,9 +402,12 @@ that add-on.
   (`l2`, `r2` under `[keyboard]`). The game's text prompts show ✕ instead
   of touch. The Vita's "near" feature is unavailable then (it no longer
   works anyway), and so is AR mode, which needs the camera.
-* **Frame rate:** 60 fps by default; `frame_rate` under `[display]` also
-  takes `30` (the Vita's rate), `90`, or `120` (for 90/120 Hz screens, or
-  with VSync off).
+* **Frame rate:** Change it live under **Settings → Display** or set
+  `frame_rate` under `[display]` to `30` (the Vita's rate), `40`, `45`,
+  `60` (default), `90`, or `120`. Choose 40 for 40/80/120 Hz or 45 for
+  90 Hz. Both suit variable refresh rate (VRR) displays and have uneven
+  cadence with VSync on a fixed 60 Hz screen. For 90 or 120 fps, use a
+  matching high-refresh screen or turn VSync off.
 * **FPS counter:** FPS counter on the settings menu's Display page
   (`fps_counter` under `[display]`): off, `fps`, `frametime` (and the
   milliseconds a frame), `stats` (and the lowest, average and highest of

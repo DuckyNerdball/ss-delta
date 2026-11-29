@@ -1855,8 +1855,11 @@ platforms.
     `0f6a57eb`; PC: `--offline`, "Installer future-proofing"): Add firmware
     files, checked against fetch-firmware.py's sizes and hashes, put where
     the firmware step keeps them; the one not given is downloaded.
-  * Not taken: 24/40/45 fps targets (uneven on a 60 Hz vblank, the game's
-    speed unproven), an APK with game modules in it (D2).
+  * ☑ 40 and 45 fps targets switch live through `FRAME_PACING_TABLE` and
+    use matching emulated vblank rates, based on ELLINDON's
+    [Vita3K#6](https://github.com/vita-recomps/Vita3K/pull/6).
+  * Not taken: a 24 fps target (below the Vita's rate, where the Blitz
+    timing override clamps), an APK with game modules in it (D2).
 
 ## Unplanned
 

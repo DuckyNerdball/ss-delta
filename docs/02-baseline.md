@@ -1384,6 +1384,50 @@ Checked on Windows 11 (Ryzen 7 7800X3D, RTX 4090, 2560×1440 @ 143 Hz, NativeCPU
 * **MSVC `/O1` developer build bottleneck (fixed in `third_party/recomp`):** Profiling `MainThread` on local MSVC developer builds (`build/recomp/`, `/O1` without `/Oi`) showed >65% of CPU time spent in out-of-line NEON/VFP helpers (`nf_in`/`nf_out`) making 4-byte `VCRUNTIME140.dll!memcpy` calls (release Zig/Clang `-O1` builds were unaffected). Adding `/Oi` to `recomp/CMakeLists.txt` and using `std::bit_cast` + `__forceinline` in `armrecomp.h`/`neon.h` raised `120 fps` (`vsync = false`, `scale = 2` `1920×1088`, `surface_sync = exact`) from `~95–102 fps` on Title and `~68–71 fps` (`1×`, `latent`) in `ST03A` (`q_e0101`) to **locked `120.0 fps` (`8.33 ms` avg, `8.31–8.36 ms` median)** on both.
 * **Journal, FMV & Ad Hoc cross-rate:** Journal Ch. 1 narration and opening `.mp4` FMV playback ran at normal 1× speed at 90 and 120 fps. Cross-rate Ad Hoc Play between the AYN Thor at **120 fps** and Windows at **60 fps** worked cleanly with no desync or errors.
 
+### 40 and 45 fps (2026-11-29)
+
+Windows 11, Radeon 760M, fixed 59 Hz output, Vulkan at 1×. US 1.30 ran
+on NativeCPU with zero JIT calls. The window-title counter reports whole
+FPS and milliseconds. The table shows the range of steady-state samples.
+
+| Target | VSync | Title fps (ms) | ST03A combat fps (ms) |
+|---|---|---|---|
+| 40 | off (Immediate) | 39–41 (25) | 39–41 (25) |
+| 40 | on (FIFO relaxed) | 39–41 (25) | 39–41 (25) |
+| 45 | off (Immediate) | 44–45 (22–23) | 43–45 (22–23) |
+| 45 | on (FIFO relaxed) | 43–45 (22–23) | 44–45 (22–23) |
+
+On the title screen with VSync off, frame markers counted 493 flips in
+12.318 s at 40 fps (40.02 fps, 24.99 ms mean) and 554 flips in 12.314 s
+at 45 fps (44.99 fps, 22.23 ms mean).
+
+* The front end applied 40 Hz / 23,500 µs and 45 Hz / 20,700 µs,
+  each with one vblank per flip. The logs had no unexpected pacing state.
+* Modern eboot quest loading completed at the selected rate. In the
+  30/40/45/60 comparison of ST03A (`q_e0101`), the arena intro was
+  playing about 16 s after launching the quest, and combat was underway
+  after the next 15 s at all four rates.
+* With native modules disabled (`[recompiled] enabled = false`, pure
+  JIT), quest loading switched both new targets to 30 fps at 60 Hz
+  (33,333 µs, two vblanks per flip) and restored the selected rate
+  once loading finished.
+* The Display menu switched through all six rates and back to 30 on the
+  title screen and during ST03A. The pacing logs matched each selection.
+  The INI saved both new targets and the next launch applied each one.
+* At 40 and 45 fps, opening Settings during ST03A loading and combat
+  froze the guest frame. Each pair of captures taken while paused was
+  identical, and closing Settings resumed play and movement.
+* The EU 1.30 title screen also applied both targets on NativeCPU with
+  zero JIT calls. With VSync off it reported 39–41 fps (25 ms) at 40 and
+  44–45 fps (22–23 ms) at 45.
+* The `BookEpisode` debug boot reached the same journal page at both
+  rates about 10 s into each run, with non-silent 48 kHz audio logged
+  during the narration.
+* Backward Firebird Pinion+ casts on SE01A (`q_g0001`) travelled
+  13.45–13.78 units, rose 2.25–2.29 units, and spent 0.613–0.624 s in
+  the rush state at 40 fps. At 45 fps the corresponding ranges were
+  13.51–13.66 units, 2.35–2.36 units, and 0.611–0.625 s.
+
 ## Blue haze in ST02A: colour outputs clamped (2026-10-18, fixed)
 
 The owner compared quest 2 (ST02A, Stage Select index 3) with a Vita
