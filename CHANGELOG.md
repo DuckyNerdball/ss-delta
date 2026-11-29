@@ -4,6 +4,36 @@ The changes in each release of ss-delta. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
+## Unreleased
+
+### New
+
+* **Android touch layout editor** ([#29](https://github.com/vita-recomps/ss-delta/issues/29),
+  [#38](https://github.com/vita-recomps/ss-delta/issues/38), based on
+  ELLINDON's [Vita3K#3](https://github.com/vita-recomps/Vita3K/pull/3)):
+  open **Settings → Controls → Edit touch layout** to move, resize, change
+  shapes, or hide controls directly over the paused game frame. Add button
+  combos, toggles, and screen touch buttons targeting a point on the Vita
+  screen; configure each stick independently in Classic, Fixed, or Floating
+  mode with activation area, sensitivity, deadzone, curve, and smoothing
+  options.
+* **Texture replacement and export**
+  ([Vita3K#9](https://github.com/vita-recomps/Vita3K/pull/9), contributed by
+  Abdeygodin): `[display] custom_textures` loads replacement PNG/DDS textures
+  by hash from `ss-delta/textures/import/<title ID>/` (press **F9** to reload
+  the import folder live), and `[debug] export_textures` (`off`, `png`, `dds`)
+  dumps game textures to `ss-delta/textures/export/<title ID>/`.
+* **Asian region (`PCSD00079`) frontend support**
+  ([Vita3K#10](https://github.com/vita-recomps/Vita3K/pull/10), contributed by
+  Lionsre): adds `PCSD00079` title, save, and DLC recognition along with Asian
+  language options in the `ss-delta` frontend.
+
+### Fixed
+
+* **Vulkan shutdown GPU drain**: waits for submitted GPU work to finish after
+  joining the render thread before releasing GXM Vulkan resources, avoiding
+  shutdown-time GPU hangs and driver resets.
+
 ## 0.6.1 (2026-11-28)
 
 ### New

@@ -1827,8 +1827,13 @@ platforms.
   * ☑ An FPS counter (2026-11-26, fork `fbb38768`): `[display]
     fps_counter`, Vita3K's performance overlay at its four detail levels,
     live from the menu, on every game's Display page.
-  * ☐ A layout editor for the on-screen controls (09-android, "Not yet"),
-    floating sticks, combos, buttons that touch a screen point.
+  * ☑ An in-game [touch layout editor](09-android.md#edit-the-touch-layout)
+    ([#38](https://github.com/vita-recomps/ss-delta/issues/38)), based on
+    ELLINDON's Vita3K#3. The shared frontend supports moving, resizing,
+    and hiding controls, Floating sticks, toggles, combos, and screen
+    touch buttons. Host checks and SDK 35 builds passed, with separate
+    Soul Sacrifice Delta and Shinobido 2 scratch installs on the Thor.
+    Swipe camera controls are a follow-up.
   * ☐ Driver import from a zip, and back to the system driver after a
     launch with a custom one crashed.
   * ☑ Android's setup from PUP files the player has (2026-11-26, fork

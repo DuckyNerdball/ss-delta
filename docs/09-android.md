@@ -1227,10 +1227,10 @@ the D-pad has eight directions; a finger slides from one button to the
 next. A press lasts at least 70 ms: adb's taps, a few ms long, fell
 between two of the game's reads of the pad and were lost.
 
-**Settings** (`[controls]`, a section the frontend adds to every game's
-layout on Android only, after `[audio]`; the menu's **Controls** page, all
-live): `on_screen` (true), `on_screen_size` (50–150 %), `on_screen_opacity`
-(10–100 %, 60).
+The Android **Controls** page sets on-screen control visibility and opacity
+live. The `[controls]` keys are `on_screen` (true) and `on_screen_opacity`
+(10–100%, 60). Existing INI files may still carry `on_screen_size`, which is
+ignored now that sizing is managed directly in the touch layout editor.
 
 **The pieces:**
 
@@ -1257,9 +1257,10 @@ stick. Declining a finger to let it through would not work: Android gives
 a view that holds one finger every further finger inside it. The game's
 touch spots, the `[touch]` bindings' points (Soul Sacrifice: the Black Rite
 icon at 56, 494), are kept clear: on the screen where Vita3K fits the
-picture, a control that would cover one moves away (the sticks straight
-up, so the D-pad and face buttons stay above them), and a finger on one
-always goes to the game. Spots a game moves each frame (`touch_targets`,
+picture, a default control that would cover one moves away (the sticks
+straight up, so the D-pad and face buttons stay above them). A finger on
+a spot goes to the game, and a screen touch button placed there can send
+it to a target of your choice. Spots a game moves each frame (`touch_targets`,
 Shinobido 2's caution eye) are not kept clear. A spot's radius is 36 of
 the Vita's points (**hypothesis**: the Black Rite icon's size; the icon
 did not show in the quests tried, as in 14f).
@@ -1322,8 +1323,43 @@ enemy in view).
 * Vita3K's save dialog misses a touch of a few ms (adb's tap); 200 ms
   works. It reads the touch once a frame.
 
-**Not yet:** a real phone; moving the controls (a layout editor);
-haptics checked (Android's virtual-key feedback, on a press).
+### Edit the touch layout
+
+Open **Settings → Controls → Edit touch layout**. The editor uses the full
+game view. Offline play pauses while editing. During Ad Hoc Play, the guest
+keeps running under the Settings menu's existing pause rules.
+
+* Tap a control to select it, then drag to move it. Use **+** and **−** to
+  resize it. The shape tool cycles button shapes and switches the D-pad
+  between cross and circular styles. The gear opens a stick's options.
+* Use **Buttons** to add a Vita button, combo, toggle, or screen touch
+  button. A screen touch button sends a tap or hold to the point selected
+  on the game image. Dashed gold circles mark the game's fixed touch spots.
+* The **Buttons** menu also duplicates buttons, hides built-in controls,
+  restores hidden controls, and removes added buttons. The Menu button
+  stays available. Settings uses the default controls for touch navigation.
+* **Classic** preserves the original stick response. **Fixed** uses the
+  drawn center. **Floating** starts where the thumb lands within its
+  activation area. The editor draws that area as a dashed blue circle.
+* Move or collapse the toolbar to reach controls behind it. **Save**
+  applies the layout and returns to the game. **Cancel** discards the
+  draft (asking to confirm when there are unsaved changes). Android Back
+  offers Save, Discard, or Keep editing when there are changes. **Reset**
+  restores defaults in the draft.
+
+Each Android app saves its own layout. Geometry scales with the screen
+and is clamped to the display cutout's safe bounds. The shared frontend
+uses each game's latch label and touch spots.
+
+The Thor test held ST16A's frame behind the editor, kept the draft
+through Home and Resume, and showed the saved controls at the same
+positions during play and after restarting. An added screen touch
+button confirmed a Vita save dialog from elsewhere on the screen.
+A second finger also reached that dialog while the first held the
+Floating stick. The 2400×1080 test covered the fitted Vita image and
+touch guides. Shinobido 2 showed its **CROUCH** latch beside **R**.
+The Thor and a Windows peer stayed connected in the same Ad Hoc room
+while the editor was open for 32 seconds and after it closed.
 
 ## Thor-specific work
 
