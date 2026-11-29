@@ -12,6 +12,9 @@ in either order. ss-delta keeps mods beside the game in `fs/ux0/rePatch/`.
 The Asia release includes Japanese voices by default, so it needs no
 Undub patch.
 
+A third kind, **texture packs** (replacement images drawn in place of the
+game's textures), isn't installed this way: see [Texture packs](#texture-packs).
+
 ## Before you start
 
 * Build the game once: start ss-delta and finish the first setup from
@@ -78,6 +81,80 @@ ship them. If you own the original game (update 1.30, any region), you can
 make the same mod yourself with `tools/og-raiments.py`
 ([INSTALLING](INSTALLING.md#what-you-need)). [ORIGINAL-CONTENT](ORIGINAL-CONTENT.md#the-collaboration-raiments)
 explains why they're missing from Delta.
+
+## Texture packs
+
+A texture pack is a folder of images that ss-delta draws in place of the
+game's own textures, for example sharper or repainted ones. It needs a
+build with **Custom textures** (after 0.6.1).
+
+### Using one
+
+1. Put the pack's files in `ss-delta/textures/import/<title ID>/` in the
+   game's folder: `PCSA00152` for the US game, `PCSF00532` for the EU one,
+   `PCSD00079` for the Asian one. Subfolders are fine. Every player
+   (`--player 2` and up) reads this same folder.
+2. Turn on **Custom textures** (settings menu, Display page, or
+   `[display] custom_textures = true` in `ss-delta.ini`) and start the game
+   again. The log (`ss-delta/vita3k.log`) says where it reads from and how
+   many textures it found.
+
+**F9** reads the folder again while the game runs, so you can change a
+file and see it without restarting. A key or button bound to F9 still
+works as before.
+
+### Making one
+
+Each file replaces one texture and is named after that texture's hash:
+`<hash>.dds` or `<hash>.png`, any size, like `0A1B2C3D4E5F6071.png`.
+There are two ways to find the names.
+
+* **Export what you see:** set `[debug] export_textures = png` (or `dds`,
+  which keeps the game's compression) in `ss-delta.ini` and play the
+  scenes you want. Every texture the game draws is written once to
+  `ss-delta/textures/export/<title ID>/` under the name the import looks
+  for. Edit a copy and put it in the import folder.
+* **Name every texture at once:** `tools/texture-hashes.py` reads the
+  game's archives from your own install and lists every texture with its
+  name, without playing through the scenes. With `--extract` it also
+  writes each one as a DDS to start from:
+  ```
+  pip install xxhash
+  python -I tools/texture-hashes.py <vita_fs> --out texture-hashes --extract
+  ```
+  `<vita_fs>` is the folder `vita_fs` in `ss-delta.ini` points to.
+  `texture-hashes/index.tsv` lists each texture's archive path, format and
+  size, and its two names (see "Gamma" below). It reads the archives the
+  game reads with your packaged mods installed (`--no-mods` for the
+  game's own), so a texture a mod changes gets the name the game will look
+  for. `--check <export folder>` compares it with an export. Textures the
+  game makes while it runs aren't in the archives; only an export names
+  those.
+
+Things to get right:
+
+* **Gamma:** the same picture has two names, one for each way the game can
+  sample it (with gamma correction or without), and only the game knows
+  which. The import takes gamma from the file, not from the game: a DDS
+  in an `_SRGB` format (`BC7_UNORM_SRGB`, for example) is read as gamma
+  corrected, any other DDS and every PNG as not.
+  * From an export this is already right: a `dds` export of a texture the
+    game samples with gamma on is in an `_SRGB` format, and a `png` export
+    of one is converted to linear colours (save your edit of it as a PNG
+    or a plain `_UNORM` DDS).
+  * From `texture-hashes.py` you don't know which name the game uses, so
+    put the file under both: under `hash_gamma0` as a PNG or a plain
+    `_UNORM` DDS, and under `hash_gamma1` as a DDS in an `_SRGB` format.
+    The wrong one for a texture looks washed out.
+* **Mips:** a DDS can carry its own mip levels (a full chain looks best
+  when the texture is drawn small); a PNG gets none.
+* **Button prompts:** a pack that replaces the button atlases (`com_001_*`)
+  or a font page wins over the Xbox, Nintendo and keyboard prompts
+  ss-delta draws for your controller (**Button prompts** on the settings
+  menu's Game page), and an export skips textures those prompts are
+  drawing.
+* **Speed:** with Custom textures on, textures are hashed in a way that
+  costs a little more. Turn it off when you aren't using a pack.
 
 ## Troubleshooting
 
