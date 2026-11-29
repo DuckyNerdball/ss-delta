@@ -1,3 +1,24 @@
+# Vita3K emulator project
+# Copyright (C) 2026 Vita3K team
+#
+# This program is free software; you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation; either version 2 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License along
+# with this program; if not, write to the Free Software Foundation, Inc.,
+# 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
+#
+# This script is GPL-2.0-or-later, not MIT like the rest of ss-delta (README, "Licence"): the hash
+# it computes, and hash_arbitrary_swizzled() and hash_unaligned_tiled() in particular, are
+# translated from Vita3K's vita3k/renderer/src/texture/cache.cpp.
+
 """Names for texture replacement, computed from the player's own game files: the hash ss-delta's
 texture import ([display] custom_textures) looks each texture up by, for every texture in the game's
 archives, without playing through the scenes that load it (docs/MODS.md, "Texture packs").
@@ -135,23 +156,34 @@ def next_pot(v):
     return 1 << (v - 1).bit_length() if v > 1 else 1
 
 
-def hash_arbitrary_swizzled(state, data, width, height, tex_width, tex_height, tex_size):
+class ShortData(Exception):
+    """A read past the texture's own data (its GXT record's size)."""
+
+
+def take(payload, pos, n):
+    """n bytes of payload at pos, which must hold them."""
+    if pos < 0 or pos + n > len(payload):
+        raise ShortData(pos + n)
+    return payload[pos:pos + n]
+
+
+def hash_arbitrary_swizzled(state, payload, pos, width, height, tex_width, tex_height, tex_size):
     """Vita3K's hash_arbitrary_swizzled: the used part of a non-power-of-two swizzled texture, by
     quarters of its power-of-two square, in memory order."""
     if width >= tex_width and height >= tex_height:
-        state.update(data[:tex_size])
+        state.update(take(payload, pos, tex_size))
         return
     bw, bh, size = tex_width // 2, tex_height // 2, tex_size // 4
-    hash_arbitrary_swizzled(state, data, width, height, bw, bh, size)
+    hash_arbitrary_swizzled(state, payload, pos, width, height, bw, bh, size)
     if height > bh:
-        hash_arbitrary_swizzled(state, data[size:], width, height - bh, bw, bh, size)
+        hash_arbitrary_swizzled(state, payload, pos + size, width, height - bh, bw, bh, size)
     if width > bw:
-        hash_arbitrary_swizzled(state, data[2 * size:], width - bw, height, bw, bh, size)
+        hash_arbitrary_swizzled(state, payload, pos + 2 * size, width - bw, height, bw, bh, size)
     if height > bh and width > bw:
-        hash_arbitrary_swizzled(state, data[3 * size:], width - bw, height - bh, bw, bh, size)
+        hash_arbitrary_swizzled(state, payload, pos + 3 * size, width - bw, height - bh, bw, bh, size)
 
 
-def hash_unaligned_tiled(state, data, width, height, block_height, bpp):
+def hash_unaligned_tiled(state, payload, width, height, block_height, bpp):
     """Vita3K's hash_unaligned_tiled: the used part of 32x32 tiles."""
     pos = 0
     wd, hd = width // 32 * 32, height // 32 * 32
@@ -159,35 +191,35 @@ def hash_unaligned_tiled(state, data, width, height, block_height, bpp):
     total_line = 32 * block_height * bpp // 8
     if width == wd:
         n = width * hd * bpp // 8
-        state.update(data[pos:pos + n])
+        state.update(take(payload, pos, n))
         pos += n
     else:
         filled = wd * 32 * bpp // 8
         end_used = (width & 31) * block_height * bpp // 8
         for _ in range(hd // 32):
-            state.update(data[pos:pos + filled])
+            state.update(take(payload, pos, filled))
             pos += filled
             for _ in range(tile_block_lines):
-                state.update(data[pos:pos + end_used])
+                state.update(take(payload, pos, end_used))
                 pos += total_line
     if height == hd:
         return
     tile, used = 32 * 32 * bpp // 8, 32 * (height & 31) * bpp // 8
     for _ in range(wd // 32):
-        state.update(data[pos:pos + used])
+        state.update(take(payload, pos, used))
         pos += tile
     if width == wd:
         return
     end_used = (width & 31) * block_height * bpp // 8
     for _ in range((height & 31) // block_height):
-        state.update(data[pos:pos + end_used])
+        state.update(take(payload, pos, end_used))
         pos += total_line
 
 
 def texture_hashes(data, info, palette):
     """(format name, type name, w, h, hash gamma 0, hash gamma 1, first mip bytes), or a reason
     string when Vita3K hashes this texture another way (or this can't)."""
-    off, _size, ttype, fmt, w, h = info
+    off, size, ttype, fmt, w, h = info
     base = fmt & BASE_FORMAT_MASK
     tname = TYPES.get(ttype, f'type {ttype:#x}')
     if base in YUV:
@@ -213,26 +245,30 @@ def texture_hashes(data, info, palette):
         contiguous = aw % 32 == 0 and ah % 32 == 0
     else:
         contiguous = True
+    # reads stay inside the texture's own data, as its record gives it
+    if off + size > len(data):
+        return 'record past the end of the file'
+    payload = data[off:off + size]
     n = aw * ah * bpp // 8
-    first = data[off:off + n]
-    if contiguous:
-        if len(first) != n:
-            return 'short data'
-        digest = xxhash.xxh3_64_intdigest(first)
-    else:
-        state = xxhash.xxh3_64()
-        tail = data[off:]
-        if ttype == LINEAR:
-            row, step = aw * bh * bpp // 8, stride * bh * bpp // 8
-            for y in range(ah // bh):
-                state.update(tail[y * step:y * step + row])
-        elif ttype == TILED:
-            hash_unaligned_tiled(state, tail, aw, ah, bh, bpp)
+    try:
+        if contiguous:
+            first = take(payload, 0, n)
+            digest = xxhash.xxh3_64_intdigest(first)
         else:
-            tw, th = next_pot(aw), next_pot(ah)
-            hash_arbitrary_swizzled(state, tail, aw, ah, tw, th, tw * th * bpp // 8)
-        digest = state.intdigest()
-        first = None  # not one block of memory: not extracted
+            state = xxhash.xxh3_64()
+            if ttype == LINEAR:
+                row, step = aw * bh * bpp // 8, stride * bh * bpp // 8
+                for y in range(ah // bh):
+                    state.update(take(payload, y * step, row))
+            elif ttype == TILED:
+                hash_unaligned_tiled(state, payload, aw, ah, bh, bpp)
+            else:
+                tw, th = next_pot(aw), next_pot(ah)
+                hash_arbitrary_swizzled(state, payload, 0, aw, ah, tw, th, tw * th * bpp // 8)
+            digest = state.intdigest()
+            first = None  # not one block of memory: not extracted
+    except ShortData:
+        return 'short data (its record holds fewer bytes than its first mip)'
     swizzle = (fmt & 0x7000) >> 12
     key = ((aw << 16) & 0xFFFFFFFF) | ah | swizzle << 33
     if palette is not None:
@@ -346,37 +382,46 @@ def find_retail(source, title):
             os.path.join(source, 'ux0', 'rePatch', t, *RETAIL), t)
 
 
+def archive_file(app, repatch, archive, ext):
+    """The file the game reads for archive + ext: rePatch's copy when it has one (the game takes
+    rePatch's files one by one, so an archive's .pkh and .pk may come from different folders), the
+    app's otherwise; None when neither has it."""
+    for folder in ([repatch] if repatch else []) + [app]:
+        path = os.path.join(folder, archive + ext)
+        if os.path.isfile(path):
+            return path
+    return None
+
+
 def members(app, repatch):
-    """({path hash: (archive base, .pkh entry, name)} for every member the game reads, [archive
-    bases]). The app's .pfs trees name the members; an archive in rePatch (ss-delta's merge of
-    packaged mods) has no .pfs, so members only it has are named by their path hash (#XXXXXXXX)."""
+    """({path hash: (.pk file, .pkh entry, name)} for every member the game reads, [(.pkh, .pk)]).
+    The .pfs trees (rePatch's and the app's) name the members; ss-delta's merge of packaged mods
+    writes no .pfs, so members only a merged archive has are named by their path hash (#XXXXXXXX)."""
     names = {}
     for a in ARCHIVES:
-        pfs = os.path.join(app, a + '.pfs')
-        if os.path.isfile(pfs):
-            with open(pfs, 'rb') as f:
-                for p in lspk.read_tree(f.read()):
-                    names[lspk.path_hash(p)] = p
+        for pfs in {archive_file(app, repatch, a, '.pfs'), archive_file(app, None, a, '.pfs')}:
+            if pfs:
+                with open(pfs, 'rb') as f:
+                    for p in lspk.read_tree(f.read()):
+                        names[lspk.path_hash(p)] = p
     chosen, sources = {}, []
     for a in ARCHIVES:
-        base = os.path.join(app, a)
-        if repatch and os.path.isfile(os.path.join(repatch, a + '.pkh')):
-            base = os.path.join(repatch, a)
-        if not os.path.isfile(base + '.pkh'):
+        pkh, pk = archive_file(app, repatch, a, '.pkh'), archive_file(app, repatch, a, '.pk')
+        if not pkh or not pk:
             continue
-        sources.append(base)
-        with open(base + '.pkh', 'rb') as f:
+        sources.append((pkh, pk))
+        with open(pkh, 'rb') as f:
             index = lspk.read_index(f.read())
         for h, entry in index.items():
-            chosen[h] = (base, entry, names.get(h, f'#{h:08X}'))
+            chosen[h] = (pk, entry, names.get(h, f'#{h:08X}'))
     return chosen, sources
 
 
-def read_entry(handles, base, entry):
+def read_entry(handles, pk, entry):
     off, size, csize = entry
-    f = handles.get(base)
+    f = handles.get(pk)
     if f is None:
-        f = handles[base] = open(base + '.pk', 'rb')
+        f = handles[pk] = open(pk, 'rb')
     f.seek(off)
     data = f.read(csize or size)
     if csize:
@@ -399,18 +444,19 @@ def main():
     if a.no_mods:
         repatch = None
     chosen, sources = members(app, repatch)
-    print('archives: ' + ', '.join(sources))
+    for pkh, pk in sources:
+        print(f'archive: {pkh}' + ('' if os.path.dirname(pkh) == os.path.dirname(pk) else f' (data: {pk})'))
     os.makedirs(a.out, exist_ok=True)
 
     rows, skipped, written, handles = [], {}, 0, {}
     seen = set()
     for h in sorted(chosen, key=lambda k: chosen[k][2].lower()):
-        base, entry, name = chosen[h]
+        pk, entry, name = chosen[h]
         known = not name.startswith('#')
         if known and not name.lower().endswith(('.gxt', '.mxt')):
             continue
         try:
-            data = read_entry(handles, base, entry)
+            data = read_entry(handles, pk, entry)
         except (OSError, zlib.error) as e:  # a damaged member: report it, go on
             reason = f'unreadable member ({e.__class__.__name__})'
             skipped[reason] = skipped.get(reason, 0) + 1
