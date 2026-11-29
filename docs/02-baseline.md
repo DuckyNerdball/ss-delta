@@ -2300,8 +2300,8 @@ records the hashes and class addresses.
   loaded into the prison hub. The slot metadata pointed to
   `app0:/resource/data/icon/tw/icon_G_tw.png`. With both save cheats
   enabled, an Asia save loaded from its primary file and reached the
-  hub with 9,999,999 Lacrima and Life/Magic 99/99. Max levels uses the
-  Asia offsets and waits for the game to clear the save image checksum.
+  hub with 9,999,999 Lacrima and Life/Magic 99/99. The Asia Max levels
+  cheat waits for the game to clear the save image checksum.
 * English was available in Lang/Sub Settings with the add-on installed.
   Librom dialogue read from the base game's `voice_jp.pk` with the
   default voices and from the add-on's `voice_ue.pk` with English selected.
@@ -2323,3 +2323,20 @@ records the hashes and class addresses.
   and ran ST03A on the existing US AOT modules. The Western quest and
   player vtables still matched and the same health, offering-use and
   one-hit-kill checks passed.
+
+**Android on AYN Thor.** An isolated ARM64 debug APK installed the Asia
+dump and English Voice-over Pack together. The device built all ten native
+modules in 15.6 minutes. The eboot hash was `43fdc1c484b060be`, matching
+Windows, and Play booted 1.30 with NativeCPU. Librom dialogue streamed
+from the base `voice_jp.pk` with the default voices and from the add-on's
+`voice_ue.pk` with English selected.
+
+* ST03A ran at the 60 fps setting with the loading-screen fix and zero
+  native-to-JIT calls. The quest cheats restored HP from 300 to 1,000
+  and offering uses from 3 to 15. The one-hit-kill multiplier and the
+  invincibility flag were set. Falconfeather's duration field read
+  `9999` seconds with Lasting offerings enabled.
+* The original Max levels offset missed the active pair on Thor.
+  Portraiture confirmed it uses the levels in the live save image.
+  With the fix, the copied save loaded from its primary file with
+  9,999,999 Lacrima and Life/Magic 99/99.

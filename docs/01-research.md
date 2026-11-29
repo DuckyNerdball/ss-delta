@@ -195,10 +195,13 @@ the known US FSELF hash byte for byte.
   bytes, `0x80` smaller than US/EU. Segment 1 remains `0x51fd8`
   bytes on disk and `0x188f0c` bytes in memory, with the same
   static data/BSS layout and all 13 globals the frontend uses at the
-  same addresses. The live save's Life/Magic fields move by `+0x38`
-  to offsets `0x17cf10` and `0x17cf12` from `*0x81c98618`.
-  The on-disk save fields and the live Lacrima offset (`0x8c`) are
-  unchanged. The Max levels cheat selects the live layout by eboot NID.
+  same addresses. The live Lacrima offset (`0x8c`) from `*0x81c98618`
+  is unchanged. On Asia the active Life/Magic fields are at `0xeeae8`
+  and `0xeeaea` from the save image (`*0x81c9a160`), the same offsets
+  as in the file. The image's position relative to the save block
+  differs between the Windows and Thor tests. On Thor the active pair
+  was at `0x17d008` and `0x17d00a` from the block. Max levels uses the
+  image for the Asia eboot and waits for its checksum to clear after load.
 * Six class addresses in read-only data moved down by `0x80` bytes.
   The frontend checks both values for each class.
 
