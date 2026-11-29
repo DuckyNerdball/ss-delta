@@ -191,8 +191,9 @@ yourself, see **[BUILDING](docs/BUILDING.md)**.
 
 MIT ([LICENSE](LICENSE)), except `patches/vita3k/`, which are changes to
 Vita3K, and `tools/texture-hashes.py`, which translates Vita3K's texture
-hashing: like Vita3K, these are under the GNU GPL version 2 or later. The
-Vita3K fork (`third_party/vita3k`) is GPL-2.0-or-later.
+hashing. Like Vita3K, these are under the GNU GPL version 2 or later
+([COPYING.GPL-2.0](COPYING.GPL-2.0)). The Vita3K fork (`third_party/vita3k`)
+is GPL-2.0-or-later.
 
 ## Screenshots
 

@@ -18,6 +18,7 @@
 # This script is GPL-2.0-or-later, not MIT like the rest of ss-delta (README, "Licence"): the hash
 # it computes, and hash_arbitrary_swizzled() and hash_unaligned_tiled() in particular, are
 # translated from Vita3K's vita3k/renderer/src/texture/cache.cpp.
+# The full license text is in COPYING.GPL-2.0 at the repository root.
 
 """Names for texture replacement, computed from the player's own game files: the hash ss-delta's
 texture import ([display] custom_textures) looks each texture up by, for every texture in the game's
