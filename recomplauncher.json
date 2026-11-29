@@ -6,7 +6,7 @@
   "inputs": [
     {
       "id": "game",
-      "label": "Your own decrypted dump of Soul Sacrifice Delta, US (PCSA00152) or EU (PCSF00532), with update 1.30: its folder, .zip or .vpk, or the PSN .pkg with its work.bin or .rif beside it.",
+      "label": "Your own decrypted dump of Soul Sacrifice Delta, US (PCSA00152), EU (PCSF00532) or AS (PCSD00079), with update 1.30: its folder, .zip or .vpk, or the PSN .pkg with its work.bin or .rif beside it.",
       "role": "game",
       "formats": [
         { "type": "folder" },
@@ -155,14 +155,17 @@
     },
     {
       "id": "language", "label": "Language", "group": "Game",
-      "help": "The US game has English, French, Spanish and Portuguese; the EU game English, French, Spanish, German and Italian. One the game lacks gives English.",
+      "help": "The US game has English, French, Spanish and Portuguese; the EU game English, French, Spanish, German and Italian; the AS game Chinese (Traditional/Simplified) and Korean. Other choices fall back to English (US/EU) or Chinese (Traditional, AS).",
       "choices": [
         { "label": "English", "set": { "game/language": "english" } },
         { "label": "French", "set": { "game/language": "french" } },
         { "label": "Spanish", "set": { "game/language": "spanish" } },
         { "label": "German", "set": { "game/language": "german" } },
         { "label": "Italian", "set": { "game/language": "italian" } },
-        { "label": "Portuguese (Brazil)", "set": { "game/language": "portuguese" } }
+        { "label": "Portuguese (Brazil)", "set": { "game/language": "portuguese" } },
+        { "label": "Chinese (Traditional)", "set": { "game/language": "chinese_t" } },
+        { "label": "Chinese (Simplified)", "set": { "game/language": "chinese_s" } },
+        { "label": "Korean", "set": { "game/language": "korean" } }
       ],
       "defaults": { "game/language": "english" }
     },

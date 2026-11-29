@@ -24,7 +24,7 @@ usage:
   --vita-fs   the Vita file system with Soul Sacrifice Delta 1.30 installed (ss-delta.ini's
               vita_fs): its tables are the template for the new rows, and the mod is installed
               there (unless --out)
-  --title     PCSA00152 (US) or PCSF00532 (EU), when both are installed
+  --title     PCSA00152 (US), PCSF00532 (EU) or PCSD00079 (AS), when more than one is installed
   --exe       ss-delta.exe (or another front end of the fork): installs the mod, and a NoNpDrm
               dump; default: the one next to this checkout's build, or on the PATH
   --out       write the mod there (a folder, or a .zip path) instead of installing it; add it later
@@ -47,7 +47,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lspk  # noqa: E402
 
 RETAIL = ('resource', 'data', 'pack', 'mount', 'retail')
-DELTA_TITLES = ('PCSA00152', 'PCSF00532')
+DELTA_TITLES = ('PCSA00152', 'PCSF00532', 'PCSD00079')
 MOD_ID = 'og-raiments'
 VERSION = '1'
 ZIP_NAME = 'ss-delta-og-raiments.zip'
