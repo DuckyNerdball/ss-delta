@@ -65,8 +65,8 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
   Thanks to Lionsre for [#43](https://github.com/vita-recomps/ss-delta/pull/43),
   [Vita3K#10](https://github.com/vita-recomps/Vita3K/pull/10) and
   [vita-recomp-kit#3](https://github.com/vita-recomps/vita-recomp-kit/pull/3),
-  and to arcforce233 for the dump and testing offer in
-  [#37](https://github.com/vita-recomps/ss-delta/issues/37).
+  and to [ZnyRocK](https://github.com/ZnyRocK) for providing the dump files.
+  [Original request #37](https://github.com/vita-recomps/ss-delta/issues/37)
 
 ### Fixed
 
