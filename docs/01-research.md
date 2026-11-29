@@ -929,11 +929,12 @@ Red ch. 3): the game died as the chapter's journal scene began.
   resolutions cost the game no memory; for us that would mean ResoDown 1
   with a larger multiplier (D13), not tried.
 
-### The 3D resolution modes: ResoDown 0-3 [contributor, 2026-11-25, **hypothesis**]
+### The 3D resolution modes: ResoDown 0-3
 
 From [#29](https://github.com/vita-recomps/ss-delta/issues/29) (ELLINDON,
-read in their own build of the EU eboot, PCSF00532 1.30, the same build as
-US, D19); **not checked against our binary yet**:
+read in the EU eboot, PCSF00532 1.30, the same build as US, D19).
+The mode 2 dimensions and the instruction addresses are from that
+disassembly.
 
 * Function `0x81828272` takes the mode in r1 and stores it at
   `0x81d3a63c` (`0x81828280`); width and height go to `0x81c9a820` and
@@ -946,8 +947,12 @@ US, D19); **not checked against our binary yet**:
   the buffers.
 * Their build sets `ResoDown 3` through `boot_config` for a 0.5× mode on
   weak phones, with the depth-UV literals (as `unscale_depth_uvs` for mode
-  0) set to 272/288 in Y. Depth of field, shadows, bloom and Mind's Eye
-  weren't checked in every mode.
+  0) set to 272/288 in Y.
+* On 2026-11-29, guest memory reads and Vulkan target creation confirmed
+  modes 0, 1 and 3 on Windows and the Thor. At 480×272 the game samples
+  its 960×544 MSAA depth buffer as a 960×576 X8U24 texture at the same
+  address. Recognizing that padded view in the Vulkan depth cache restored
+  Mind's Eye silhouettes on both devices.
 * For wider screens (03-plan, #28) this is the switch to extend: a wider
   mode would be a fifth case here. A smaller mode also leaves the Graphics
   pool more room (above).

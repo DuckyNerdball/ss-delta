@@ -8,6 +8,12 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ### New
 
+* **Native 3D resolution** adds a 480×272 option alongside 720×408 (the
+  Vita setting) and 960×544 (the default). Choose a mode under **Settings →
+  Display → Native 3D resolution** and restart the game to apply it. HUD
+  and menus still follow the general resolution scale. In the INI,
+  `[display] full_3d = half` selects 480×272. Thanks to ELLINDON
+  ([Vita3K#7](https://github.com/vita-recomps/Vita3K/pull/7)).
 * **Android custom Vulkan driver ZIP import and startup crash recovery**
   ([#29](https://github.com/vita-recomps/ss-delta/issues/29), based on
   ELLINDON's [Vita3K#4](https://github.com/vita-recomps/Vita3K/pull/4)):
