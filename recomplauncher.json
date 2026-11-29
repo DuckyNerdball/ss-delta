@@ -44,7 +44,7 @@
     "done": [
       "{install}/ss-delta/build.json"
     ],
-    "version": "v0.6.1",
+    "version": "v0.7.0",
     "options": []
   },
   "config": [
@@ -101,19 +101,22 @@
       "defaults": { "display/scale": "1" }
     },
     {
-      "id": "full_3d", "label": "3D resolution", "group": "Display",
-      "help": "On a Vita the game draws its 3D at 720 x 408 and stretches it. Full draws it at the screen's resolution, like the menus.",
+      "id": "full_3d", "label": "Native 3D resolution", "group": "Display",
+      "help": "Sets the internal resolution for 3D rendering. The HUD and menus follow the general resolution setting.",
       "choices": [
-        { "label": "Full", "set": { "display/full_3d": "true" } },
-        { "label": "As on the Vita", "set": { "display/full_3d": "false" } }
+        { "label": "960 x 544 (default)", "set": { "display/full_3d": "true" } },
+        { "label": "720 x 408 (Vita)", "set": { "display/full_3d": "false" } },
+        { "label": "480 x 272", "set": { "display/full_3d": "half" } }
       ],
       "defaults": { "display/full_3d": "true" }
     },
     {
       "id": "frame_rate", "label": "Frame rate", "group": "Display",
-      "help": "60 is the default. 90 and 120 are for high-refresh displays. 30 is the Vita's rate.",
+      "help": "60 is the default and 30 is the Vita's rate. Use 40 for 40/80/120 Hz, 45 for 90 Hz, or either with variable refresh. Use 90 or 120 with a matching display or V-Sync off.",
       "choices": [
         { "label": "60 FPS", "set": { "display/frame_rate": "60" } },
+        { "label": "40 FPS", "set": { "display/frame_rate": "40" } },
+        { "label": "45 FPS", "set": { "display/frame_rate": "45" } },
         { "label": "90 FPS", "set": { "display/frame_rate": "90" } },
         { "label": "120 FPS", "set": { "display/frame_rate": "120" } },
         { "label": "30 FPS, as on the Vita", "set": { "display/frame_rate": "30" } }

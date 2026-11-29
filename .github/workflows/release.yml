@@ -254,9 +254,9 @@ jobs:
       - name: Build ss-delta.exe (games only, no Qt)
         shell: pwsh
         run: |
-          python -I third_party/recomp/tools/build-vita3k.py --games-only --target ss-delta cooperative_pause_tests kernel_pause_tests audio_pause_tests
+          python -I third_party/recomp/tools/build-vita3k.py --games-only --target ss-delta cooperative_pause_tests kernel_pause_tests audio_pause_tests frame_pacing_tests
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          ctest --test-dir build/vita3k-games -C RelWithDebInfo -R '^(cooperative_pause|kernel_pause|audio_pause)$' --output-on-failure
+          ctest --test-dir build/vita3k-games -C RelWithDebInfo -R '^(cooperative_pause|kernel_pause|audio_pause|frame_pacing)$' --output-on-failure
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           sccache --show-stats
 
@@ -364,8 +364,8 @@ jobs:
 
       - name: Build ss-delta.x86_64
         run: |
-          $PY -I third_party/recomp/tools/build-vita3k.py --target ss-delta cooperative_pause_tests kernel_pause_tests audio_pause_tests
-          ctest --test-dir build/vita3k-games -C RelWithDebInfo -R '^(cooperative_pause|kernel_pause|audio_pause)$' --output-on-failure
+          $PY -I third_party/recomp/tools/build-vita3k.py --target ss-delta cooperative_pause_tests kernel_pause_tests audio_pause_tests frame_pacing_tests
+          ctest --test-dir build/vita3k-games -C RelWithDebInfo -R '^(cooperative_pause|kernel_pause|audio_pause|frame_pacing)$' --output-on-failure
           sccache --show-stats
 
       - name: Wait for the APK
@@ -467,8 +467,8 @@ jobs:
 
       - name: Build ss-delta.arm64
         run: |
-          python -I third_party/recomp/tools/build-vita3k.py --target ss-delta cooperative_pause_tests kernel_pause_tests audio_pause_tests
-          ctest --test-dir build/vita3k-games -C RelWithDebInfo -R '^(cooperative_pause|kernel_pause|audio_pause)$' --output-on-failure
+          python -I third_party/recomp/tools/build-vita3k.py --target ss-delta cooperative_pause_tests kernel_pause_tests audio_pause_tests frame_pacing_tests
+          ctest --test-dir build/vita3k-games -C RelWithDebInfo -R '^(cooperative_pause|kernel_pause|audio_pause|frame_pacing)$' --output-on-failure
           sccache --show-stats
 
       - name: Wait for the APK

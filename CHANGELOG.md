@@ -4,7 +4,7 @@ The changes in each release of ss-delta. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
-## Unreleased
+## 0.7.0 (2026-11-29)
 
 ### New
 
@@ -55,6 +55,10 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
   by hash from `ss-delta/textures/import/<title ID>/` (press **F9** to reload
   the import folder live), and `[debug] export_textures` (`off`, `png`, `dds`)
   dumps game textures to `ss-delta/textures/export/<title ID>/`.
+  The companion `tools/texture-hashes.py` tool can list texture hashes
+  and extract DDS files from your own install. See
+  [Texture packs](docs/MODS.md#texture-packs) and
+  [#45](https://github.com/vita-recomps/ss-delta/pull/45).
 * **Asia (`PCSD00079`) support** builds and runs update 1.30 with
   Traditional Chinese, Simplified Chinese and Korean text, Japanese
   voices by default, and the optional English Voice-over Pack.

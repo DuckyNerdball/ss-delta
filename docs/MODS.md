@@ -86,7 +86,7 @@ explains why they're missing from Delta.
 
 A texture pack is a folder of images that ss-delta draws in place of the
 game's own textures, for example sharper or repainted ones. It needs a
-build with **Custom textures** (after 0.6.1).
+build with **Custom textures** (0.7.0 or later).
 
 ### Using one
 
