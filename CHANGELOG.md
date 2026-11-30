@@ -19,6 +19,16 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
   on next launch (upgrading `spirits-offerings` to version 4).
 * **Chinese save dialogs** use the Chinese firmware font first, so characters
   such as `毕` in `读取完毕。` display correctly after loading a save.
+* **Startup crash from corrupted or truncated Vulkan pipeline/shader caches**
+  ([#48](https://github.com/vita-recomps/ss-delta/issues/48)):
+  `pipeline-cache-*.dat` and `hashs-*.dat` are now written atomically via
+  temporary files and validated before loading; if Vulkan rejects a cached
+  pipeline blob, the corrupt cache is discarded and rebuilt instead of crashing
+  on launch.
+* **Crash log summary for truncated reports**: Windows crash and
+  `std::terminate` handlers now append a compact single-line `Crash summary:`
+  (exception/error reason and top stack frames) at the end of `vita3k.log` so
+  tail-truncated crash reports retain the faulting location.
 
 ## 0.7.0 (2026-11-29)
 
