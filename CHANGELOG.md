@@ -29,6 +29,16 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
   `std::terminate` handlers now append a compact single-line `Crash summary:`
   (exception/error reason and top stack frames) at the end of `vita3k.log` so
   tail-truncated crash reports retain the faulting location.
+* **Android setup clarity, live recompilation progress, and build-step
+  persistence** ([#51](https://github.com/vita-recomps/ss-delta/issues/51)):
+  setup steps run through `FrontendStepActivity` (`--dump-elfs`, firmware and
+  content install, save import) now display a setup overlay with a countdown
+  and suppress touch controls, input, and the Settings menu so the 45-second
+  code scan no longer looks like the playable game crashing back to setup.
+  `BuildActivity` now shows a progress bar, elapsed timer, and live
+  recompilation progress streamed from `recompile.py --progress`, and
+  `BuildService` persists step advancement on completion so leaving the app or
+  recreating the setup screen cannot restart a running or finished build.
 
 ## 0.7.0 (2026-11-29)
 
