@@ -4,6 +4,13 @@ The changes in each release of ss-delta. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
+## Unreleased
+
+### Fixed
+
+* **Chinese save dialogs** use the Chinese firmware font first, so characters
+  such as `毕` in `读取完毕。` display correctly after loading a save.
+
 ## 0.7.0 (2026-11-29)
 
 ### New
