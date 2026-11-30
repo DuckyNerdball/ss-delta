@@ -8,6 +8,15 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ### Fixed
 
+* **Throw offering crash during Kalem's and Calixto's quests**
+  ([#49](https://github.com/vita-recomps/ss-delta/issues/49)): packaged-mod CSV
+  merging no longer strips matching continuation lines from stock table rows,
+  fixing the crash when any player or ally casts Medium Elemental Throw
+  offerings (such as Kalem's Icerose Thorn (M) in *A Voice Lost Ch. 1* or
+  Calixto's Flamefiend's Arrowhead (M)). Existing installs with
+  `[game] spirits_offerings = true` automatically restore the stripped rows in
+  `ux0/rePatch/<title ID>/resource/data/pack/mount/retail/archive_patch3.pk`
+  on next launch (upgrading `spirits-offerings` to version 4).
 * **Chinese save dialogs** use the Chinese firmware font first, so characters
   such as `毕` in `读取完毕。` display correctly after loading a save.
 
