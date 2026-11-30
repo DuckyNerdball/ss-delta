@@ -4,10 +4,23 @@ The changes in each release of ss-delta. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
-## 0.7.1 (2026-11-30)
+## Unreleased
 
 ### Fixed
 
+* **Falcon Feather / Snowtuft evade distance above 30 fps**
+  ([#52](https://github.com/vita-recomps/ss-delta/issues/52)): added recompiler
+  overrides (`overrides/eboot.json`, feature `short_teleport_frame_time`) to
+  scale the unscaled per-frame gravity step in `ControlShortTeleport`
+  (`0x815273de` and `0x81527fe0`, shared across US/EU/AS 1.30) by `k²`
+  (`k = clamp(30 × dt, 0, 1)`). Previously, vertical velocity accumulated per
+  frame until the collision sweep's floor-slide cutoff (`dot > 0.99`) crushed
+  forward movement at 60/90/120 fps. Rebuilding the eboot module applies the
+  fix; 30 fps behavior is unchanged.
+
+## 0.7.1 (2026-11-30)
+
+### Fixed
 * **Throw offering crash during Kalem's and Calixto's quests**
   ([#49](https://github.com/vita-recomps/ss-delta/issues/49)): packaged-mod CSV
   merging no longer strips matching continuation lines from stock table rows,

@@ -725,6 +725,65 @@ hit, so the next cast of the chain doesn't connect; at 30 it works.
   hit frame), against 0.434 at 60. At 30 fps the steps are as before,
   frame for frame.
 
+### Falcon Feather / short-teleport evades above 30 fps [local, 2026-11-30; GitHub issue #52]
+
+Reported (Asia `PCSD00079` 1.30, v0.7.0): Small Falcon Feather's evade
+distance matches Vita at 30 fps, gets noticeably shorter at 60 fps, much
+shorter at 90 fps, and barely moves forward at 120 fps.
+
+* **What they are.** Despite the superficial similarity to Blitz (#14),
+  Falcon Feather offerings are magic system 32 (not Blitz's system 14),
+  gimmick type 16 (`param0 = 1`, buff bit `0x2` at `player + 0x248`):
+  Falcon Feather S/M/L/+ (`292000`/`292010`/`292020`/`812000`: distance/duration
+  `10/0.2 s`, `13/0.3 s`, `15/0.4 s`, `15/0.2 s`), Snowtuft / Elf Queen S/M/L/+
+  (`503100`/`503110`/`503120`/`876000`: `13/0.15 s`, `15/0.17 s`, `18/0.2 s`,
+  `17/0.2 s`), and Spirits' Falconfeather (`601800`: `6/0.18 s`). Evading
+  with the buff active (`f_8134d650` on Cross release while holding the left
+  stick) enters state `0x38` under `ControlShortTeleport` (`0x815271fa`).
+* **Root cause.** `ControlShortTeleport` already scales its horizontal step
+  by the frame time (`(distance * dt) / duration`, e.g. `50 * dt` for Small
+  Falcon Feather) and counts down its duration in seconds (`[r4 + 0x38]`).
+  However, at both calls to the shared mover `0x8136eeca` — the startup move
+  (`0x81527fe0`) and the main teleport step (`0x815273de`) — it passes an
+  unscaled gravity step `vmov.f32 s3, #1.000000e+00` with `sb = 0`. In
+  `0x8136eeca` (`0x8136f1a4`–`0x8136f1e4`), `[caster + 0x13f8]` accumulates
+  `s3 * [caster + 0x1408] = (0, -1, 0)` every frame and is not cleared on
+  floor contact while `sb = 0`. After `n` frames, vertical velocity is `-n`
+  while horizontal step `h` shrinks as `1/fps`, so `|vy|/h` grows
+  quadratically with frame rate. The collision sweep `0x818bbb80` computes
+  `s0 = dot(normalize(D), (0, -1, 0))` and at `0x818bc386`–`0x818bc3dc`
+  attenuates floor-slide displacement whenever `s0 > 0.99f` (`|vy|/h > 7.02`),
+  crushing forward movement to near zero after the first few frames at high
+  frame rates.
+* **Fixed (D30):** recompiler overrides in `overrides/eboot.json` (feature
+  `short_teleport_frame_time`) replace `vmov.f32 s3, #1.000000e+00` at
+  `0x815273de` and `0x81527fe0` with `s3 = kc * kc` where
+  `kc = clamp(dt * 30.0f, 0.0f, 1.0f)` (`s0` already holds `dt` at both
+  sites). Both addresses are below `0x816b4689`, where US, EU, and AS 1.30
+  share identical code. At 30 fps and below, `kc = 1.0f` (exact no-op).
+* **Measured (`SE01A` `q_g0001`, NativeCPU, `vsync = false`, two evades per rate; `st_38_dist` is displacement in state `0x38`):**
+
+  | Offering | 30 fps before / after | 60 fps before / after | 90 fps before / after | 120 fps before / after |
+  |---|---|---|---|---|
+  | Small Falcon Feather (`292000`, `10 / 0.2 s`) | `10.57–10.72` / `10.61–10.64` (`min_vy -6.0`) | `7.20–7.31` (`-13`) / `10.14–10.91` (`-3.2`) | `3.73–3.77` (`-19`) / `10.57–10.65` (`-2.1`) | `2.17` (`-25`) / `10.06–10.71` (`-1.5` in teleport) |
+  | Large Falcon Feather (`292020`, `15 / 0.4 s`) | `14.23–14.39` / `14.40–14.55` (`min_vy -12.0`) | `4.87–4.89` (`-24`) / `13.80–13.93` (`-6.2`) | `2.18` (`-37`) / `14.01–14.57` (`-4.1`) | `1.24` (`-49`) / `14.03–14.72` (`-3.1`) |
+
+* **Audit of all other `0x8136eeca` callers and sibling movers:**
+  * `0x8153f206` (`ControlAssaultAttackExe`, Blitz): already fixed (#14).
+  * `0x81542e2a` (`ControlStraightTackle`, Phoenix/Pegasus Corkscrew Rush
+    `504700`/`504900`): live-verified clean across 30/60/90/120 fps
+    (`28.74` / `28.71` / `28.79` / `28.42` units, `2.45–2.48 s`,
+    `max_dy 1.48–1.52`).
+  * `0x81528f64` (`ControlSlider`, Incubus Canvas `509900`, buff `0x20000`,
+    states `0x61`/`0x62`): passes `s3 = 3.0f` with `sb = 1`, which scales
+    `q5` by `5 * dt` and resets vertical velocity on floor contact, avoiding
+    the `0.99` cutoff; live-measured `28.16` / `27.05` / `26.14` / `25.86`
+    units over `1.61–1.65 s` across 30/60/90/120 fps.
+  * `0x8151b938` (`s3 = 0.0f`, `dt`-scaled) and `0x8150cbb0`
+    (`ControlAttackTabooCaduceus`, stationary `s1 = 0`, `s3 = 0.1f`): clean.
+  * Sibling movers (`0x8136b022`, `0x8136e7bc`, `0x8136f54e`) clear
+    `[caster + 0x13f8]` on floor contact.
+
 ### The loading screen at 60 fps [local, 2026-11-23]
 
 Why the quest-start loading screen never ended at 60 fps (02-baseline,

@@ -1,6 +1,6 @@
 {
-  "_comment": "Fixes to the 1.30 eboot's code, applied by the recompiler (third_party/recomp/recomp/recompile.py --overrides; game.json recomp_overrides). The game's bytes stay as they are; the JIT runs the original code. docs/decisions.md D30, docs/01-research.md 'Blitz offerings at 60 fps' and 'The loading screen at 60 fps'.",
-  "features": ["blitz_frame_time", "loading_race", "graphics_pool"],
+  "_comment": "Fixes to the 1.30 eboot's code, applied by the recompiler (third_party/recomp/recomp/recompile.py --overrides; game.json recomp_overrides). The game's bytes stay as they are; the JIT runs the original code. docs/decisions.md D30, docs/01-research.md 'Blitz offerings at 60 fps', 'Falcon Feather / short-teleport evades above 30 fps', and 'The loading screen at 60 fps'.",
+  "features": ["blitz_frame_time", "short_teleport_frame_time", "loading_race", "graphics_pool"],
   "prelude": [
     "#include <cmath>",
     "namespace armrecomp {",
@@ -56,6 +56,22 @@
       "insn": "vmul.f32 s0, s0, s4",
       "code": ["ctx->vfp.f[0] = fp_mul(ctx->vfp.f[0], 1.0f - std::pow(0.1f, ssd_blitz_k));"],
       "why": "Blitz: a factor that falls to a tenth each 30 fps frame (#14)"
+    },
+    {
+      "address": "815273de",
+      "insn": "vmov.f32 s3, #1.000000e+00",
+      "code": [
+        "{ const float k = ctx->vfp.f[0] * 30.0f; const float kc = k > 0.0f ? (k < 1.0f ? k : 1.0f) : 0.0f; ctx->vfp.f[3] = kc * kc; }"
+      ],
+      "why": "Short teleport (Falcon Feather / Snowtuft, ControlShortTeleport 0x815271fa): scale unscaled per-frame gravity step by k^2 so vertical velocity does not trigger the floor-slide clamp at >30 fps (#52)"
+    },
+    {
+      "address": "81527fe0",
+      "insn": "vmov.f32 s3, #1.000000e+00",
+      "code": [
+        "{ const float k = ctx->vfp.f[0] * 30.0f; const float kc = k > 0.0f ? (k < 1.0f ? k : 1.0f) : 0.0f; ctx->vfp.f[3] = kc * kc; }"
+      ],
+      "why": "Short teleport startup move (ControlShortTeleport 0x815271fa): same k^2 gravity step scaling (#52)"
     },
     {
       "address": "812b50e0",
