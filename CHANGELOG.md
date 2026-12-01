@@ -8,6 +8,9 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ### Fixed
 
+* **Chinese save dialogs** load firmware fonts from Windows paths with
+  Chinese characters and can fall back to another font for individual
+  missing glyphs, including `时` and `毕` when creating a save.
 * **Falcon Feather / Snowtuft evade distance above 30 fps**
   ([#52](https://github.com/vita-recomps/ss-delta/issues/52)): added recompiler
   overrides (`overrides/eboot.json`, feature `short_teleport_frame_time`) to
