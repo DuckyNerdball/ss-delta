@@ -6,6 +6,16 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ## Unreleased
 
+### New
+
+* **Settings menu and setup translations** for French, Spanish, German,
+  Italian, Brazilian Portuguese, Traditional Chinese, Simplified Chinese,
+  and Korean, alongside English. The settings menu follows the game language
+  by default and has a live **Menu language** override. Desktop and Android
+  setup follow the system language when supported and have their own
+  language selector. A Chinese-speaking playtester approved the Chinese menu
+  and setup translations. The other translations are awaiting playtesting.
+
 ### Fixed
 
 * **Chinese save dialogs** load firmware fonts from Windows paths with
