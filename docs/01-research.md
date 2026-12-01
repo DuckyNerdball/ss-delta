@@ -932,6 +932,80 @@ state was 1.605 seconds at 30 fps and 1.596 at 60 fps. The homing paths
 varied between the two fights. The checked cases did not require a new
 eboot override.
 
+### The Lost Song crash on Asia 1.30 ([#54](https://github.com/vita-recomps/ss-delta/issues/54), 2026-12-01)
+
+The v0.7.0 crash report is from the first Siren pact on Icarus Ranch.
+Asia 1.30 Stage Select identifies it as entry 94, `q_e1501` / `ST07A`
+(失去的歌聲 第一章, 伊卡洛斯牧場). Entry 538, `q_y1101` / `ST04B`,
+also has a Siren, in the depths of Pandora's cave (潘朵拉洞窟最深部).
+In the Asia archive, `peculiar_npc_table.csv` assigns `ch9004_42+S`
+to `Q_e1501`. Its `chara_id_table.csv` row selects Rumpel's `np442`
+loadout, which includes Icerose Thorn (M), item `122230`, pack `1122010`.
+The first 19 native eboot frames in the
+[crash log](https://github.com/user-attachments/files/35652865/vita3k.1.log)
+match the DLL offsets of the known `MagicThrow` crash in
+[#49](https://github.com/vita-recomps/ss-delta/issues/49), starting at
+`+0x2ADECB7`. The host read address `0x401000378` corresponds to guest
+`0x01000378` at Vita3K's preferred Windows memory base. The log shows the
+Spirits' offerings gift and the rePatch `archive_patch3` override. The
+restart log reaches other encounters and exits normally.
+
+Applying the legacy merge logic in memory to the Asia 1.30 table removed
+71 stock rows and reduced all four Medium Elemental Throw packs (`1121010`,
+`1122010`, `1124010`, `1125010`) from five rows to one. An existing Asia
+archive built with the version 4 merge retained all five rows in each pack.
+The [v0.7.1 repair](https://github.com/vita-recomps/Vita3K/commit/71efe22954ea4a484e2593ebfca6da18ceca7561)
+applies to PCSD00079. The shared stack and data defect point to #49 as the
+likely cause. The report does not identify which cast was in flight.
+
+On Windows, the v0.7.1 release upgraded an existing isolated PCSD00079
+v3 install at launch with `game.spirits_offerings=true`. Before launch,
+each of the four packs had one row in rePatch and five in stock. The
+runtime logged restoration of `magic_eff_pack_param_ply.csv` and wrote
+`spirits-offerings@4` to `.merged`. A read-only check with
+`tools/lspk.py` found five rows in each installed pack and verified the
+entire sequence of CSV lines against stock followed by the package rows.
+
+The expanded `packaged_mods` CTest exercises both the older unrecorded
+US upgrade and the PCSD00079 v3 archive with a matching `.merged` record.
+It compares the whole restored table, including four continuation rows
+per pack, and checks that an unrelated rePatch edit survives. Rebuilt and
+passed (1/1) with:
+
+```sh
+python -I third_party/recomp/tools/build-vita3k.py --project . --games-only --target packaged_mods_tests
+ctest --test-dir build/vita3k-games -C RelWithDebInfo -R "^packaged_mods$" --no-tests=error --output-on-failure
+```
+
+Gameplay setup used Windows 11, NativeCPU, Vulkan, a 45 fps target and
+4× scale (3840×2176). With `$game` pointing to the isolated Windows
+install, the launch command was:
+
+```powershell
+python -I third_party/recomp/tools/v3kdrive.py $game start --title-id PCSD00079 --set display.frame_rate=45 --set display.scale=4 --set game.spirits_offerings=true --set game.language=chinese_t --set game.skip_intro=true
+```
+
+The v0.7.1 release reached Siren combat on `ST04B` with two Stage
+Select allies and returned to Stage Select. A direct Stage Select run
+also loaded the ranch. For the journal route, the copied US slot was
+imported with `ss-delta.exe --title-id PCSD00079 --slot 2 --quiet
+--import-save <save-folder>`. The Asia game requested missing add-on
+content. After installing the Asia English Voice-over Pack into the
+scratch filesystem, Gamora loaded at Life 1 / Magic 99, entered Grimm's
+first Lost Song pact with Rumpel and saved back to slot 2. This worked
+with the original character data. The journal run used runtime
+`d80d49f1`, a descendant of the v0.7.1 pin. The in-game window reported
+Vulkan, 3840×2176 and 32 fps during combat with the 45 fps target.
+
+The journal replay reached Siren combat with Rumpel. His six equipped
+offerings matched the story loadout, including `122230` in the second
+slot. After Gamora fell, Rumpel sacrificed her and the fight continued in
+spirit form. The party lost. The game displayed the failed-pact results
+for Siren at Icarus Ranch, offered to save and returned to Grimm's journal
+without an unexpected exit. Neither this run nor the separate Pandora
+Stage Select run established a victory. Rumpel's equipped offering was
+verified, but an individual Medium Ice throw cast was not identified.
+
 ### The Graphics pool and the journal crash [local, 2026-11-25]
 
 A RecompLauncher player (0.5.0, EU game) reported a crash when Seeing
