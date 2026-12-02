@@ -1341,6 +1341,12 @@ keeps running under the Settings menu's existing pause rules.
 * **Classic** preserves the original stick response. **Fixed** uses the
   drawn center. **Floating** starts where the thumb lands within its
   activation area. The editor draws that area as a dashed blue circle.
+* The right stick’s **Swipe camera** mode hides the stick during play.
+  Start a drag inside its dashed area and move your finger to turn.
+  Move or resize the area in the editor and adjust X and Y sensitivity
+  and inversion in the stick’s options. Buttons and the marked Vita
+  touch spots take priority. Touches that start outside the area
+  work as before.
 * Move or collapse the toolbar to reach controls behind it. **Save**
   applies the layout and returns to the game. **Cancel** discards the
   draft (asking to confirm when there are unsaved changes). Android Back
