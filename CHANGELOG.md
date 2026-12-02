@@ -6,6 +6,12 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ## Unreleased
 
+* **Japanese interface**: select **日本語** in desktop or Android setup, or
+  under **Game → Menu language** in the settings menu. Setup also selects
+  Japanese automatically on Japanese-language systems. The menu language can
+  be set independently of the game's text in the US, EU, and Asia editions.
+  The Japanese game edition is still unsupported.
+
 * **Russian interface**: choose **Русский** in the desktop or Android setup
   language picker, or under **Game → Menu language** in the settings menu.
   Both work with the stock game in any supported region. The Russian settings
