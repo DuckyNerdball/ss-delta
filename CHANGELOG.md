@@ -8,6 +8,14 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ### New
 
+* **Android GPU driver setup** ([#56](https://github.com/vita-recomps/ss-delta/issues/56),
+  [#58](https://github.com/vita-recomps/ss-delta/issues/58)): added an
+  **Install GPU driver…** button on the Android setup screen so custom
+  `.adpkg.zip` drivers can be imported on-device before building or after a
+  failed code scan without a PC. Expanded the automatic Turnip download offer
+  to Adreno 618–699 and Snapdragon G3x Gen 2 (`A32`) with Turnip T23, and to
+  Adreno 800–899 (Snapdragon 8 Elite) plus Snapdragon G3 Gen 3 (`A33`) / G2
+  Gen 2 (`A22`) with experimental Turnip T30 (Mesa 26.3.0).
 * **Android swipe camera** ([#53](https://github.com/vita-recomps/ss-delta/issues/53))
   adds a **Swipe camera** option for the right stick in **Settings → Controls →
   Edit touch layout**. Start a drag in the adjustable swipe area to turn the
@@ -26,6 +34,15 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ### Fixed
 
+* **Android GPU driver recovery and crash diagnostics**
+  ([#56](https://github.com/vita-recomps/ss-delta/issues/56),
+  [#58](https://github.com/vita-recomps/ss-delta/issues/58)): installing a new
+  or updated driver package into `files/drivers/` now automatically resets
+  `[debug] gpu_driver` from `system` back to `auto` so it takes effect even
+  after an earlier startup crash-guard fallback, and a missing named driver
+  falls back to `auto`. Unhandled `SIGSEGV`/`SIGBUS` faults on Android, Linux,
+  and macOS now log the faulting PC, LR, `dladdr()` module/symbol, unwound
+  backtrace, and a flushed trailing `Crash summary:` line to `vita3k.log`.
 * **Android frame pacing** sends Android the selected FPS at launch and when
   it changes in-game. This lets Android choose a compatible display mode,
   such as 120 Hz for 40 fps.
