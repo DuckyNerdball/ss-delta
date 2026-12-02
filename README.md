@@ -8,7 +8,7 @@
 [![Downloads](https://img.shields.io/github/downloads/vita-recomps/ss-delta/total?style=flat-square)](https://github.com/vita-recomps/ss-delta/releases)
 [![Stars](https://img.shields.io/github/stars/vita-recomps/ss-delta?style=flat-square)](https://github.com/vita-recomps/ss-delta/stargazers)
 [![Licence](https://img.shields.io/badge/licence-MIT%20%C2%B7%20Vita3K%20fork%20GPL--2.0-blue?style=flat-square)](#licence)
-[![Last commit](https://img.shields.io/github/last-commit/vita-recomps/ss-delta/main?style=flat-square)](https://github.com/vita-recomps/ss-delta/commits/main)
+[![Installer links](https://img.shields.io/github/actions/workflow/status/vita-recomps/ss-delta/links.yml?branch=main&style=flat-square&label=installer%20links)](https://github.com/vita-recomps/ss-delta/actions/workflows/links.yml)
 [![Issues](https://img.shields.io/github/issues/vita-recomps/ss-delta?style=flat-square)](https://github.com/vita-recomps/ss-delta/issues)
 
 ![Windows x64](https://img.shields.io/badge/Windows-x64-0078D6?style=flat-square&logo=windows&logoColor=white)
@@ -18,6 +18,7 @@
 ![Android arm64](https://img.shields.io/badge/Android-arm64-3DDC84?style=flat-square&logo=android&logoColor=white)
 ![Vulkan](https://img.shields.io/badge/Vulkan-AC162C?style=flat-square&logo=vulkan&logoColor=white)
 ![Metal](https://img.shields.io/badge/Metal-MoltenVK-444444?style=flat-square&logo=apple&logoColor=white)
+[![Ad Hoc: 1–4 players](https://img.shields.io/badge/Ad%20Hoc-1%E2%80%934%20players-5865F2?style=flat-square)](docs/ONLINE-PLAY.md)
 
 <a href="https://recomplauncher.com/game/ss-delta"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
 
