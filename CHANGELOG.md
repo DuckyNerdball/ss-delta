@@ -8,6 +8,12 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ### New
 
+* **Android swipe camera** ([#53](https://github.com/vita-recomps/ss-delta/issues/53))
+  adds a **Swipe camera** option for the right stick in **Settings → Controls →
+  Edit touch layout**. Start a drag in the adjustable swipe area to turn the
+  camera. Buttons and marked Vita touch spots take priority.
+* **Android launcher and setup** use an adaptive red delta icon and a restyled
+  setup screen with clearer primary actions and build progress.
 * **Settings menu and setup translations** for French, Spanish, German,
   Italian, Brazilian Portuguese, Traditional Chinese, Simplified Chinese,
   and Korean, alongside English. The settings menu follows the game language
@@ -18,6 +24,9 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ### Fixed
 
+* **Android frame pacing** sends Android the selected FPS at launch and when
+  it changes in-game. This lets Android choose a compatible display mode,
+  such as 120 Hz for 40 fps.
 * **Chinese save dialogs** load firmware fonts from Windows paths with
   Chinese characters and can fall back to another font for individual
   missing glyphs, including `时` and `毕` when creating a save.
