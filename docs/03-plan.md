@@ -49,9 +49,11 @@ retest with the existing rebuild path. Complete the other checks in
 
 Keep wider-screen layout ([#55](https://github.com/vita-recomps/ss-delta/issues/55)),
 the reported opening audio desync and further low-end tuning (#53), the intro
-softlock ([#57](https://github.com/vita-recomps/ss-delta/issues/57)), and Adreno
-830 setup support ([#58](https://github.com/vita-recomps/ss-delta/issues/58))
-as separate follow-ups. The RP5 rebuild report
+softlock ([#57](https://github.com/vita-recomps/ss-delta/issues/57)) as
+separate follow-ups. The setup screen now offers manual GPU driver import
+and experimental Turnip for Adreno 830. Setup on Adreno 830 still needs a
+device test ([#58](https://github.com/vita-recomps/ss-delta/issues/58)).
+The RP5 rebuild report
 ([#56](https://github.com/vita-recomps/ss-delta/issues/56)) is a reason to
 exercise the upgrade check and still needs its own reproduction.
 
