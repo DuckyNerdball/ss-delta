@@ -74,6 +74,33 @@ shows them.
   keep them without using them. On Android that toggle is the only way to
   turn mods off for now.
 
+## DjonMarvel Russian translation (EU 1.30)
+
+For just the Russian interface, select **Русский** in **Setup language** or
+in **Game → Menu language** (F1, or hold Select). Both choices are available
+with a stock US, EU, or Asia installation. The pack below translates the game itself.
+
+In builds with the DjonMarvel importer, install the **European game
+(`PCSF00532`) at update 1.30**, then:
+
+1. Use the desktop setup's add-on row or Android's **Add an add-on** and
+   pick the May 2024 translation's original **`rePatch.zip`**. A ZIP
+   previously converted by `tools/djonmarvel-ru.py` works here too.
+2. Confirm **Install and select Russian**. The next launch uses the EU
+   game with **Русский** selected. The CLI accepts either ZIP through
+   `--dump` and selects Russian automatically.
+3. To switch back, choose **Game → Language → English** and restart.
+   The installed pack remains available. On desktop, remove it with
+   `--remove-mod djonmarvel-ru`.
+
+The importer reads 430 translated game assets and names the restored
+Spirits' Falconfeather offering «Соколиное перо духов». The 26 Vita
+manual pages stay in the original ZIP. On v0.7.0–v0.7.2, import a
+previously converted ZIP and select **Русский** manually.
+
+The [translation team's credits](https://cloud.mail.ru/public/ogH3/RPPJJpWZf/Soul%20Sacrifice%20Delta.txt)
+cover the translation, editing, textures, fonts, manual and tools.
+
 ## The Original Raiments without ModDB
 
 The two raiments come from the first *Soul Sacrifice*, and ss-delta can't

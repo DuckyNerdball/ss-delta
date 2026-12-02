@@ -2390,3 +2390,15 @@ from the base `voice_jp.pk` with the default voices and from the add-on's
   Portraiture confirmed it uses the levels in the live save image.
   With the fix, the copied save loaded from its primary file with
   9,999,999 Lacrima and Life/Magic 99/99.
+
+### DjonMarvel Russian translation import (2026-12-02)
+
+Windows and an isolated ARM64 Android install on the AYN Thor accepted the
+May 2024 EU rePatch ZIP and a ZIP from the local converter through the
+add-on picker. Both confirmed the import and started EU 1.30 with Russian
+selected. All 430 installed assets matched the reference pack on both
+platforms. On Windows the merged archive matched too, including the
+restored Spirits' Falconfeather name. Cancelling preserved the settings
+and existing install. Reimport after removal, the earlier converter's
+placeholder name, a damaged converted ZIP and rejection without an EU
+installation were checked on Windows. The standard packaged-mod CTest passed.

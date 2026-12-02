@@ -4,6 +4,18 @@ The changes in each release of ss-delta. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
+## Unreleased
+
+* **Russian interface**: choose **Русский** in the desktop or Android setup
+  language picker, or under **Game → Menu language** in the settings menu.
+  Both work with the stock game in any supported region. The Russian settings
+  menu labels the recompiled code page **Нативный код**.
+
+* **DjonMarvel Russian translation** for EU 1.30: the add-on picker
+  recognizes the May 2024 rePatch ZIP and ZIPs made by the converter.
+  Confirming the import selects Russian for the next launch.
+  [Installation and credits](docs/MODS.md#djonmarvel-russian-translation-eu-130).
+
 ## 0.7.2 (2026-12-02)
 
 ### New
