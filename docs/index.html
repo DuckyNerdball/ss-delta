@@ -14,9 +14,12 @@
     <div class="shell header-inner">
       <a class="wordmark" href="index.html" aria-label="ss-delta home"><span aria-hidden="true">Δ</span> ss-delta</a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a href="screenshots.html">Screenshots</a>
-        <a href="costumes.html">Costume gallery</a>
+        <a href="#status">Status</a>
+        <a href="#features">Features</a>
         <a href="#play">Install</a>
+        <a href="#requirements">Requirements</a>
+        <a href="#changelog">Changelog</a>
+        <a href="#galleries">Galleries</a>
       </nav>
       <a class="source-link" href="https://github.com/vita-recomps/ss-delta">GitHub</a>
     </div>
@@ -24,76 +27,111 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="page-title">
-      <img class="hero-image" src="assets/screenshots/boss-dragon.jpg" width="1280" height="725" alt="" fetchpriority="high">
       <div class="shell hero-inner">
         <div class="hero-copy">
-          <p class="kicker">PlayStation Vita recompilation</p>
           <h1 id="page-title">Soul Sacrifice <span>Delta</span></h1>
-          <p class="hero-description">Return to Librom in a native port for Windows, Linux and Steam Deck, Apple Silicon Macs, and Android.</p>
+          <p class="hero-description">A native recompilation of the PlayStation Vita game. Bring your own copy and return to Librom at 60 FPS.</p>
           <div class="actions">
             <a class="button primary" href="https://github.com/vita-recomps/ss-delta/releases/latest">Download latest release</a>
             <a class="button secondary" href="#play">How to install</a>
           </div>
         </div>
+        <div class="hero-ornament" aria-hidden="true"></div>
       </div>
     </section>
 
-    <div class="feature-band">
-      <dl class="shell features">
-        <div><dt>60 FPS</dt><dd>Native code and higher rendering resolutions</dd></div>
-        <div><dt>Up to 4 players</dt><dd>Cross-platform Ad Hoc Play over LAN or VPN</dd></div>
-        <div><dt>Game update 1.30</dt><dd>Bring your own US, EU, or Asia dump</dd></div>
-      </dl>
+    <div class="shell section overview-grid">
+      <section id="status" aria-labelledby="status-heading">
+        <h2 id="status-heading">Status</h2>
+        <p><strong>Playable from opening to ending.</strong> The story and quest maps run natively. Quest rendering was checked on AMD and NVIDIA, and the final battle and ending were completed on AMD.</p>
+        <p>Ad Hoc Play works across Windows, Linux, macOS, and Android. See the <a href="https://github.com/vita-recomps/ss-delta/blob/main/docs/06-compatibility.md">compatibility matrix</a> for coverage and known issues.</p>
+      </section>
+      <section id="features" aria-labelledby="features-heading">
+        <h2 id="features-heading">Features</h2>
+        <ul class="feature-list">
+          <li><strong>Display.</strong> 60 FPS by default, with adjustable frame rate, native 3D resolution, and render scale.</li>
+          <li><strong>Multiplayer.</strong> Up to four players on one PC, over LAN, or over the internet through a VPN. <a href="https://github.com/vita-recomps/ss-delta/blob/main/docs/ONLINE-PLAY.md">Ad Hoc guide</a></li>
+          <li><strong>Controls.</strong> Remappable keys and gamepads, desktop mouse camera, and Android touch controls.</li>
+          <li><strong>Game content.</strong> Unlocked add-ons, Vita save import and export, and <a href="https://github.com/vita-recomps/ss-delta/blob/main/docs/MODS.md">rePatch and packaged mods</a>.</li>
+        </ul>
+      </section>
     </div>
 
-    <section class="shell section" aria-labelledby="gallery-heading">
-      <div class="section-heading">
-        <h2 id="gallery-heading">Galleries</h2>
-        <p>Explore the port in action, then browse the raiments and hoods restored through the add-ons.</p>
-      </div>
-      <div class="gallery-entries">
-        <a class="gallery-entry" href="screenshots.html">
-          <img src="assets/screenshots/quest-moon.jpg" alt="" width="1280" height="725" loading="lazy">
-          <div><h3>Screenshots</h3><p>Librom, quest arenas, and the choice to save or sacrifice.</p></div>
-        </a>
-        <a class="gallery-entry costume-entry" href="costumes.html">
-          <div class="portrait-pair" aria-hidden="true">
-            <img src="assets/screenshots/raiment-sylvan-f.jpg" alt="" width="561" height="535" loading="lazy">
-            <img src="assets/screenshots/raiment-soulbinder-m.jpg" alt="" width="561" height="535" loading="lazy">
+    <div class="setup-band">
+      <div class="shell section setup-grid">
+        <section id="play" aria-labelledby="install-heading">
+          <h2 id="install-heading">Install</h2>
+          <nav class="platform-links" aria-label="Jump to platform instructions">
+            <a href="#install-windows">Windows</a>
+            <a href="#install-linux">Linux &amp; Steam Deck</a>
+            <a href="#install-macos">macOS</a>
+            <a href="#install-android">Android</a>
+          </nav>
+          <ol class="install-steps">
+            <li>Download the release for your platform and open it as shown below.</li>
+            <li>Select your Soul Sacrifice Delta dump and supply the 1.30 update or licence if setup asks.</li>
+            <li>Choose <strong>Build</strong>. Setup fetches the Vita firmware from Sony and compiles locally. Choose <strong>Play</strong> when it finishes.</li>
+          </ol>
+          <div class="platform-grid">
+            <section id="install-windows" aria-labelledby="windows-heading">
+              <h3 id="windows-heading">Windows</h3>
+              <p>Extract the Windows ZIP and run <code>ss-delta.exe</code>.</p>
+              <a href="https://github.com/vita-recomps/ss-delta/blob/main/docs/INSTALLING.md#windows">Windows guide</a>
+            </section>
+            <section id="install-linux" aria-labelledby="linux-heading">
+              <h3 id="linux-heading">Linux &amp; Steam Deck</h3>
+              <p>Extract the Linux archive and run <code>ss-delta.x86_64</code>. On Deck, use Desktop Mode to set up and add the game to Steam for Game Mode.</p>
+              <a href="https://github.com/vita-recomps/ss-delta/blob/main/docs/INSTALLING.md#linux-and-the-steam-deck">Linux and Deck guide</a>
+            </section>
+            <section id="install-macos" aria-labelledby="macos-heading">
+              <h3 id="macos-heading">Apple Silicon macOS</h3>
+              <p>Extract the macOS archive and open <strong>Soul Sacrifice Delta.app</strong>. If macOS blocks it, use <strong>Open Anyway</strong> in Privacy &amp; Security.</p>
+              <a href="https://github.com/vita-recomps/ss-delta/blob/main/docs/INSTALLING.md#macos-apple-silicon">macOS guide</a>
+            </section>
+            <section id="install-android" aria-labelledby="android-heading">
+              <h3 id="android-heading">Android</h3>
+              <p>Install the APK, copy the dump to the device, and select it in setup. You can also build on a PC and transfer the game.</p>
+              <a href="https://github.com/vita-recomps/ss-delta/blob/main/docs/INSTALLING.md#android">Android guide</a>
+            </section>
           </div>
-          <div><h3>Costume gallery</h3><p>PSN gifts, Japan-exclusive raiments, hoods, and two costumes from the original game.</p></div>
-        </a>
+          <p class="launcher-links">Also listed on <a href="https://recomplauncher.com/game/ss-delta">RecompLauncher</a> and <a href="https://quiverlauncher.com/apps/soul-sacrifice-delta-ss-delta">Quiver Launcher</a>.</p>
+        </section>
+        <section id="requirements" aria-labelledby="requirements-heading">
+          <h2 id="requirements-heading">Requirements</h2>
+          <p>Your own <strong>Soul Sacrifice Delta 1.30</strong> dump for US (PCSA00152), EU (PCSF00532), or Asia (PCSD00079). The download includes the compiler and setup tools.</p>
+          <dl class="requirements-list">
+            <div><dt><a href="#install-windows">Windows</a></dt><dd>Windows 10 or 11, x64, Vulkan GPU.</dd></div>
+            <div><dt><a href="#install-linux">Linux &amp; Steam Deck</a></dt><dd>x64, glibc 2.30 or newer, Vulkan GPU.</dd></div>
+            <div><dt><a href="#install-macos">macOS</a></dt><dd>macOS 13.3 or newer on Apple Silicon.</dd></div>
+            <div><dt><a href="#install-android">Android</a></dt><dd>Android 9 or newer, ARM64, Vulkan. Allow about 10 GB of free space for an on-device build.</dd></div>
+          </dl>
+          <p>Desktop installs use about 4 GB, plus up to 2 GB during setup. First launch needs internet for the firmware unless you supply it yourself.</p>
+          <p><a href="https://github.com/vita-recomps/ss-delta/blob/main/docs/INSTALLING.md#what-you-need">Supported dump formats and setup requirements</a></p>
+        </section>
       </div>
-    </section>
+    </div>
 
-    <section class="install-section" id="play" aria-labelledby="install-heading">
-      <div class="shell section install-grid">
-        <div class="section-heading">
-          <h2 id="install-heading">Set up the port</h2>
-          <p>First launch builds the native game from your own Soul Sacrifice Delta 1.30 dump. The release includes the setup tools.</p>
-          <ul class="platforms" aria-label="Supported platforms">
-            <li>Windows</li><li>Linux &amp; Steam Deck</li><li>Apple Silicon macOS</li><li>Android</li>
-          </ul>
+    <div class="shell section overview-grid">
+      <section id="changelog" aria-labelledby="changelog-heading">
+        <h2 id="changelog-heading">Changelog</h2>
+        <!-- RELEASE_HIGHLIGHTS -->
+        <p><a href="changelog.html">Read the full changelog</a></p>
+      </section>
+      <section id="galleries" aria-labelledby="gallery-heading">
+        <h2 id="gallery-heading">Galleries</h2>
+        <div class="gallery-entries">
+          <a href="screenshots.html"><h3>Screenshots</h3><p>Librom, quests, and the choice to save or sacrifice.</p></a>
+          <a href="costumes.html"><h3>Costume gallery</h3><p>PSN gifts, Japan-exclusive raiments, hoods, and two original-game costumes.</p></a>
         </div>
-        <ul class="resource-list">
-          <li><a href="https://github.com/vita-recomps/ss-delta/blob/main/docs/INSTALLING.md">Read the installation guide</a><p>System requirements, game dumps, first launch, and updates.</p></li>
-          <li><a href="https://github.com/vita-recomps/ss-delta/blob/main/docs/ONLINE-PLAY.md">Set up Ad Hoc Play</a><p>Play on the same PC, across a LAN, or over the internet through a VPN.</p></li>
-          <li><a href="https://github.com/vita-recomps/ss-delta/blob/main/docs/MODS.md">Install mods</a><p>Use rePatch folders and packaged mods.</p></li>
-        </ul>
-        <div class="launchers">
-          <span>Also listed on</span>
-          <a href="https://recomplauncher.com/game/ss-delta">RecompLauncher</a>
-          <a href="https://quiverlauncher.com/apps/soul-sacrifice-delta-ss-delta">Quiver Launcher</a>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="shell footer-inner">
       <p>ss-delta is an unofficial fan project. Bring your own copy of the game.</p>
       <nav aria-label="Project links">
-        <a href="https://github.com/vita-recomps/ss-delta/blob/main/CHANGELOG.md">Changelog</a>
+        <a href="changelog.html">Changelog</a>
         <a href="https://github.com/vita-recomps/ss-delta/blob/main/docs/06-compatibility.md">Compatibility</a>
         <a href="https://github.com/vita-recomps/ss-delta/issues">Report an issue</a>
       </nav>
