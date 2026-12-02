@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="48" viewBox="0 0 224 48" role="img" aria-labelledby="title">
+  <title id="title">View on Quiver Launcher</title>
+  <style>
+    .frame { fill: #0b1018; stroke: #414b5a; }
+    .eyebrow { fill: #c7d0dc; }
+    .name { fill: #fff; }
+    .icon { stroke: #c4b5fd; }
+    @media (prefers-color-scheme: dark) {
+      .frame { fill: #f9f8fc; stroke: #cbc9d8; }
+      .eyebrow { fill: #535767; }
+      .name { fill: #171525; }
+      .icon { stroke: #62439d; }
+    }
+  </style>
+  <rect class="frame" x="0.5" y="0.5" width="223" height="47" rx="10"/>
+  <path class="icon" d="M24 13v13m-5-5 5 5 5-5M14 28v3a3 3 0 0 0 3 3h14a3 3 0 0 0 3-3v-3" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+    <text class="eyebrow" x="45" y="17" font-size="12" font-weight="500">View on</text>
+    <text class="name" x="45" y="36" font-size="20" font-weight="650">Quiver Launcher</text>
+  </g>
+</svg>
