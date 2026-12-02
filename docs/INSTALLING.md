@@ -265,8 +265,10 @@ or more.
    open-source GPU driver that draws this game's fog correctly, the first
    time: Download.
 
-After an app update the setup screen comes back and builds the native code
-again (your dump isn't needed). The game's files live in
+App updates reuse the installed native code when the build inputs and runtime
+ABI match. The first update from an older setup may require a one-time rebuild,
+and updates that change those inputs open setup again. You can rebuild from
+your installed game without selecting the dump again. The game's files live in
 `Android/data/io.github.vitarecomps.ssdelta/files/` on the device
 (`ss-delta.ini` there holds the settings, `setup.log` the setup's log);
 uninstalling the app deletes them, saves included. Holding Select opens
@@ -680,5 +682,7 @@ anything from `fs/`.
 
 Press F5 the moment something goes wrong: the log gets a line `User mark N
 at frame F`, and the issue can say "after mark 2". Stutters show up on
-their own as `Hitch` lines (frames slower than 100 ms, with the shaders
-built meanwhile; `[debug] hitch_log_ms` sets the limit).
+their own as `Hitch` lines, with the number of shader pipelines built during
+the frame. The default threshold is 100 ms. For dips below 30 fps, set
+`hitch_log_ms = 36` under `[debug]` in `ss-delta.ini`, restart, and capture the log
+with screen recording off.

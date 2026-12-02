@@ -27,6 +27,36 @@ and [D1](decisions.md):
 
 ---
 
+## v0.7.2 release scope
+
+Ship Android swipe camera, the launcher icon and setup refresh, and Android
+display pacing. Ship the 640×368 native 3D option on all platforms, settings and
+setup translations, the Chinese save-dialog font fallback, and the Falcon
+Feather / Snowtuft fix above 30 fps ([#52](https://github.com/vita-recomps/ss-delta/issues/52)).
+Describe 640×368 as another resolution choice. The performance gain on Adreno
+710 still needs a device test ([#53](https://github.com/vita-recomps/ss-delta/issues/53)).
+
+Include Android native-module reuse and setup timing logs once a signed build
+completes the Android upgrade checks. The evade fix changes the recompiled
+eboot, so upgrading an on-device build from v0.7.1 must rebuild once. Verify
+that the rebuild uses the installed game, preserves saves and settings, writes
+the new build record, and reaches a quest. Then install a signed APK with the
+same native inputs and a higher version code and confirm it skips rebuilding.
+If the rebuild fails, hold the release. If only reuse fails, defer reuse and
+retest with the existing rebuild path. Complete the other checks in
+[BUILDING](BUILDING.md#before-publishing-a-draft), including the Windows
+`--android` route.
+
+Keep wider-screen layout ([#55](https://github.com/vita-recomps/ss-delta/issues/55)),
+the reported opening audio desync and further low-end tuning (#53), the intro
+softlock ([#57](https://github.com/vita-recomps/ss-delta/issues/57)), and Adreno
+830 setup support ([#58](https://github.com/vita-recomps/ss-delta/issues/58))
+as separate follow-ups. The RP5 rebuild report
+([#56](https://github.com/vita-recomps/ss-delta/issues/56)) is a reason to
+exercise the upgrade check and still needs its own reproduction.
+
+---
+
 ## Phase 0 — Workspace, decryption, baseline (S) ☑
 
 * ☑ Research snapshot ([01-research](01-research.md)).

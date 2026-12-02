@@ -1026,8 +1026,9 @@ The APK now sets the game up itself when it has the build tools (D27).
 `BuildActivity` when:
 
 * the game isn't installed, or has no native modules; or
-* the modules carry an older stamp (`android-build.json`: the APK's
-  `versionCode` and its tools' SHA-256); or
+* the on-device build record (`android-build.json`) has a different native
+  build fingerprint or runtime ABI, or one of its recorded module files is
+  missing or truncated; or
 * a setup is under way.
 
 Modules a PC put there (no `android-build.json`) are left alone.
@@ -1084,9 +1085,11 @@ in front of the steps that start the game's activity and the setup waited
 for the answer; since fork `34c696d7` it is asked as the setup screen
 opens. The service's output also goes to `setup.log` in the game's folder.
 
-**After an app update** the stamp changes and the setup opens again. When
-the game is installed and its dumps are there, **Build** needs no dump: the
-build step alone runs.
+**After an app update** matching native modules are reused. Existing records
+that only identify the APK version and ZIP can require a one-time rebuild.
+When the game is installed and its dumps are there, **Build** uses those
+dumps. The setup log records recompilation, compilation and installation
+times, along with available RAM and the compiler worker count.
 
 **Checked on the Thor** (a test package, from a fresh install, the US dump
 in `Download`):
