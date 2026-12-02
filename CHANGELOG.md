@@ -49,7 +49,9 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 * **Android updates** reuse the installed native game modules when the build
   inputs and runtime ABI match. Updating an on-device build from 0.7.1
   rebuilds once to apply the evade fix below. Setup logs show available RAM,
-  compiler workers, and the time spent in each build stage.
+  compiler workers, and the time spent in each build stage. A successful
+  `--android` transfer removes the old on-device build record so the app
+  can launch with the PC-built modules.
 * **Chinese save dialogs** load firmware fonts from Windows paths with
   Chinese characters and can fall back to another font for individual
   missing glyphs, including `时` and `毕` when creating a save.

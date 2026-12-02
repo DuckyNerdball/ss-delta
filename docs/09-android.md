@@ -1031,7 +1031,9 @@ The APK now sets the game up itself when it has the build tools (D27).
   missing or truncated; or
 * a setup is under way.
 
-Modules a PC put there (no `android-build.json`) are left alone.
+Modules a PC put there (no `android-build.json`) are left alone. The PC
+marks the transfer incomplete before replacing modules and removes that
+record once every module has arrived.
 
 **The screen:**
 
