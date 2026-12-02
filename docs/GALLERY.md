@@ -30,15 +30,15 @@ Great Seer is only for male sorcerers.
 
 | Raiment | Female | Male |
 |---|---|---|
-| **Soulbinder** | ![Soulbinder, female](assets/screenshots/raiment-soulbinder-f.jpg) | ![Soulbinder, male](assets/screenshots/raiment-soulbinder-m.jpg) |
-| **Fox**<br>(gift "Necky") | ![Fox, female](assets/screenshots/raiment-fox-f.jpg) | ![Fox, male](assets/screenshots/raiment-fox-m.jpg) |
-| **Slave** | ![Slave, female](assets/screenshots/raiment-slave-f.jpg) | ![Slave, male](assets/screenshots/raiment-slave-m.jpg) |
-| **Great Seer**<br>(gift "Archsorcerer") | male only | ![Great Seer, male](assets/screenshots/raiment-great-seer-m.jpg) |
-| **Mad Witch** | ![Mad Witch, female](assets/screenshots/raiment-mad-witch-f.jpg) | female only |
-| **Easterner** | ![Easterner, female](assets/screenshots/raiment-easterner-f.jpg) | ![Easterner, male](assets/screenshots/raiment-easterner-m.jpg) |
-| **Disciple**<br>(gift "Saint") | ![Disciple, female](assets/screenshots/raiment-disciple-f.jpg) | ![Disciple, male](assets/screenshots/raiment-disciple-m.jpg) |
-| **Beast** | ![Beast, female](assets/screenshots/raiment-beast-f.jpg) | ![Beast, male](assets/screenshots/raiment-beast-m.jpg) |
-| **White Cat** | ![White Cat, female](assets/screenshots/raiment-white-cat-f.jpg) | female only |
+| **Soulbinder** | ![Soulbinder, female](../site/assets/screenshots/raiment-soulbinder-f.jpg) | ![Soulbinder, male](../site/assets/screenshots/raiment-soulbinder-m.jpg) |
+| **Fox**<br>(gift "Necky") | ![Fox, female](../site/assets/screenshots/raiment-fox-f.jpg) | ![Fox, male](../site/assets/screenshots/raiment-fox-m.jpg) |
+| **Slave** | ![Slave, female](../site/assets/screenshots/raiment-slave-f.jpg) | ![Slave, male](../site/assets/screenshots/raiment-slave-m.jpg) |
+| **Great Seer**<br>(gift "Archsorcerer") | male only | ![Great Seer, male](../site/assets/screenshots/raiment-great-seer-m.jpg) |
+| **Mad Witch** | ![Mad Witch, female](../site/assets/screenshots/raiment-mad-witch-f.jpg) | female only |
+| **Easterner** | ![Easterner, female](../site/assets/screenshots/raiment-easterner-f.jpg) | ![Easterner, male](../site/assets/screenshots/raiment-easterner-m.jpg) |
+| **Disciple**<br>(gift "Saint") | ![Disciple, female](../site/assets/screenshots/raiment-disciple-f.jpg) | ![Disciple, male](../site/assets/screenshots/raiment-disciple-m.jpg) |
+| **Beast** | ![Beast, female](../site/assets/screenshots/raiment-beast-f.jpg) | ![Beast, male](../site/assets/screenshots/raiment-beast-m.jpg) |
+| **White Cat** | ![White Cat, female](../site/assets/screenshots/raiment-white-cat-f.jpg) | female only |
 
 The gifts also include the eight hoods [below](#hoods) and the Fox Sigil
 (a sigil for the right arm, not pictured).
@@ -51,8 +51,8 @@ by default; Japan-only raiments on the settings menu's Game page).
 
 | Raiment | Female | Male |
 |---|---|---|
-| **Sylvan** | ![Sylvan, female](assets/screenshots/raiment-sylvan-f.jpg) | ![Sylvan, male](assets/screenshots/raiment-sylvan-m.jpg) |
-| **Benkei** | ![Benkei, female](assets/screenshots/raiment-benkei-f.jpg) | ![Benkei, male](assets/screenshots/raiment-benkei-m.jpg) |
+| **Sylvan** | ![Sylvan, female](../site/assets/screenshots/raiment-sylvan-f.jpg) | ![Sylvan, male](../site/assets/screenshots/raiment-sylvan-m.jpg) |
+| **Benkei** | ![Benkei, female](../site/assets/screenshots/raiment-benkei-f.jpg) | ![Benkei, male](../site/assets/screenshots/raiment-benkei-m.jpg) |
 
 ## Hoods
 
@@ -61,14 +61,14 @@ first colour.
 
 | Hood | Female | Male |
 |---|---|---|
-| **Fox Hood** | ![Fox Hood, female](assets/screenshots/hood-fox-hood-f.jpg) | ![Fox Hood, male](assets/screenshots/hood-fox-hood-m.jpg) |
-| **Demon's Horns** | ![Demon's Horns, female](assets/screenshots/hood-demons-horns-f.jpg) | ![Demon's Horns, male](assets/screenshots/hood-demons-horns-m.jpg) |
-| **Golden Mask** | ![Golden Mask, female](assets/screenshots/hood-golden-mask-f.jpg) | ![Golden Mask, male](assets/screenshots/hood-golden-mask-m.jpg) |
-| **Mind's Eyewear** | ![Mind's Eyewear, female](assets/screenshots/hood-minds-eyewear-f.jpg) | ![Mind's Eyewear, male](assets/screenshots/hood-minds-eyewear-m.jpg) |
-| **Wizard's Hat** | ![Wizard's Hat, female](assets/screenshots/hood-wizards-hat-f.jpg) | ![Wizard's Hat, male](assets/screenshots/hood-wizards-hat-m.jpg) |
-| **Magic Helm** | ![Magic Helm, female](assets/screenshots/hood-magic-helm-f.jpg) | ![Magic Helm, male](assets/screenshots/hood-magic-helm-m.jpg) |
-| **Polytan Hood** | ![Polytan Hood, female](assets/screenshots/hood-polytan-hood-f.jpg) | ![Polytan Hood, male](assets/screenshots/hood-polytan-hood-m.jpg) |
-| **Possessed Mask** | ![Possessed Mask, female](assets/screenshots/hood-possessed-mask-f.jpg) | ![Possessed Mask, male](assets/screenshots/hood-possessed-mask-m.jpg) |
+| **Fox Hood** | ![Fox Hood, female](../site/assets/screenshots/hood-fox-hood-f.jpg) | ![Fox Hood, male](../site/assets/screenshots/hood-fox-hood-m.jpg) |
+| **Demon's Horns** | ![Demon's Horns, female](../site/assets/screenshots/hood-demons-horns-f.jpg) | ![Demon's Horns, male](../site/assets/screenshots/hood-demons-horns-m.jpg) |
+| **Golden Mask** | ![Golden Mask, female](../site/assets/screenshots/hood-golden-mask-f.jpg) | ![Golden Mask, male](../site/assets/screenshots/hood-golden-mask-m.jpg) |
+| **Mind's Eyewear** | ![Mind's Eyewear, female](../site/assets/screenshots/hood-minds-eyewear-f.jpg) | ![Mind's Eyewear, male](../site/assets/screenshots/hood-minds-eyewear-m.jpg) |
+| **Wizard's Hat** | ![Wizard's Hat, female](../site/assets/screenshots/hood-wizards-hat-f.jpg) | ![Wizard's Hat, male](../site/assets/screenshots/hood-wizards-hat-m.jpg) |
+| **Magic Helm** | ![Magic Helm, female](../site/assets/screenshots/hood-magic-helm-f.jpg) | ![Magic Helm, male](../site/assets/screenshots/hood-magic-helm-m.jpg) |
+| **Polytan Hood** | ![Polytan Hood, female](../site/assets/screenshots/hood-polytan-hood-f.jpg) | ![Polytan Hood, male](../site/assets/screenshots/hood-polytan-hood-m.jpg) |
+| **Possessed Mask** | ![Possessed Mask, female](../site/assets/screenshots/hood-possessed-mask-f.jpg) | ![Possessed Mask, male](../site/assets/screenshots/hood-possessed-mask-m.jpg) |
 
 ## From the original game (mod)
 
@@ -88,5 +88,5 @@ covers its legs.
 
 | Raiment | Female | Male |
 |---|---|---|
-| **ARKS Armor**<br>(*Phantasy Star Online 2*) | ![ARKS Armor, female](assets/screenshots/raiment-arks-armor-f.jpg) | ![ARKS Armor, male](assets/screenshots/raiment-arks-armor-m.jpg) |
-| **Dragonslayer**<br>(*Ragnarok Odyssey ACE*) | ![Dragonslayer, female](assets/screenshots/raiment-dragonslayer-f.jpg) | ![Dragonslayer, male](assets/screenshots/raiment-dragonslayer-m.jpg) |
+| **ARKS Armor**<br>(*Phantasy Star Online 2*) | ![ARKS Armor, female](../site/assets/screenshots/raiment-arks-armor-f.jpg) | ![ARKS Armor, male](../site/assets/screenshots/raiment-arks-armor-m.jpg) |
+| **Dragonslayer**<br>(*Ragnarok Odyssey ACE*) | ![Dragonslayer, female](../site/assets/screenshots/raiment-dragonslayer-f.jpg) | ![Dragonslayer, male](../site/assets/screenshots/raiment-dragonslayer-m.jpg) |

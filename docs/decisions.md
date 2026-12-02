@@ -44,8 +44,8 @@ exactly what the dynarmic fallback is for.
 * licences (RIF/work.bin);
 * firmware.
 
-Hashes, addresses, names and notes are fine. Amended by D23: a few
-screenshots for the README, in `docs/assets/screenshots/`.
+Hashes, addresses, names and notes are fine. D23 permits the existing
+gallery screenshots, now in `site/assets/screenshots/`.
 
 **Consequences:**
 
@@ -1010,6 +1010,10 @@ gameplay screenshots and the costume gallery on GitHub Pages. The
 README links to the site, and the original costume reference remains in
 the docs. The Pages workflow stages the site files and the existing JPEGs
 from this directory.
+
+**Update 3 (2026-12-02):** the site source and its existing JPEGs moved
+to `site/`. The costume reference in `docs/GALLERY.md` links to the same
+images at their new location.
 
 
 ## D24 — RecompLauncher support: recomplauncher.json in every release (accepted, 2026-11-18)

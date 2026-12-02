@@ -1,12 +1,13 @@
 param([Parameter(Mandatory)][string]$OutputDirectory)
 
 $ErrorActionPreference = 'Stop'
-$source = Join-Path $PSScriptRoot '../docs'
+$source = Join-Path $PSScriptRoot '../site'
 $outputAssets = Join-Path $OutputDirectory 'assets'
 $outputScreenshots = Join-Path $outputAssets 'screenshots'
 New-Item -ItemType Directory -Force -Path $outputScreenshots | Out-Null
 Copy-Item -LiteralPath (Join-Path $source 'screenshots.html'), (Join-Path $source 'costumes.html') -Destination $OutputDirectory
-Copy-Item -LiteralPath (Join-Path $source 'assets/site.css'), (Join-Path $source 'assets/site-gallery.js') -Destination $outputAssets
+$siteAssets = @('site.css', 'site-gallery.js', 'ss-delta-recomp-logo.png') | ForEach-Object { Join-Path $source "assets/$_" }
+Copy-Item -LiteralPath $siteAssets -Destination $outputAssets
 Copy-Item -Path (Join-Path $source 'assets/screenshots/*.jpg') -Destination $outputScreenshots
 
 $markdown = Get-Content -LiteralPath (Join-Path $PSScriptRoot '../CHANGELOG.md') -Raw
