@@ -1005,6 +1005,12 @@ female and male, from Raiments in Portraiture. They were taken with
 cropped to the character and scaled to two thirds. The mod's two raiments
 are shown in a section of their own that says they aren't in ss-delta.
 
+**Update 2 (2026-12-02):** the project site presents the same eight
+gameplay screenshots and the costume gallery on GitHub Pages. The
+README links to the site, and the original costume reference remains in
+the docs. The Pages workflow stages the site files and the existing JPEGs
+from this directory.
+
 
 ## D24 — RecompLauncher support: recomplauncher.json in every release (accepted, 2026-11-18)
 

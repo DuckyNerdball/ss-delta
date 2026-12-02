@@ -1,5 +1,7 @@
 # Add-on gallery
 
+[Browse the costume gallery on the project site](https://vita-recomps.github.io/ss-delta/costumes.html).
+
 The raiments and hoods that ss-delta adds to *Soul Sacrifice Delta* beyond
 the add-ons the game already unlocks
 ([#11](https://github.com/vita-recomps/ss-delta/issues/11)), and the two

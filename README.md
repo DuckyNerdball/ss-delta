@@ -24,6 +24,7 @@
 <a href="https://quiverlauncher.com/apps/soul-sacrifice-delta-ss-delta"><img src="docs/assets/quiver-badge.svg" width="224" height="48" alt="View on Quiver Launcher"></a>
 
 **[Download the latest release](https://github.com/vita-recomps/ss-delta/releases/latest)** ·
+[Project site](https://vita-recomps.github.io/ss-delta/) ·
 [Installation guide](docs/INSTALLING.md) ·
 [Online play](docs/ONLINE-PLAY.md) ·
 [Mods](docs/MODS.md) ·
@@ -42,8 +43,8 @@ loads, are recompiled ahead of time to C++ and run natively inside a fork of
 Vita3K, which supplies the rest of the console.
 
 > This repository and its releases contain *no* game data, *no* firmware and
-> *no* code derived from the game, apart from the README's
-> [screenshots](#screenshots). You bring your own dump; everything
+> *no* code derived from the game, apart from the
+> [gallery screenshots](#screenshots). You bring your own dump; everything
 > game-derived is generated on your computer from it. See
 > [D2](docs/decisions.md) and [D23](docs/decisions.md).
 
@@ -98,7 +99,8 @@ Compared with running the game in Vita3K:
 * **The add-ons unlocked.** Their content is in the game since update
   1.30, and PSN, which recorded the purchases, is closed
   ([D14](docs/decisions.md)): PSN gifts, Japan-only raiments
-  ([gallery](docs/GALLERY.md)), the original game's 20 Spirits' offerings
+  ([costume gallery](https://vita-recomps.github.io/ss-delta/costumes.html)),
+  the original game's 20 Spirits' offerings
   ([ORIGINAL-CONTENT](docs/ORIGINAL-CONTENT.md)) and Sortiara as an optional
   ally.
 * **An in-game settings menu** (F1, or Select held on a gamepad) over the
@@ -199,19 +201,6 @@ is GPL-2.0-or-later.
 
 ## Screenshots
 
-Taken from the port at 2× resolution (1920×1088, scaled down here), on
-native code.
-
-| | |
-|---|---|
-| ![The title screen](docs/assets/screenshots/title.jpg) | ![Librom's menu](docs/assets/screenshots/librom.jpg) |
-| The title screen | Librom, the talking book |
-| ![A page of Librom's journal](docs/assets/screenshots/journal.jpg) | ![A fight in the desert ruins](docs/assets/screenshots/quest-desert.jpg) |
-| A page of the journal | A fight in the desert ruins |
-| ![A moonlit field of blue crystals](docs/assets/screenshots/quest-moon.jpg) | ![A spell among ice and chains](docs/assets/screenshots/quest-ice.jpg) |
-| A moonlit field of blue crystals | A spell among ice and chains |
-| ![The dragon Dionaea lands](docs/assets/screenshots/boss-dragon.jpg) | ![Save or sacrifice a defeated monster](docs/assets/screenshots/save-or-sacrifice.jpg) |
-| The dragon Dionaea lands | Save or sacrifice |
-
-The raiments and hoods ss-delta adds, female and male, are in the
-**[gallery](docs/GALLERY.md)**.
+See the [gameplay screenshots](https://vita-recomps.github.io/ss-delta/screenshots.html)
+and the [costume gallery](https://vita-recomps.github.io/ss-delta/costumes.html)
+on the project site.
