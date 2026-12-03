@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Installation and troubleshooting
+    url: https://github.com/vita-recomps/ss-delta/blob/main/docs/INSTALLING.md
+    about: Find setup instructions and troubleshooting steps for your platform.
+  - name: Report a security vulnerability
+    url: https://github.com/vita-recomps/ss-delta/security/policy
+    about: Find out how to report a vulnerability privately.

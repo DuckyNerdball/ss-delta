@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a crash, setup failure, gameplay bug or other problem.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [Search existing issues](https://github.com/vita-recomps/ss-delta/issues?q=is%3Aissue) before opening a new one. Use the [security policy](https://github.com/vita-recomps/ss-delta/security/policy) for vulnerabilities.
+  - type: input
+    id: version
+    attributes:
+      label: ss-delta version
+      description: Give the release version or commit. If this started after an update, include the last version that worked.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: System and game edition
+      description: Include your OS version, device or hardware model, game region and update version if known, and any relevant mods or changed settings. For rendering or performance issues, include the GPU and driver.
+      placeholder: |
+        OS and device:
+        Game region and update:
+        Relevant settings, mods or driver:
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Tell us where it happens, what you did and how often the problem occurs.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs and screenshots
+      description: |
+        Attach the affected run's `vita3k.log` or `setup.log` for a setup failure. See [Reporting a problem](https://github.com/vita-recomps/ss-delta/blob/main/docs/INSTALLING.md#reporting-a-problem) for log locations and the F5 log marker.
+        Remove private paths, IP addresses, room codes and credentials. Leave out game dumps, firmware, licences, saves and `fs/` files.
