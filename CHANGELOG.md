@@ -6,6 +6,14 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ## Unreleased
 
+* **Outdated recompiled `eboot` guard** ([#62](https://github.com/vita-recomps/ss-delta/issues/62)):
+  when `ss-delta` loads a recompiled `eboot` module that is missing current
+  `overrides/eboot.json` fixes (such as after an in-place desktop update without
+  rebuilding via `--install`), it now logs a warning listing the missing fixes
+  and automatically falls back from `960×544` (`ResoDown 0`) to retail
+  `720×408` (`ResoDown 1`) if `graphics_pool` is absent, preventing journal and
+  Librom page-transition out-of-memory crashes.
+
 * **Japanese interface**: select **日本語** in desktop or Android setup, or
   under **Game → Menu language** in the settings menu. Setup also selects
   Japanese automatically on Japanese-language systems. The menu language can
