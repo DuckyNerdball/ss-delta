@@ -6,6 +6,13 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ## Unreleased
 
+* **Setup missing-update guard and failed-build recovery**: importing a base
+  dump without the required 1.30 update now reports the missing version before
+  downloading firmware, removes an unsupported `eboot.bin` if the version check
+  fails, and no longer leaves a half-installed folder that skips the importer
+  and launches on the JIT. The desktop setup log now wraps long lines instead
+  of clipping them horizontally.
+
 * **Outdated recompiled `eboot` guard** ([#62](https://github.com/vita-recomps/ss-delta/issues/62)):
   when `ss-delta` loads a recompiled `eboot` module that is missing current
   `overrides/eboot.json` fixes (such as after an in-place desktop update without
