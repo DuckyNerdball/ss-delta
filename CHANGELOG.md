@@ -4,7 +4,27 @@ The changes in each release of ss-delta. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
-## Unreleased
+## 0.7.3 (2026-12-05)
+
+### New
+
+* **Japanese interface**: select **日本語** in desktop or Android setup, or
+  under **Game → Menu language** in the settings menu. Setup also selects
+  Japanese automatically on Japanese-language systems. The menu language can
+  be set independently of the game's text in the US, EU, and Asia editions.
+  The Japanese game edition is still unsupported.
+
+* **Russian interface**: choose **Русский** in the desktop or Android setup
+  language picker, or under **Game → Menu language** in the settings menu.
+  Both work with the stock game in any supported region. The Russian settings
+  menu labels the recompiled code page **Нативный код**.
+
+* **DjonMarvel Russian translation** for EU 1.30: the add-on picker
+  recognizes the May 2024 rePatch ZIP and ZIPs made by the converter.
+  Confirming the import selects Russian for the next launch.
+  [Installation and credits](docs/MODS.md#djonmarvel-russian-translation-eu-130).
+
+### Fixed
 
 * **Elemental combo / hit-blur GPU hang and speckle fix on Adreno**
   ([#66](https://github.com/vita-recomps/ss-delta/issues/66)): fixed two USSE
@@ -32,22 +52,6 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
   and automatically falls back from `960×544` (`ResoDown 0`) to retail
   `720×408` (`ResoDown 1`) if `graphics_pool` is absent, preventing journal and
   Librom page-transition out-of-memory crashes.
-
-* **Japanese interface**: select **日本語** in desktop or Android setup, or
-  under **Game → Menu language** in the settings menu. Setup also selects
-  Japanese automatically on Japanese-language systems. The menu language can
-  be set independently of the game's text in the US, EU, and Asia editions.
-  The Japanese game edition is still unsupported.
-
-* **Russian interface**: choose **Русский** in the desktop or Android setup
-  language picker, or under **Game → Menu language** in the settings menu.
-  Both work with the stock game in any supported region. The Russian settings
-  menu labels the recompiled code page **Нативный код**.
-
-* **DjonMarvel Russian translation** for EU 1.30: the add-on picker
-  recognizes the May 2024 rePatch ZIP and ZIPs made by the converter.
-  Confirming the import selects Russian for the next launch.
-  [Installation and credits](docs/MODS.md#djonmarvel-russian-translation-eu-130).
 
 ## 0.7.2 (2026-12-02)
 
