@@ -2,9 +2,9 @@
 
 Ad Hoc Play was made for players in one room. ss-delta also plays it between
 homes, through a VPN that puts the players' machines into one private
-network: [Tailscale](#tailscale), [ZeroTier](#zerotier) or
-[Radmin VPN](#radmin-vpn) below, or any other. Every player's copy of the
-game must be the same ss-delta release, 0.5.2 or newer.
+network: [Tailscale](#tailscale), [ZeroTier](#zerotier),
+[Radmin VPN](#radmin-vpn) or [EasyTier](#easytier), among others. Every
+player's copy of the game must be the same ss-delta release, 0.5.2 or newer.
 
 At home, in one network, none of this is needed: `network = lan` alone finds
 the others ([Ad Hoc Play](INSTALLING.md#ad-hoc-play)).
@@ -103,6 +103,24 @@ Radmin VPN network; use Tailscale or ZeroTier then.
   password.
 * The host's address is the `26.x.y.z` one the Radmin VPN window shows next
   to the host's machine.
+
+## EasyTier
+
+Use [standalone EasyTier](https://easytier.rs/en/guide/installation_gui.html)
+in VPN mode. This uses ss-delta's existing `lan` mode, not a built-in
+EasyTier bridge.
+
+* Everyone starts EasyTier with the same network name and a private network
+  secret. Use the same reachable shared node to get connected, as described
+  in EasyTier's [quick networking guide](https://easytier.rs/en/guide/network/quick-networking.html).
+  Leave TUN enabled and use automatic IP assignment if your client offers it.
+* Check that the host appears in EasyTier's peer list. Copy the host's
+  **virtual IPv4 address**, not its home IP or the shared node address.
+* Follow [the in-game steps above](#2-in-the-game): use `lan`, have the
+  host select the adapter with its EasyTier address, and put that address
+  in **Peers** on each guest's copy. The host leaves **Peers** empty.
+* On Android, a standalone EasyTier client using the system VPN cannot run
+  alongside another VPN in the same profile.
 
 ## If no room shows up
 
