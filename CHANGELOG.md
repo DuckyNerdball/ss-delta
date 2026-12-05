@@ -6,6 +6,18 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ## Unreleased
 
+* **Elemental combo / hit-blur GPU hang and speckle fix on Adreno**
+  ([#66](https://github.com/vita-recomps/ss-delta/issues/66)): fixed two USSE
+  shader translator bugs triggered by the hit-blur post-processing shader on
+  elemental hell shatters (such as Frozen Hell + Lightning Fist). Partial
+  packed F16 stores no longer round-trip untouched neighboring 32-bit registers
+  through `unpack2xF16`/`pack2xF16` (which flushed integer loop counters to
+  zero on Adreno and caused an infinite GPU loop / `VK_ERROR_DEVICE_LOST`), and
+  7-bit indexed register operands now scale `idx` by 1 instead of 2 so the
+  hit-blur kernel reads its literal table in bounds instead of producing
+  speckled noise. Bumped the shader cache version (`vk28`) so existing caches
+  rebuild automatically.
+
 * **Setup missing-update guard and failed-build recovery**: importing a base
   dump without the required 1.30 update now reports the missing version before
   downloading firmware, removes an unsupported `eboot.bin` if the version check
