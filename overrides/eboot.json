@@ -1,13 +1,43 @@
 {
-  "_comment": "Fixes to the 1.30 eboot's code, applied by the recompiler (third_party/recomp/recomp/recompile.py --overrides; game.json recomp_overrides). The game's bytes stay as they are; the JIT runs the original code. docs/decisions.md D30, docs/01-research.md 'Blitz offerings at 60 fps', 'Falcon Feather / short-teleport evades above 30 fps', and 'The loading screen at 60 fps'.",
-  "features": ["blitz_frame_time", "short_teleport_frame_time", "loading_race", "graphics_pool"],
+  "_comment": "Fixes to the 1.30 eboot's code, applied by the recompiler (third_party/recomp/recomp/recompile.py --overrides; game.json recomp_overrides). The game's bytes stay as they are; the JIT runs the original code. docs/decisions.md D30, docs/01-research.md 'Blitz offerings at 60 fps', 'Falcon Feather / short-teleport evades above 30 fps', 'High frame rate physics and result screen (#69)', and 'The loading screen at 60 fps'.",
+  "features": ["blitz_frame_time", "short_teleport_frame_time", "loading_race", "graphics_pool", "high_fps_physics_and_result"],
   "prelude": [
     "#include <cmath>",
+    "#include <cstring>",
     "namespace armrecomp {",
-    "// GitHub issue #14: the Blitz offerings' controller (0x8153f206) moves its caster by a fixed step a frame,",
-    "// made for 30 fps. k is the frame's share of a 30 fps frame (30 x its frame time), at most 1: below",
-    "// 30 fps the steps stay as the game made them, as on the Vita",
+    "// Clamp dt * 30 to [0, 1]: at or below 30 fps this is 1.0 (exact Vita behavior); above 30 fps it",
+    "// scales fixed-per-30fps-frame steps proportionally to the frame time.",
+    "inline float ssd_k30(float dt) {",
+    "    const float k = dt * 30.0f;",
+    "    return k > 0.0f ? (k < 1.0f ? k : 1.0f) : 0.0f;",
+    "}",
+    "inline uint32_t ssd_f2u(float f) {",
+    "    uint32_t u = 0;",
+    "    std::memcpy(&u, &f, 4);",
+    "    return u;",
+    "}",
+    "// GitHub issue #69: Lure Plant (f_8157046a @ 0x815704e0) already scales pull strength by dt,",
+    "// and the 5 character functions in bucket_053 multiply f_81571c8a()'s output by dt * 30 a second time.",
+    "// Cancel the extra k factor at those 5 call sites so pull speed is single-dt above 30 fps.",
+    "inline void ssd_load_lure_vec(GuestContext *ctx, uint32_t addr, float dt) {",
+    "    const float k = ssd_k30(dt);",
+    "    const float inv = k > 1e-6f ? (1.0f / k) : 1.0f;",
+    "    ctx->vfp.d[0] = rd64(addr);",
+    "    ctx->vfp.d[1] = rd64(addr + 8u);",
+    "    for (int i = 0; i < 3; ++i)",
+    "        ctx->vfp.f[i] = fp_mul(ctx->vfp.f[i], inv);",
+    "}",
+    "// GitHub issue #14: Blitz offerings' controller (0x8153f206) fixed-step scale",
     "inline thread_local float ssd_blitz_k = 1.0f;",
+    "// Character mover f_8136e29e: dt saved at entry for 0.85^k impulse damping",
+    "inline thread_local float ssd_mover_dt = 0.0f;",
+    "// GitHub issue #69: BattleResultTask::Update (0x817409a8) 30 Hz wait-timer accumulator and bar-lerp scale",
+    "inline thread_local float ssd_result_k = 1.0f;",
+    "inline thread_local float ssd_result_accum = 0.0f;",
+    "inline thread_local uint32_t ssd_result_dec = 1u;",
+    "inline uint32_t ssd_result_sub(uint32_t v) {",
+    "    return v > ssd_result_dec ? v - ssd_result_dec : 0u;",
+    "}",
     "// The loading screen (NowLoadingTask, *0x81c9603c): the loader ends its looping animation once",
     "// (0x812b50ce), and at 60 fps the loader can get there while the opening still plays (state 2),",
     "// before the loop starts: the loop then never ends. The task finished early, its loop plays once",
@@ -20,7 +50,7 @@
       "insn": "vmov.f32 s18, s0",
       "code": [
         "ctx->vfp.s[18] = ctx->vfp.s[0];",
-        "{ const float k = ctx->vfp.f[0] * 30.0f; ssd_blitz_k = k > 0.0f ? (k < 1.0f ? k : 1.0f) : 0.0f; }"
+        "ssd_blitz_k = ssd_k30(ctx->vfp.f[0]);"
       ],
       "why": "Blitz: k from the controller's frame time (#14)"
     },
@@ -45,11 +75,8 @@
     {
       "address": "8153f38c",
       "insn": "vmov.f32 s2, #1.000000e+00",
-      "code": [
-        "ctx->vfp.f[2] = ssd_blitz_k;",
-        "ctx->vfp.f[3] = fp_mul(ctx->vfp.f[3], ssd_blitz_k * ssd_blitz_k);"
-      ],
-      "why": "Blitz glide, push-back and fall: the step's scale, and the vertical speed's gain a frame (#14)"
+      "code": ["ctx->vfp.f[2] = ssd_blitz_k;"],
+      "why": "Blitz glide, push-back and fall: the step's scale (#14); gravity scaling is now handled inside f_8136eeca for all callers"
     },
     {
       "address": "8153f4ea",
@@ -58,20 +85,166 @@
       "why": "Blitz: a factor that falls to a tenth each 30 fps frame (#14)"
     },
     {
-      "address": "815273de",
-      "insn": "vmov.f32 s3, #1.000000e+00",
+      "address": "81367338",
+      "insn": "vdup.32 q2, r0",
       "code": [
-        "{ const float k = ctx->vfp.f[0] * 30.0f; const float kc = k > 0.0f ? (k < 1.0f ? k : 1.0f) : 0.0f; ctx->vfp.f[3] = kc * kc; }"
+        "vdup<uint32_t, 4>(ctx, 4, ssd_f2u(0.1f * ssd_k30(ctx->vfp.f[24])));"
       ],
-      "why": "Short teleport (Falcon Feather / Snowtuft, ControlShortTeleport 0x815271fa): scale unscaled per-frame gravity step by k^2 so vertical velocity does not trigger the floor-slide clamp at >30 fps (#52)"
+      "why": "Character::Update (0x8136614e): scale unscaled per-frame 0.1f gravity floor nudge by k so wind and slow movement are not crushed by the collision sweep floor-slide clamp above 30 fps (#69)"
     },
     {
-      "address": "81527fe0",
-      "insn": "vmov.f32 s3, #1.000000e+00",
+      "address": "81367390",
+      "insn": "vdup.32 q0, d12[0]",
       "code": [
-        "{ const float k = ctx->vfp.f[0] * 30.0f; const float kc = k > 0.0f ? (k < 1.0f ? k : 1.0f) : 0.0f; ctx->vfp.f[3] = kc * kc; }"
+        "{ const float dt = ctx->vfp.f[24]; const float k = ssd_k30(dt); vdup<uint32_t, 4>(ctx, 0, ssd_f2u(k > 1e-6f ? (dt / k) : dt)); }"
       ],
-      "why": "Short teleport startup move (ControlShortTeleport 0x815271fa): same k^2 gravity step scaling (#52)"
+      "why": "Character::Update (0x8136614e): cancel double-dt scaling on Lure Plant pull (f_8157046a already scales by dt) (#69)"
+    },
+    {
+      "address": "8136b572",
+      "insn": "vldmia r0, {d0, d1}",
+      "code": ["ssd_load_lure_vec(ctx, ctx->r[0], ctx->vfp.f[19]);"],
+      "why": "Character mover f_8136b022: cancel double-dt scaling on Lure Plant pull from f_81571c8a (#69)"
+    },
+    {
+      "address": "8136eb1c",
+      "insn": "vldmia r0, {d0, d1}",
+      "code": ["ssd_load_lure_vec(ctx, ctx->r[0], ctx->vfp.f[18]);"],
+      "why": "Character mover f_8136e7bc: cancel double-dt scaling on Lure Plant pull from f_81571c8a (#69)"
+    },
+    {
+      "address": "8136f290",
+      "insn": "vldmia r0, {d0, d1}",
+      "code": ["ssd_load_lure_vec(ctx, ctx->r[0], ctx->vfp.f[17]);"],
+      "why": "Character mover f_8136eeca: cancel double-dt scaling on Lure Plant pull from f_81571c8a (#69)"
+    },
+    {
+      "address": "8136f8b4",
+      "insn": "vldmia r0, {d0, d1}",
+      "code": ["ssd_load_lure_vec(ctx, ctx->r[0], ctx->vfp.f[23]);"],
+      "why": "Character mover f_8136f54e: cancel double-dt scaling on Lure Plant pull from f_81571c8a (#69)"
+    },
+    {
+      "address": "8136b328",
+      "insn": "vmov s0, r0",
+      "code": ["ctx->vfp.f[0] = std::pow(0.85f, ssd_k30(ctx->vfp.f[23]));"],
+      "why": "Character mover f_8136b022: frame-rate-independent 0.85^k impulse damping on [chara+0x1418] (#69)"
+    },
+    {
+      "address": "8136b47a",
+      "insn": "vldr s0, [sp, #0x1c8]",
+      "code": [
+        "{ ctx->vfp.s[0] = rd32(ctx->r[13] + 0x1c8u); ctx->vfp.f[0] = fp_mul(ctx->vfp.f[0], ssd_k30(ctx->vfp.f[23])); }"
+      ],
+      "why": "Character mover f_8136b022: scale unscaled per-frame gravity accumulation into [chara+0x13f8] by k (#69)"
+    },
+    {
+      "address": "8136e2a8",
+      "insn": "mov sl, r0",
+      "code": [
+        "ctx->r[10] = ctx->r[0];",
+        "ssd_mover_dt = ctx->vfp.f[0];"
+      ],
+      "why": "Character mover f_8136e29e: capture incoming dt for 0.85^k impulse damping (#69)"
+    },
+    {
+      "address": "8136e310",
+      "insn": "vmov s0, r0",
+      "code": ["ctx->vfp.f[0] = std::pow(0.85f, ssd_k30(ssd_mover_dt));"],
+      "why": "Character mover f_8136e29e: frame-rate-independent 0.85^k impulse damping on [chara+0x1418] (#69)"
+    },
+    {
+      "address": "8136e95c",
+      "insn": "vmov s0, r1",
+      "code": ["ctx->vfp.f[0] = std::pow(0.85f, ssd_k30(ctx->vfp.f[18]));"],
+      "why": "Character mover f_8136e7bc: frame-rate-independent 0.85^k impulse damping on [chara+0x1418] (#69)"
+    },
+    {
+      "address": "8136ea48",
+      "insn": "vmov.f32 q2, #3.000000e+00",
+      "code": [
+        "vdup<uint32_t, 4>(ctx, 4, ssd_f2u(3.0f * ssd_k30(ctx->vfp.f[18])));"
+      ],
+      "why": "Character mover f_8136e7bc: scale unscaled per-frame 3.0f gravity accumulation into [chara+0x13f8] by k (#69)"
+    },
+    {
+      "address": "8136f0e0",
+      "insn": "vmov s1, r0",
+      "code": ["ctx->vfp.f[1] = std::pow(0.85f, ssd_k30(ctx->vfp.f[23]));"],
+      "why": "Character mover f_8136eeca: frame-rate-independent 0.85^k impulse damping on [chara+0x1418] (#69)"
+    },
+    {
+      "address": "8136f190",
+      "insn": "vldr s12, [sp, #0x21c]",
+      "code": [
+        "{ const float k = ssd_k30(ctx->vfp.f[23]); ctx->vfp.s[12] = rd32(ctx->r[13] + 0x21cu); ctx->vfp.f[12] = fp_mul(ctx->vfp.f[12], ctx->r[9] != 0u ? k : k * k); }"
+      ],
+      "why": "Character mover f_8136eeca: scale unscaled per-frame gravity accumulation into [chara+0x13f8] by k (when sb!=0 scales displacement by 5*dt) or k^2 (when sb==0, covering Blitz #14, ShortTeleport #52, and all other callers) (#69)"
+    },
+    {
+      "address": "8136f6b6",
+      "insn": "vmov s0, r0",
+      "code": ["ctx->vfp.f[0] = std::pow(0.85f, ssd_k30(ctx->vfp.f[23]));"],
+      "why": "Character mover f_8136f54e: frame-rate-independent 0.85^k impulse damping on [chara+0x1418] (#69)"
+    },
+    {
+      "address": "8136f7d6",
+      "insn": "vmov.f32 q8, #3.000000e+00",
+      "code": [
+        "vdup<uint32_t, 4>(ctx, 16, ssd_f2u(3.0f * ssd_k30(ctx->vfp.f[23])));"
+      ],
+      "why": "Character mover f_8136f54e: scale unscaled per-frame 3.0f gravity accumulation into [chara+0x13f8] by k (#69)"
+    },
+    {
+      "address": {"c92b9c": "817409b6", "c92b1c": "8174094e"},
+      "insn": "vmov.f32 s16, s0",
+      "code": [
+        "ctx->vfp.s[16] = ctx->vfp.s[0];",
+        "{ const float k = ssd_k30(ctx->vfp.f[0]); ssd_result_k = k; if (k >= 1.0f) { ssd_result_dec = 1u; ssd_result_accum = 0.0f; } else { ssd_result_accum += k; ssd_result_dec = uint32_t(ssd_result_accum); ssd_result_accum -= float(ssd_result_dec); } }"
+      ],
+      "why": "BattleResultTask::Update (0x817409a8): 30 Hz accumulator for frame-counted wait timers and k for bar lerp (#69)"
+    },
+    {
+      "address": {"c92b9c": "817410d8", "c92b1c": "81741070"},
+      "insn": "vadd.f32 s1, s1, s0",
+      "code": ["ctx->vfp.f[1] = fp_add(ctx->vfp.f[1], fp_mul(ctx->vfp.f[0], ssd_result_k));"],
+      "why": "BattleResultTask::Update: scale unscaled +0.05f/frame bar lerp by k (#69)"
+    },
+    {
+      "address": {"c92b9c": "81740c58", "c92b1c": "81740bf0"},
+      "insn": "subs r0, #1",
+      "code": ["ctx->r[0] = ssd_result_sub(ctx->r[0]);"],
+      "why": "BattleResultTask::Update: 30 Hz wait-timer decrement (site 1/6) (#69)"
+    },
+    {
+      "address": {"c92b9c": "81740cc0", "c92b1c": "81740c58"},
+      "insn": "subs r0, #1",
+      "code": ["ctx->r[0] = ssd_result_sub(ctx->r[0]);"],
+      "why": "BattleResultTask::Update: 30 Hz wait-timer decrement (site 2/6) (#69)"
+    },
+    {
+      "address": {"c92b9c": "81740cf4", "c92b1c": "81740c8c"},
+      "insn": "subs r0, #1",
+      "code": ["ctx->r[0] = ssd_result_sub(ctx->r[0]);"],
+      "why": "BattleResultTask::Update: 30 Hz wait-timer decrement (site 3/6) (#69)"
+    },
+    {
+      "address": {"c92b9c": "81740f8a", "c92b1c": "81740f22"},
+      "insn": "subs r1, r0, #1",
+      "code": ["ctx->r[1] = ssd_result_sub(ctx->r[0]);"],
+      "why": "BattleResultTask::Update: 30 Hz wait-timer decrement (site 4/6) (#69)"
+    },
+    {
+      "address": {"c92b9c": "81741144", "c92b1c": "817410dc"},
+      "insn": "subs r0, r1, #1",
+      "code": ["ctx->r[0] = ssd_result_sub(ctx->r[1]);"],
+      "why": "BattleResultTask::Update: 30 Hz wait-timer decrement (site 5/6) (#69)"
+    },
+    {
+      "address": {"c92b9c": "817412c4", "c92b1c": "8174125c"},
+      "insn": "subs r0, r1, #1",
+      "code": ["ctx->r[0] = ssd_result_sub(ctx->r[1]);"],
+      "why": "BattleResultTask::Update: 30 Hz wait-timer decrement (site 6/6) (#69)"
     },
     {
       "address": "812b50e0",

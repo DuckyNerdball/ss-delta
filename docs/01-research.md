@@ -784,6 +784,77 @@ shorter at 90 fps, and barely moves forward at 120 fps.
   * Sibling movers (`0x8136b022`, `0x8136e7bc`, `0x8136f54e`) clear
     `[caster + 0x13f8]` on floor contact.
 
+### High frame rate physics, Lure Plant, and BattleResultTask [local, 2026-12-06; GitHub issue #69]
+
+Reported (v0.7.2, Windows 11, 120 fps vs. 30 fps): (1) Falcon Feather + melee
+weapon ("Sonic Slash") speed abnormal; (2) stage result screen sped up; (3)
+Lure Plant (`吸引草`, `330000` / skill `1330000`) monster pull speed slowed
+down.
+
+* **Why a global 30 Hz logic accumulator does not fit this engine.** The main
+  loop (`0x812ac0a2`–`0x812ac10c`) computes `dt` once via `0x812ac73c`, stores
+  it at `0x81d0a150`, and passes it to `TaskManager::Update` (`0x812d5002`) and
+  `TaskManager::Draw` (`0x812d503c`). `Update(dt)` mutates character positions,
+  bone matrices, camera matrices, particles, and `.d2b` UI state in place;
+  `Draw(dt)` only submits GXM draws from that live state with no double-buffered
+  interpolation. Gating `Update` to 30 Hz would visually freeze the game to
+  30 fps. Instead, the engine is already `dt`-driven, and high-FPS bugs come
+  from specific sites that mix per-frame steps with `dt`-scaled steps.
+* **Lure Plant pull speed (`吸引草`, `330000`):**
+  * **Root cause.** The Lure Plant gimmick updater (`f_8157046a` @ `0x815704e0`)
+    multiplies the pull strength `[r4 + 0x28]` by `dt` (`s16`) every frame
+    (`(t^2 * S) * dt`, already in units/frame). However, `Character::Update`
+    (`f_8136614e` @ `0x81367390`) and the four gravity movers (`f_8136b022` @
+    `0x8136b572`, `f_8136e7bc` @ `0x8136eb1c`, `f_8136eeca` @ `0x8136f290`,
+    `f_8136f54e` @ `0x8136f8b4`) multiply the pull vector returned by
+    `f_81571c8a` by `dt * 30.0f` a second time. At 30 fps `dt * 30 = 1.0`
+    (hidden on Vita); at 60 fps it is 2× slower and at 120 fps 4× slower
+    (measured in `q_g0001` on `SE01A`: `3.70 u/s` at 30 fps vs. `0.925 u/s` at
+    120 fps). The other two `f_81571c8a` callers (`f_810ee30e` and `f_81408650`)
+    do not multiply by `dt * 30.0f` and stay untouched.
+  * **Fixed (D30):** recompiler overrides in `overrides/eboot.json` (feature
+    `high_fps_physics_and_result`) cancel the extra `k = clamp(dt * 30, 0, 1)`
+    factor at those five `bucket_053` call sites. All five addresses are below
+    `0x816b4689` (shared identically across US, EU, and AS 1.30).
+* **Shared character physics audit (`bucket_053.cpp`, all below `0x816b4689`):**
+  * **`Character::Update` floor nudge (`0x81367338`):** `0x81367322`–`0x81367350`
+    added `0.1f * [chara + 0x1408]` (`(0, -0.1, 0)`) unscaled every frame,
+    attenuating slow root motion (such as `ControlShortTeleport` startup) via
+    the collision sweep's `0.99` floor-slide clamp. Scaled by `k`.
+  * **All 5 character movers' impulse damping (`[chara + 0x1418]`):**
+    `f_8136b022` (`0x8136b328`), `f_8136e29e` (`0x8136e2a8`/`0x8136e310`),
+    `f_8136e7bc` (`0x8136e95c`), `f_8136eeca` (`0x8136f0e0`), and `f_8136f54e`
+    (`0x8136f6b6`) all multiplied `[chara + 0x1418]` by unscaled `0.85f` per
+    frame. Replaced with `pow(0.85f, k)`.
+  * **All 4 gravity movers' unscaled gravity accumulation (`[chara + 0x13f8]`):**
+    `f_8136b022` (`0x8136b47a`), `f_8136e7bc` (`0x8136ea48`), `f_8136eeca`
+    (`0x8136f190`), and `f_8136f54e` (`0x8136f7d6`) all accumulated gravity
+    per frame without `dt`. Scaled by `k` when the mover multiplies by `5 * dt`
+    (`f_8136b022`, `f_8136e7bc`, `f_8136f54e`, and `f_8136eeca` with `sb != 0`)
+    and by `k^2` in `f_8136eeca` when `sb == 0` (which subsumes the per-caller
+    `k^2` overrides from #14 and #52 across all 7 callers of `f_8136eeca`).
+* **`BattleResultTask::Update` (`f_817409a8`, `bucket_113.cpp`):**
+  * **Root cause.** `BattleResultTask` uses a global 30 fps frame-count base
+    (`0x81c9a104 = 30`) for its wait timer `[r8 + 0x84]` and decrements it by 1
+    every render frame at 6 sites (`0x81740c58`, `0x81740cc0`, `0x81740cf4`,
+    `0x81740f8a`, `0x81741144`, `0x817412c4`), and advances its bar/score lerp
+    `[r8 + 0x80]` by an unscaled `+0.05f` per frame (`0x817410d8`). Sibling
+    result tasks (`RewordResultTask`, `ScoreResultTask`, `SoulResultTask`) do
+    not use frame-counted timers.
+  * **Fixed (D30):** entry `0x817409b6` maintains a `thread_local` 30 Hz
+    fractional accumulator (`ssd_result_dec`, always `1` at ≤30 fps) used at all
+    6 `[r8 + 0x84]` decrement sites, and scales `+0.05f` at `0x817410d8` by `k`.
+    Because `0x817409a8` is above `0x816b4689`, `recompile.py` now supports
+    code-size-keyed variant addresses (`"c92b9c"` for US/EU, `"c92b1c"` for Asia
+    `-0x68`).
+* **Measured (`SE01A` `q_g0001`, NativeCPU, `vsync = false`, after fix):**
+
+  | Test | 30 fps | 60 fps | 120 fps |
+  |---|---|---|---|
+  | Lure Plant (`330000`) steady pull speed | `2.82 u/s` (`4.20 u`) | `2.83 u/s` (`3.92 u`) | `2.84 u/s` (`3.88 u`, was `0.34 u`) |
+  | Large Falcon Feather (`292020`) evade (#52) | `16.14 u` | `15.95 u` | `16.47 u` |
+  | Falcon Slash (`292020` + Sword `162000`) | `16.56 u` (`0.875 s`) | `16.79 u` (`0.859 s`) | `16.69 u` (`0.859 s`) |
+
 ### The loading screen at 60 fps [local, 2026-11-23]
 
 Why the quest-start loading screen never ended at 60 fps (02-baseline,
