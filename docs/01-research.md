@@ -1583,6 +1583,28 @@ numbers above:
           continuation rows. Spirits' Flame Arrow then draws its four
           arrows, locks on and kills the try-out's goblin; Spirits' Stone
           Arrow draws its rocks.
+      * **Spirits' Flamebulb drew nothing: half-migrated type-35 row**
+        [local, 2026-12-06; GitHub issue #65]: casting Spirits' Flamebulb
+        (`601300` / skill `1601300`) played the planting animation and
+        consumed a cast, but no plant or fire effect appeared; Blaze Bulb
+        (S)/(L) in the same arena bloomed normally.
+        * Delta moved `;1601300` in `magic_gimmick_param_ply.csv` from the
+          original's type `5` to type `35` (`EFF_mg035_000.uchr`) before
+          commenting it out, without updating the rest of the row to
+          Delta's type-35 bulb layout: `汎用パラメータ１` (`col[6]`) was
+          still `-1` instead of `0.7`, `col[6..15]` lacked Delta's compound
+          `::` bulb parameters, `エフェクト０..４` (`col[61..65]`) were
+          shifted right by one column and lacked `EFF_mg035_400/205/206.efp`,
+          combo sub-skills `col[26..28]` were `0`, and `1601300` in
+          `magic_eff_pack_param_ply.csv` had spawn delay `0` instead of
+          `1.066`.
+        * Audited all 20 Spirits' offerings across all 9 Spirit tables;
+          `1601300` was the only row with a schema/format mismatch.
+        * Fixed in D29's package (version 5): `fix_flamebulb_gimmick()` and
+          `fix_flamebulb_pack()` copy those columns from Delta's active
+          Blaze Bulb (S) (`1251000`), preserving `1601300`'s own explosion
+          sub-skill (`1601301`). Verified v4→v5 upgrade and plant bloom on
+          Windows US 1.30 in Phantom Quest arena (quest 318).
         * In Delta itself the 47 lines stay active after the commented
           block. **Hypothesis:** the game reads them as further effects of
           the last active row before the block, `1514621` (a boss's

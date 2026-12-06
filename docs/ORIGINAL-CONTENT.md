@@ -117,6 +117,11 @@ own:
   (before the fix, the two Spirits' arrows had no arrows: issue #19);
 * the giant arms and fang arms get Delta's falcon-combo values from the
   arm with the same model, as the Spirits' swords already have them;
+* Spirits' Flamebulb (`1601300`) gets Delta's type-35 bulb parameters,
+  combo sub-skills, effect slots and pack spawn delay from Blaze Bulb (S)
+  (`1251000`), keeping its own explosion sub-skill (`1601301`) (before the
+  fix, casting it consumed a charge without spawning the plant: issue
+  #65);
 * Spirits' Falconfeather gets the original's names back in English,
   French, German, Italian, Spanish and Brazilian Portuguese.
 

@@ -4,6 +4,20 @@ The changes in each release of ss-delta. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
+## Unreleased
+
+### Fixed
+
+* **Spirits' Flamebulb now blooms when cast**
+  ([#65](https://github.com/vita-recomps/ss-delta/issues/65)): Delta had moved
+  Spirits' Flamebulb (`1601300`) to its reworked type-35 bulb gimmick before
+  commenting it out, leaving its scale/bulb parameters, effect slots, combo
+  sub-skills and spawn delay in the original game's layout (so casting it
+  consumed a charge without spawning a plant). The built-in Spirits' offerings
+  mod (version 5) now copies those Delta type-35 columns from Blaze Bulb (S)
+  (`1251000`) while keeping Spirits' Flamebulb's own explosion (`1601301`), and
+  existing installs rebuild automatically on next launch.
+
 ## 0.7.3 (2026-12-05)
 
 ### New
