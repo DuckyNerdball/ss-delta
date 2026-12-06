@@ -18,10 +18,11 @@ the game is gone (apart from the menu entry and Steam entry, if you let the
 importer add them). Nothing of the game leaves your computer.
 
 Command line (./ss-delta.x86_64 --help lists it all): --install opens the
-importer again (another dump, an update); --dump <file> builds without the
-window; --add-to-steam adds the game to Steam; --fullscreen or --windowed;
---set section.key=value sets any setting of ss-delta.ini for one run; --game
-<folder> plays the game in another folder.
+importer again (another dump, add-ons); --update rebuilds outdated code from
+the installed game (also runs automatically after unpacking a newer release);
+--dump <file> builds without the window; --add-to-steam adds the game to Steam;
+--fullscreen or --windowed; --set section.key=value sets any setting of
+ss-delta.ini for one run; --game <folder> plays the game in another folder.
 
 Android (64-bit ARM with Vulkan; made for Snapdragon handhelds such as the AYN
 Thor): once the game is built here, ./ss-delta.x86_64 --android

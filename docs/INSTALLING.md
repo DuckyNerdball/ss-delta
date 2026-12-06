@@ -629,9 +629,10 @@ game: don't share it.
 | Option | What |
 |---|---|
 | `--game <folder>` | play the game in that folder (default: the program's own) |
-| `--install` | open the importer again (another dump, an update), then play |
+| `--install` | open the importer again (another dump, add-ons, or a manual rebuild), then play |
+| `--update` | check and rebuild any outdated compiled code from the installed game (no dump needed), then play |
 | `--dump <file> [--license <work.bin\|.rif> \| --zrif <zRIF>]` | build from this dump without the window (repeat for the update and add-ons; also `--dump=<file>`), then play. A `.pkg` takes the licence beside it. With the game built, add-ons alone are installed without building again; the same dump it was built from (by this release, unchanged): nothing to do |
-| `--rebuild` | with `--dump`: build again even from the same dump |
+| `--rebuild` | with `--dump` or `--update`: build again even when already up to date |
 | `--build-only` | build if needed (or with `--install` / `--dump`), then quit |
 | `--shortcut`, `--steam` | with `--dump`: a desktop shortcut, menu entry or Applications copy; add the game to Steam (Linux) |
 | `--cache <folder>`, `--jobs <n>` | with `--dump`: keep the downloads there for next time; compile with n jobs |
@@ -656,12 +657,20 @@ On macOS the program inside the app takes them:
 ## Updating
 
 To move to a newer release, unpack it over your game's folder (replace the
-files), then start the game with `--install` and build again from the same
-dump: saves and settings are kept. Coming from a release before 0.3.0 (a
-separate setup and playable folder): build the new release, then copy the
-old folder's `fs/ux0/user/00/savedata/PCSA00152` (or `PCSF00532` for EU
-or `PCSD00079` for Asia) and
-`ss-delta.ini` into the new one.
+files) and start the game as usual: saves, settings and installed game files
+are kept.
+
+* If the new release didn't change the recompiled code (for example, a shader
+  or front-end fix), the game starts straight away with no rebuild.
+* If the new release changed the recompiled code, an update window opens
+  automatically, rebuilds only the changed code modules from your installed
+  game (no dump or internet connection needed), and starts the game when
+  finished. Shaders rebuild automatically when needed.
+
+Coming from a release before 0.3.0 (a separate setup and playable folder):
+build the new release, then copy the old folder's
+`fs/ux0/user/00/savedata/PCSA00152` (or `PCSF00532` for EU or `PCSD00079` for
+Asia) and `ss-delta.ini` into the new one.
 
 ## Uninstalling
 

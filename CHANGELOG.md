@@ -4,6 +4,37 @@ The changes in each release of ss-delta. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
+## Unreleased
+
+### New
+
+* **Automatic updates and incremental code rebuilds**
+  ([#70](https://github.com/vita-recomps/ss-delta/issues/70)): unpacking a new
+  desktop release over an existing folder and launching the game now handles
+  updates automatically—no manual `--install`, no dump re-selection, and no
+  internet connection required.
+  * Releases ship `setup/native-build.json` with overall and per-module build
+    fingerprints (shared by desktop and Android). Updates that don't change
+    recompiled code launch straight into the game with zero rebuild.
+  * Updates that change recompiled code open a focused, localized update
+    window (`UpdateWindow`), rebuild only the changed modules using kept local
+    `<id>/elfdumps/` (or a one-time automatic ELF dump from `fs/` when
+    upgrading from v0.7.4 or earlier), atomically replace the updated modules,
+    and launch the game when finished.
+  * RecompLauncher's `--dump ... --progress` setup step skips rebuilding on
+    front-end-only updates and takes the incremental update path on
+    code-changing updates.
+  * Android's on-device builder (`android-setup.py`) shares the same
+    per-module diff so `eboot`-only updates skip recompiling the other nine
+    modules.
+
+### Fixed
+
+* **Outdated `eboot` feature guard**: added `high_fps_physics_and_result` to
+  `expected_eboot_features` in `native_resolution.h` and added a consistency
+  test (`tools/test_override_features.py`) against `overrides/eboot.json` so
+  the list cannot silently drift again.
+
 ## 0.7.4 (2026-12-06)
 
 ### Fixed

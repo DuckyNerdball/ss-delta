@@ -14,10 +14,11 @@ The downloads are deleted once the game is built; delete the folder and the
 game is gone. Nothing of the game leaves your PC.
 
 Command line (ss-delta.exe --help lists it all): --install opens the importer
-again (another dump, an update); --dump <file> builds without the window;
---fullscreen or --windowed; --set section.key=value
-sets any setting of ss-delta.ini for one run; --game <folder> plays the game in
-another folder.
+again (another dump, add-ons); --update rebuilds outdated code from the
+installed game (also runs automatically after unpacking a newer release);
+--dump <file> builds without the window; --fullscreen or --windowed;
+--set section.key=value sets any setting of ss-delta.ini for one run;
+--game <folder> plays the game in another folder.
 
 Android (64-bit ARM with Vulkan; made for Snapdragon handhelds such as the AYN
 Thor): once the game is built here, ss-delta.exe --android

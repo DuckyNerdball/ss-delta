@@ -22,10 +22,12 @@ make one). Keep the app and the files next to it together; the folder itself
 can move. Graphics go through MoltenVK (Vulkan over Metal, inside the app).
 
 Command line (in Terminal: "Soul Sacrifice Delta.app/Contents/MacOS/ss-delta"
---help lists it all): --install opens the importer again (another dump, an
-update); --dump <file> builds without the window; --fullscreen or --windowed;
---set section.key=value sets any setting of ss-delta.ini for one run; --game
-<folder> plays the game in another folder.
+--help lists it all): --install opens the importer again (another dump,
+add-ons); --update rebuilds outdated code from the installed game (also runs
+automatically after unpacking a newer release); --dump <file> builds without
+the window; --fullscreen or --windowed; --set section.key=value sets any
+setting of ss-delta.ini for one run; --game <folder> plays the game in another
+folder.
 
 Android (64-bit ARM with Vulkan; made for Snapdragon handhelds such as the AYN
 Thor): once the game is built here, "Soul Sacrifice Delta.app/Contents/MacOS/ss-delta" --android
