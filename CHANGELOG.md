@@ -4,9 +4,33 @@ The changes in each release of ss-delta. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
-## Unreleased
+## 0.7.4 (2026-12-06)
 
 ### Fixed
+
+* **High frame rate physics, Lure Plant pull speed, and stage result screen**
+  ([#69](https://github.com/vita-recomps/ss-delta/issues/69)): fixed several
+  frame-rate-dependent regressions above 30 fps in `overrides/eboot.json`
+  (feature `high_fps_physics_and_result`; requires rebuilding the recompiled
+  `eboot` module):
+  * **Lure Plant (`吸引草`) pull speed**: the gimmick updater (`0x8157046a`)
+    already scaled pull strength by `dt`, while `Character::Update` and the
+    four gravity movers multiplied `f_81571c8a`'s output by `dt * 30` a second
+    time (4× slower at 120 fps). Cancelling the extra `k = clamp(dt * 30, 0, 1)`
+    factor at those five sites restores identical pull speed across 30/60/120
+    fps (`2.82` / `2.83` / `2.84 u/s`).
+  * **Shared character physics (`Character::Update` and all 5 movers)**: scaled
+    the unscaled `0.1f` per-frame floor nudge in `Character::Update`
+    (`0x81367338`), replaced unscaled `0.85f` per-frame impulse damping on
+    `[chara + 0x1418]` with `0.85^k` across all five movers, and scaled
+    unscaled per-frame gravity accumulation into `[chara + 0x13f8]` inside all
+    four gravity movers (subsuming the #14/#52 per-caller `k^2` overrides across
+    all 7 callers of `f_8136eeca`).
+  * **Stage result screen (`BattleResultTask::Update`, `0x817409a8`)**:
+    replaced the six per-frame `-1` wait-timer decrements with a 30 Hz
+    fractional accumulator and scaled the `+0.05f/frame` bar lerp by `k` (with
+    code-size-keyed variant addresses in `recompile.py` covering both US/EU and
+    Asia 1.30).
 
 * **Spirits' Flamebulb now blooms when cast**
   ([#65](https://github.com/vita-recomps/ss-delta/issues/65)): Delta had moved
