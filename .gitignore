@@ -53,5 +53,6 @@ __pycache__/
 /third_party/vita3k-plus-src/
 /third_party/vita-headers/
 
-# Machine-specific notes for Claude Code (they import the private notes repo)
+# Machine-specific notes for coding agents (they import the private notes repo)
+AGENTS.local.md
 CLAUDE.local.md
