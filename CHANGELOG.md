@@ -30,6 +30,18 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ### Fixed
 
+* **Crash when saving an imported save file on Android**
+  ([#71](https://github.com/vita-recomps/ss-delta/issues/71)): save files
+  copied manually into Android's `Android/data/...` folder can be readable by
+  the app (`-rw-r--r--` / `-rw-r-----` owned by `shell:ext_data_rw`) but not
+  writable in place; previously `open_file()` returned a valid descriptor with
+  a null `FILE*`, causing Bionic FORTIFY to abort in `fwrite()` on save.
+  `open_file()` now replaces read-only files in writable directories with an
+  app-owned writable copy on `EACCES`, rejects failed opens instead of storing
+  a null `FILE*`, and guards `FileStats::write()`/`truncate()`. Also updated
+  `saves.cpp` to write atomically via a temp file and fixed the US/EU imported
+  slot icon case (`icon_G_us.png`) for case-sensitive filesystems.
+
 * **Outdated `eboot` feature guard**: added `high_fps_physics_and_result` to
   `expected_eboot_features` in `native_resolution.h` and added a consistency
   test (`tools/test_override_features.py`) against `overrides/eboot.json` so
