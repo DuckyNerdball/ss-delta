@@ -414,6 +414,8 @@ that add-on.
   (`fps_counter` under `[display]`): off, `fps`, `frametime` (and the
   milliseconds a frame), `stats` (and the lowest, average and highest of
   the last minute) or `graph`, in the top left corner.
+* **Add-ons (DLC):** With Add-ons enabled, **Sacrifice memory** creates a
+  Blank Page pact for free. There is no Memory Clod balance to track.
 * **Intro logos:** Skip intro logos on the settings menu's Game page
   (`skip_intro = true` under `[game]`) skips the health warning and the
   company logos at start: the game opens on its title screen.
