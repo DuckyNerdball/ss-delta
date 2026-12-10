@@ -4,6 +4,19 @@ The changes in each release of ss-delta. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
+## Unreleased
+
+### Fixed
+
+* **Android setup no longer trips over a picked file that is gone**
+  ([utakata #6](https://github.com/vita-recomps/utakata/issues/6), shared
+  setup code): the files picked for setup are kept between attempts, so a
+  file deleted or moved since it was picked failed the whole install; it is
+  now left out, said in the log, and a file picked twice installs once.
+* **The version check now says what an unknown `eboot.bin` is**: a repack or
+  a dump left encrypted carries an executable this port can't run, and the
+  old message told the player to install an update their dump already had.
+
 ## 0.7.5 (2026-12-07)
 
 ### New
