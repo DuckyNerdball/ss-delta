@@ -11,16 +11,19 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 * **The Android diagnostics report carries the device state**
   ([#75](https://github.com/vita-recomps/ss-delta/issues/75)): next to the log
   tails it already had, a report now records the diagnostic settings (an
-  allowlist — the driver, resolution and frame rate — so a player's Ad Hoc
-  addresses stay out of a public attachment), the previous run's log (a report
-  after a relaunch still carries the session that failed), the screen and its
+  allowlist — the driver, resolution and frame rate), the screen and its
   refresh rate, memory and storage, the battery's level, charging state and
   temperature, the thermal status and headroom, the GPU driver packages
   installed, the last-modified time of each included log, and the reasons
-  Android recorded for the app's earlier exits (the setup worker's routine
-  exits left out, and each line says its process) — enough to tell a hang from
-  a crash and to see which driver was in use, without asking the reporter for
-  anything else.
+  Android recorded for the app's earlier exits — enough to tell a hang from a
+  crash and to see which driver was in use, without asking the reporter for
+  anything else. The included logs now span every run the frontend retains
+  (up to five, oldest first), so a report exported after retries still carries
+  the session that failed; lines holding a licence key or an Ad Hoc address —
+  a configured, unresolved or learned peer address included — are omitted from
+  them, so a public attachment carries neither; and of the setup worker's
+  exits only its deliberate self-exit is left out, while each line names its
+  process and, for a signal, the signal.
 
 ### Fixed
 

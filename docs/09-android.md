@@ -1428,17 +1428,21 @@ What the repository can say today:
 * The diagnostic report carried none of the device state that would separate
   these: app version, model, Android release and log tails, nothing else. It
   now also carries the allowlisted settings (the driver, the resolution and the
-  frame rate — the file's own Ad Hoc addresses stay out), the previous run's
-  log (each launch rotates `vita3k.log` to `vita3k.1.log`, so a report sent
-  after a relaunch still carries the session that failed), the screen and its
+  frame rate), every run the frontend retains (each launch rotates `vita3k.log`
+  to `vita3k.1.log` and keeps five, setup launches rotate too, so a report sent
+  after retries still carries the session that failed), the screen and its
   refresh rate, memory and storage, the battery's level, charging state and
   temperature, the thermal status and headroom, the installed GPU driver
   packages, each included log's last-modified time (a log that stops at the
   shutdown reads differently from one that carries its last lines) and the
   reasons Android recorded for the app's earlier exits — crashes, system kills,
-  ANRs, with the setup worker's routine exits left out; a hang ended by a
-  reboot leaves none of those, which is itself a signal.
-  (`ImportDiagnostics.java`, `DiagnosticLog.redact()`; the host check in
+  ANRs, each naming its process and, for a signal, the signal; a hang ended by
+  a reboot leaves none of those, which is itself a signal. Lines that could
+  carry a licence key or an Ad Hoc address — a configured, unresolved or learned
+  peer address included — are omitted from the log tails, so a report attached
+  to a public issue carries neither (`DiagnosticLog.redact()`); of the setup
+  worker's exits only its deliberate self-exit after each step is left out —
+  its crashes and ANRs stay (`ImportDiagnostics.java`; the host check in
   `android/tests/DiagnosticLogTest.java` covers the redaction.)
 
 **Hypothesis** (unverified): the freeze is a GPU fault inside the custom Turnip
