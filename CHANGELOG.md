@@ -21,9 +21,9 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
   (up to five, oldest first), so a report exported after retries still carries
   the session that failed; lines holding a licence key or an Ad Hoc address —
   a configured, unresolved or learned peer address included — are omitted from
-  them, so a public attachment carries neither; and of the setup worker's
-  exits only its deliberate self-exit is left out, while each line names its
-  process and, for a signal, the signal.
+  them. The exit history names the process and lists any terminating signal.
+  It omits a routine setup exit when Android retains the worker's successful
+  completion marker and keeps SIGKILL records with an unknown cause.
 
 ### Fixed
 

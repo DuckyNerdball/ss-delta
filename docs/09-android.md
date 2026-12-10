@@ -1441,8 +1441,9 @@ What the repository can say today:
   carry a licence key or an Ad Hoc address — a configured, unresolved or learned
   peer address included — are omitted from the log tails, so a report attached
   to a public issue carries neither (`DiagnosticLog.redact()`); of the setup
-  worker's exits only its deliberate self-exit after each step is left out —
-  its crashes and ANRs stay (`ImportDiagnostics.java`; the host check in
+  worker's exits, the report omits a SIGKILL only when Android retains the
+  worker's successful completion marker. Unmarked kills, crashes and ANRs
+  stay (`ImportDiagnostics.java`; the host check in
   `android/tests/DiagnosticLogTest.java` covers the redaction.)
 
 **Hypothesis** (unverified): the freeze is a GPU fault inside the custom Turnip
