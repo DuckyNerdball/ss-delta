@@ -8,6 +8,14 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ### Fixed
 
+* **Null-handle crash in `SceAvPlayer` when exiting during boot**
+  ([#76](https://github.com/vita-recomps/ss-delta/issues/76)): exiting from the
+  Settings menu shortly after boot could let a guest video thread call
+  `sceAvPlayerIsActive` with a stale or closed handle, dereferencing a null
+  pointer (`+0x10`). Added null-handle guards to `sceAvPlayerIsActive` and eight
+  sibling `SceAvPlayer` exports (`sceAvPlayerClose`, `sceAvPlayerCurrentTime`,
+  `sceAvPlayerGetStreamInfo`, `sceAvPlayerPause`, `sceAvPlayerResume`,
+  `sceAvPlayerSetLooping`, `sceAvPlayerStart`, `sceAvPlayerStop`).
 * **Android setup no longer trips over a picked file that is gone**
   ([utakata #6](https://github.com/vita-recomps/utakata/issues/6), shared
   setup code): the files picked for setup are kept between attempts, so a
