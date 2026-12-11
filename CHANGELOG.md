@@ -43,6 +43,14 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 * **The version check now says what an unknown `eboot.bin` is**: a repack or
   a dump left encrypted carries an executable this port can't run, and the
   old message told the player to install an update their dump already had.
+* **The Android gyro and accelerometer axes match the screen**
+  ([#77](https://github.com/vita-recomps/ss-delta/issues/77)): the
+  single-game frontend never passed the device's display rotation to the
+  motion state, so the sensor data stayed in the device's natural frame and
+  the gyro read 90 degrees off on a landscape phone or handheld — tilting
+  sideways looked up and down and vice versa. The frontend now pulls the
+  rotation when the game's window appears and pushes it on resume and on a
+  rotation change, turning the sensor axes to match the screen.
 
 ## 0.7.5 (2026-12-07)
 
