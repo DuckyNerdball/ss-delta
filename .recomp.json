@@ -1,0 +1,20 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Soul Sacrifice Delta",
+  "wikidata": "Q110147539",
+  "system": "PS Vita",
+  "type": "recomp",
+  "project": "ss-delta",
+  "status": "released",
+  "targets": ["Windows", "Linux", "Steam Deck", "macOS", "Android"],
+  "toolchain": "vita-recomp-kit",
+  "approach": "Static recompilation to native C++, running inside a fork of Vita3K without a JIT",
+  "original": [
+    { "region": "USA", "revision": "1.30", "serial": "PCSA00152" },
+    { "region": "Europe", "revision": "1.30", "serial": "PCSF00532" },
+    { "region": "Asia", "revision": "1.30", "serial": "PCSD00079" }
+  ],
+  "launchers": [{ "path": "recomplauncher.json" }],
+  "maintainers": [{ "name": "Master-Yoba", "link": "https://github.com/Master-Yoba" }],
+  "links": [{ "label": "Project site", "url": "https://vita-recomps.github.io/ss-delta/" }]
+}
