@@ -1402,6 +1402,55 @@ while the editor was open for 32 seconds and after it closed.
   the Vulkan surface valid when it comes back. Home and back again works
   (14f).
 
+## Issue #75: the device shuts down in the menu (2026-12-10)
+
+Report: a Poco F5 (Snapdragon 7+ Gen 2, Adreno 725) on HyperOS 3 with a custom
+Turnip installed (StevenMXZ `Turnip_v27.0.0-R3`, a bleeding-edge Mesa 27.0.0
+build, not one this project offers or tests — the APK offers Mr. Purple's
+T23/T30) says the game "shuts down my device completely", and says it only in
+the menu: gameplay runs fine. The attached clip shows the app starting, the
+boot logos, then the title screen — and ends there: its last ~25 s are
+pixel-identical frames, so what stopped was the picture itself, a hang or a
+power loss that took the screen recorder with it. Whether the phone rebooted by
+itself or stayed off until powered back on, the app version and the diagnostic
+export are still unanswered.
+
+What the repository can say today:
+
+* The menu being the heavier place on mid-range Adreno matches #53 (Adreno 710:
+  23–25 fps in menus and loading against ~30 in fights), so the reporter's
+  "the menu is too demanding" matches what the renderer does there. Whether
+  that load is what stops the phone is unverified.
+* A whole-device stop is kernel-level; the usual suspects are a GPU driver
+  fault or a thermal trip. Neither leaves a trace in `vita3k.log`: the log is
+  flushed per line (`logging.cpp`), but a power loss drops the unwritten page
+  cache and a kernel panic takes the writer with it.
+* The diagnostic report carried none of the device state that would separate
+  these: app version, model, Android release and log tails, nothing else. It
+  now also carries the allowlisted settings (the driver, the resolution and the
+  frame rate), every run the frontend retains (each launch rotates `vita3k.log`
+  to `vita3k.1.log` and keeps five, setup launches rotate too, so a report sent
+  after retries still carries the session that failed), the screen and its
+  refresh rate, memory and storage, the battery's level, charging state and
+  temperature, the thermal status and headroom, the installed GPU driver
+  packages, each included log's last-modified time (a log that stops at the
+  shutdown reads differently from one that carries its last lines) and the
+  reasons Android recorded for the app's earlier exits — crashes, system kills,
+  ANRs, each naming its process and, for a signal, the signal; a hang ended by
+  a reboot leaves none of those, which is itself a signal. Lines that could
+  carry a licence key or an Ad Hoc address — a configured, unresolved or learned
+  peer address included — are omitted from the log tails, so a report attached
+  to a public issue carries neither (`DiagnosticLog.redact()`); of the setup
+  worker's exits, the report omits a SIGKILL only when Android retains the
+  worker's successful completion marker. Unmarked kills, crashes and ANRs
+  stay (`ImportDiagnostics.java`; the host check in
+  `android/tests/DiagnosticLogTest.java` covers the redaction.)
+
+**Hypothesis** (unverified): the freeze is a GPU fault inside the custom Turnip
+build on the Adreno 725, reached by the menu's load. The isolation test is the
+same menu on the APK-offered Turnip or on the system driver; the report's
+driver list and ini now show which driver was in use.
+
 ## Developing for Android
 
 * **Access**: wireless debugging (Android 13: Developer options →

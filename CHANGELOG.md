@@ -6,6 +6,25 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ## Unreleased
 
+### New
+
+* **The Android diagnostics report carries the device state**
+  ([#75](https://github.com/vita-recomps/ss-delta/issues/75)): next to the log
+  tails it already had, a report now records the diagnostic settings (an
+  allowlist — the driver, resolution and frame rate), the screen and its
+  refresh rate, memory and storage, the battery's level, charging state and
+  temperature, the thermal status and headroom, the GPU driver packages
+  installed, the last-modified time of each included log, and the reasons
+  Android recorded for the app's earlier exits — enough to tell a hang from a
+  crash and to see which driver was in use, without asking the reporter for
+  anything else. The included logs now span every run the frontend retains
+  (up to five, oldest first), so a report exported after retries still carries
+  the session that failed; lines holding a licence key or an Ad Hoc address —
+  a configured, unresolved or learned peer address included — are omitted from
+  them. The exit history names the process and lists any terminating signal.
+  It omits a routine setup exit when Android retains the worker's successful
+  completion marker and keeps SIGKILL records with an unknown cause.
+
 ### Fixed
 
 * **Null-handle crash in `SceAvPlayer` when exiting during boot**
