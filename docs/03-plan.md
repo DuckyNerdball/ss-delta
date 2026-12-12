@@ -1827,12 +1827,14 @@ platforms.
   ([#55](https://github.com/vita-recomps/ss-delta/issues/55), including
   [#28](https://github.com/vita-recomps/ss-delta/issues/28) and
   [#32](https://github.com/vita-recomps/ss-delta/issues/32)).
-  See the [Windows experiment and test plan](display-aspect.md).
+  See the [Windows and Android experiment](display-aspect.md).
   * ◐ Traced the quest camera, journal transitions and HUD passes. Check
     culling and world markers across maps.
   * ☑ Prove Hor+ in one quest with a centered HUD and original book layout.
-  * ◐ Checked 4:3 and Mind's Eye on Windows. Check other effects, touch
-    and Android controls.
+  * ☑ Check regional HUD programs on Windows and compare EU ST01B and
+    BookEpisode on Android with gamepad and touch input.
+  * ◐ Checked 4:3 on Windows and Mind's Eye on Windows and Android.
+    Check other effects, virtual controls and touch during resize.
   * ☐ Keep opt-in until map and menu sweeps pass. Revisit the Android
     default after device tests.
 * **The game pauses behind the settings menu**

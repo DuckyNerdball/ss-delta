@@ -2423,5 +2423,24 @@ Checked BookEpisode narration, R page turns into Portraiture and dialog
 placement at 32:9 and 4:3. The captured page folds stayed within the
 original picture. The quest and book runs logged zero native-to-JIT calls.
 The release eboot with the experimental flag fell back to Original.
-The map sweep, enemy marker alignment, end-to-end quest return, other
-regions and Android remain open.
+
+### Regional and Android quest camera checks (2026-12-12)
+
+With the [regional HUD programs](01-research.md) in fork `daa4fd26`,
+the EU ST01A compass returned from the stretched position near x=1200
+to x=918 in a 1280×360 window. The Asia ST01B introduction stayed fitted,
+then gameplay filled the window with the localized HUD in the original
+rectangle. Checked Mind's Eye, camera motion and resizing through 960×544
+and 4:3. Both Windows runs ended with zero native-to-JIT calls.
+
+Android arm64, EU ST01B, Vulkan, NativeCPU, 1920×1080 display. Used an
+isolated debug APK with PC-built modules. One generated translation unit
+used `-O0 -g0` after the compiler ran out of memory. This was a rendering
+check only. Compared the release eboot without the flag to the experimental
+eboot with it. Stage Select PNGs were identical. The seven black columns
+on each side filled with scenery in gameplay and darkened in Mind's Eye.
+The red compass center moved from x=1797.2 to 1796.9. Checked the gamepad
+camera and D-pad. BookEpisode, the white transition and Portraiture kept
+both margins. R advanced into Portraiture and touch activated Confirm.
+Dragging from the folded corner advanced the journal. A mid-page swipe
+did not advance it with either flag setting.
