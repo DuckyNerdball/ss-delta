@@ -387,6 +387,11 @@ that add-on.
   opens the settings menu over the paused game. Everything is also in
   `ss-delta.ini`, which can be edited by hand (paths are there only; see
   [Controls](#controls) for bindings).
+* **Aspect ratio** under Display defaults to Original. Choose Expanded
+  gameplay and restart to see more scenery on wide or tall displays.
+  Books, movies and menus keep their original framing, so bars can
+  reappear. Use Bilinear or another filter besides FSR. Restart after
+  changing filters in this mode. Stretch can distort the entire picture.
 * **Exit:** the settings menu's last page, Exit: Cross (X on the keyboard)
   twice on Exit the game. Closing the window does the same. Progress since
   the game last saved is lost.

@@ -4,6 +4,16 @@ The changes in each release of ss-delta. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
+## Unreleased
+
+### New
+
+* **Expanded gameplay** ([#55](https://github.com/vita-recomps/ss-delta/issues/55)).
+  Choose Display → Aspect ratio and restart to expand the quest view
+  while keeping the HUD, journal and menus in proportion. Original remains
+  the default. FSR disables expansion. Stretch is available separately.
+  Upgrading from 0.7.6 requires rebuilding the native game code once.
+
 ## 0.7.6 (2026-12-11)
 
 ### New

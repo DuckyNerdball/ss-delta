@@ -1,62 +1,51 @@
-# Display aspect experiment for [#55](https://github.com/vita-recomps/ss-delta/issues/55)
+# Display aspect for [#55](https://github.com/vita-recomps/ss-delta/issues/55)
 
-## Windows prototype
+## Using the feature
 
-The prototype requires the matching Vita3K experimental frontend
-(`daa4fd26`) and a special native 1.30 eboot. Regular release
-overrides stay unchanged. From the project root in PowerShell 7, with
-the matching fork checked out and the decrypted ELF for your region, run
+Change **Display → Aspect ratio** and restart. Original is the default.
+Set `aspect = expanded` under `[display]` in `ss-delta.ini` or pass
+`--set display.aspect=expanded` for one run. The older
+`--expanded-gameplay` switch also requests expansion for one run.
 
-```powershell
-python -I third_party/recomp/tools/build-vita3k.py --project . --games-only --target ss-delta
-python -I tools/quest-aspect.py > build/quest-aspect.json
-python -I third_party/recomp/recomp/recompile.py extracted/elf/eboot.elf build/aspect-gen/eboot --overrides build/quest-aspect.json
-. ./tools/devshell.ps1
-cmake -S third_party/recomp/recomp -B build/aspect-native -G Ninja -DCMAKE_BUILD_TYPE=Release -DRECOMP_TESTS=OFF -DRECOMP_MODULES=eboot "-DGENERATED_DIR=$PWD/build/aspect-gen"
-cmake --build build/aspect-native --target ssd_aot_eboot
-```
+* **Original** fits the Vita picture into the window.
+* **Expanded gameplay** adjusts the quest camera and fits the HUD
+  separately. Books, menus, movies and unknown scenes retain their
+  original framing. Supported drawable ratios range from 1.3 to 3.6.
+  FSR disables expansion. Choose Bilinear and restart to enable it.
+  Filter changes also require a restart while this mode is selected.
+* **Stretch** uses the renderer's existing stretch setting, including
+  its fullscreen pixel-perfect exception. This can distort the picture.
 
-In an isolated working installation, use the new games-only executable
-and `build/aspect-native/ssd_aot_eboot.dll` with the other modules and
-copied saves. Launch `ss-delta.exe --expanded-gameplay --fullscreen`.
-Use Bilinear and try scale 2 for better horizontal detail. Verify
-`Expanded gameplay enabled` in the log. Omit the flag for Original.
-The prototype handles drawable ratios from 1.3 to 3.6. FSR at launch,
-a missing experimental module or an unrecognized camera keeps Original.
-Use double-buffer mapping for the Mind's Eye quad check.
+## Building and checking
 
-## Android prototype
+Use the [normal build](BUILDING.md) and the standard
+`overrides/eboot.json` for the installed region. Rebuild the eboot
+when upgrading from 0.7.6. A current frontend with a stale eboot
+falls back to Original and reports the missing feature. Verify
+`quest_aspect` in the eboot feature list and `Expanded gameplay enabled`
+when testing. These messages confirm configuration. Check presented
+frames to verify the result.
 
-Use the same generator and recompile steps with the ELF for the installed
-region. Build the game frontend from the matching fork as described in
-[the Android guide](09-android.md). For the experimental module, set
-`ANDROID_NDK_ROOT` to the NDK directory and run from the project root
-in Bash with a fresh build directory.
+The native override uses the existing module import callback. The host
+advertises ASP1 in the reserved context word. Only a recognized camera
+on a participating host requests the aspect, using synthetic stub
+`0xfffffff0`. The host returns float bits in that word and the override
+restores the capability before continuing. Older hosts initialize the
+word to zero. This keeps the module layout and export list unchanged.
+The renderer associates the camera with queued scenes and the presented
+frame separately. See [regional program hashes](01-research.md) and
+[visual checks](02-baseline.md).
 
-```sh
-cmake -S tools/quest-aspect-android -B build/aspect-arm64 -G Ninja \
-  -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_ROOT/build/cmake/android.toolchain.cmake" \
-  -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=28 -DANDROID_STL=c++_static \
-  -DCMAKE_BUILD_TYPE=Release -DGENERATED_DIR="$PWD/build/aspect-gen"
-cmake --build build/aspect-arm64 --target ssd_aot_eboot --parallel 2
-```
+Run `python -I tools/test_override_features.py` and
+`python -I tools/test_quest_aspect.py` in a developer shell. The latter
+compiles the actual camera override against a small host fixture.
+The fork's native resolution tests cover the regional HUD classifiers
+and full-frame overlay exception.
 
-In an isolated PC-built Android installation, replace only
-`android/ssd_aot_eboot.so` with `build/aspect-arm64/kit/ssd_aot_eboot.so`
-before deploying. The wrapper exports the callback from the shared object.
-The standard on-device builder uses release overrides and lacks that export.
-Pass `--esa args --expanded-gameplay` to GameActivity and verify the same
-log message as on Windows.
+## Design and verification checklist
 
-## Design and acceptance targets
-
-The remaining sections describe the design and acceptance targets.
-
-Start with an opt-in **Expanded gameplay** mode. Keep **Original** as
-the default and as the fallback for unknown scenes. Expand the world in
-quests. Preserve the authored framing of Librom, journal episodes, movies
-and menus, including their transitions. This leaves bars around those
-scenes. A fully rearranged 4:3 interface remains an open product question.
+The following checks include outstanding work. See the [plan](03-plan.md)
+for current status.
 
 ## 1. Identify the camera and the layers
 

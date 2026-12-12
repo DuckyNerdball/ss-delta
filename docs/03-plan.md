@@ -27,6 +27,27 @@ and [D1](decisions.md):
 
 ---
 
+## v0.7.7 release scope
+
+Ship [expanded gameplay](display-aspect.md) as an opt-in setting for
+[#55](https://github.com/vita-recomps/ss-delta/issues/55). Keep Original
+as the default. Track physical ultrawide testing separately until hardware
+is available. Windowed tests establish coverage of aspect ratios only.
+
+* ☑ Add the regional eboot override, feature check, renderer and settings.
+  Keep the HUD fitted and preserve journal and movie framing.
+* ☑ Test the camera override and regional HUD classification. See the
+  [baseline](02-baseline.md) for the initial Windows map sweep.
+* ◐ Exercise the integrated builds on Windows and Android. Check fallback
+  with FSR, live resize, combat markers, and the return to the book.
+* ☐ Publish the shared fork commits and update the parent pin before tagging.
+  Stamp the launcher manifest and finalize the changelog and release notes.
+* ☐ Run the [draft checks](BUILDING.md#before-publishing-a-draft) on the
+  actual downloads, including both Android install routes. Upgrade from
+  0.7.6 with saves and settings, verify a rebuild picks up `quest_aspect`,
+  then verify an unchanged setup reuses the native code. Exercise both
+  Original and Expanded gameplay. Check Linux and macOS artifacts too.
+
 ## v0.7.2 release scope
 
 Ship Android swipe camera, the launcher icon and setup refresh, and Android
