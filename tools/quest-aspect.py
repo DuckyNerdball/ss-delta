@@ -1,4 +1,4 @@
-"""Generate experimental Windows US/EU eboot overrides without changing release inputs."""
+"""Generate experimental quest camera overrides without changing release inputs."""
 import json
 from pathlib import Path
 import sys
@@ -8,12 +8,17 @@ def main():
     root = Path(__file__).resolve().parents[1]
     data = json.loads((root / "overrides/eboot.json").read_text(encoding="utf-8"))
     data["features"].append("quest_aspect")
-    data["prelude"].append(
-        'extern "C" { __declspec(dllexport) inline float (*ssd_quest_aspect_v1)() = nullptr; }')
+    data["prelude"].extend([
+        "#ifdef _WIN32",
+        'extern "C" { __declspec(dllexport) inline float (*ssd_quest_aspect_v1)() = nullptr; }',
+        "#else",
+        'extern "C" float (*ssd_quest_aspect_v1)();',
+        "#endif",
+    ])
     # f_81766b1c refreshes both fields from the source camera at 81766be6/81766bee.
     # Adjust only the final copy, immediately before 81767f52 builds its matrices.
     data["overrides"].append({
-        "address": {"c92b9c": "81767f4e"},
+        "address": {"c92b9c": "81767f4e", "c92b1c": "81767ee6"},
         "insn": "vstr d3, [sl, #0x1f0]",
         "why": "Expand the quest view without touching the source camera or journal cameras",
         "code": [
