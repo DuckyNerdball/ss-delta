@@ -42,11 +42,12 @@ is available. Windowed tests establish coverage of aspect ratios only.
   with FSR, live resize, combat markers, and the return to the book.
 * ☑ Publish the shared fork commits and update the parent pin before tagging.
   Stamp the launcher manifest and finalize the changelog and release notes.
-* ☐ Run the [draft checks](BUILDING.md#before-publishing-a-draft) on the
-  actual downloads, including both Android install routes. Upgrade from
-  0.7.5 with saves and settings, verify a rebuild picks up `quest_aspect`,
-  then verify an unchanged setup reuses the native code. Exercise both
-  Original and Expanded gameplay. Check Linux and macOS artifacts too.
+* ☑ Verify checksums and provenance for all four [release downloads](https://github.com/vita-recomps/ss-delta/releases/tag/v0.8.0)
+  and inspect the Linux and macOS packages. Run the [draft checks](BUILDING.md#before-publishing-a-draft)
+  on Windows and through both Android install routes. Windows upgraded from
+  0.7.5 and Android from the 0.7.6 candidate. Both preserved saves and
+  settings, rebuilt with `quest_aspect` and reused unchanged native code on
+  repeat setup. Original and Expanded quests passed on Windows.
 
 ## v0.7.2 release scope
 
