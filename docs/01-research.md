@@ -1166,6 +1166,18 @@ first program for a black overlay, with four 24-byte vertices spanning
 the 960×544 corners. Fitting every draw with that program left bright
 strips outside the HUD. Exempting the full-screen quad removed them.
 
+The 1.30 camera override matches `vstr d3, [sl, #0x1f0]` at
+`0x81767f4e` for US/EU and `0x81767ee6` for Asia. The regional HUD
+vertex programs have different guest hashes. Within each column the
+cached Vulkan SPIR-V matched byte for byte after removing the embedded
+ASCII shader hash. A US-only classifier stretched the EU compass.
+
+| Region | Sprite prefix | Text prefix |
+|---|---|---|
+| US | `fd8e9c7b025c887b` | `f13403754d1fe1c7` |
+| EU | `f1719325d55f689b` | `89ec6d31b9b6a0e5` |
+| Asia | `1782d254a4440321` | `38b4c6bf118010d8` |
+
 ### The 3D resolution modes: ResoDown 0-3
 
 From [#29](https://github.com/vita-recomps/ss-delta/issues/29) (ELLINDON,

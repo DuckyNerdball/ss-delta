@@ -3,9 +3,9 @@
 ## Windows prototype
 
 The prototype requires the matching Vita3K experimental frontend
-(`e843fcb2`) and a special native US/EU 1.30 eboot. Regular release
+(`daa4fd26`) and a special native 1.30 eboot. Regular release
 overrides stay unchanged. From the project root in PowerShell 7, with
-the matching fork checked out and a decrypted US/EU ELF available, run
+the matching fork checked out and the decrypted ELF for your region, run
 
 ```powershell
 python -I third_party/recomp/tools/build-vita3k.py --project . --games-only --target ss-delta
@@ -24,6 +24,31 @@ Use Bilinear and try scale 2 for better horizontal detail. Verify
 The prototype handles drawable ratios from 1.3 to 3.6. FSR at launch,
 a missing experimental module or an unrecognized camera keeps Original.
 Use double-buffer mapping for the Mind's Eye quad check.
+
+## Android prototype
+
+Use the same generator and recompile steps with the ELF for the installed
+region. Build the game frontend from the matching fork as described in
+[the Android guide](09-android.md). For the experimental module, set
+`ANDROID_NDK_ROOT` to the NDK directory and run from the project root
+in Bash with a fresh build directory.
+
+```sh
+cmake -S tools/quest-aspect-android -B build/aspect-arm64 -G Ninja \
+  -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_ROOT/build/cmake/android.toolchain.cmake" \
+  -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=28 -DANDROID_STL=c++_static \
+  -DCMAKE_BUILD_TYPE=Release -DGENERATED_DIR="$PWD/build/aspect-gen"
+cmake --build build/aspect-arm64 --target ssd_aot_eboot --parallel 2
+```
+
+In an isolated PC-built Android installation, replace only
+`android/ssd_aot_eboot.so` with `build/aspect-arm64/kit/ssd_aot_eboot.so`
+before deploying. The wrapper exports the callback from the shared object.
+The standard on-device builder uses release overrides and lacks that export.
+Pass `--esa args --expanded-gameplay` to GameActivity and verify the same
+log message as on Windows.
+
+## Design and acceptance targets
 
 The remaining sections describe the design and acceptance targets.
 
