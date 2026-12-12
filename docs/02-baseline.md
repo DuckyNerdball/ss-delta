@@ -2516,3 +2516,19 @@ NativeCPU, the quest_aspect feature and zero native-to-JIT calls.
   After the label fix, both ran ST03A with two named allies.
 * Linux x64 compiled in WSL and passed `--help`. No Vulkan driver
   was available there. macOS gameplay remains unverified.
+
+### Steam Deck 16:10 display (2026-12-12)
+
+Tested the local Linux frontend on a Steam Deck LCD in KDE Desktop
+Mode with XWayland and Vulkan (RADV VANGOGH). The US 1.30 install
+used the 0.7.6 Linux setup kit with the updated override and a copied
+test save. A second build-only run reused all ten native modules.
+
+At 1280×800 fullscreen, 1× scale and Bilinear, compared ST01B
+(quest 5) with Original and Expanded gameplay. The Original game
+window captures had 37 black rows at the top and bottom. Expanded
+gameplay filled all 800 rows in both normal view and Mind's Eye.
+The compass and offering icons retained their proportions. BookEpisode
+and Portraiture kept the 37-row margins with expansion enabled.
+All three runs reported zero native-to-JIT calls. Save hashes were
+unchanged. This covers Desktop Mode, leaving Gaming Mode unverified.
