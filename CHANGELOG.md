@@ -4,20 +4,20 @@ The changes in each release of ss-delta. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
-## Unreleased
+## 0.8.0 (2026-12-12)
+
+Updating from 0.7.5 triggers a one-time native code rebuild. Your saves
+and settings carry over.
 
 ### New
 
 * **Expanded gameplay** ([#55](https://github.com/vita-recomps/ss-delta/issues/55)).
-  Choose Display → Aspect ratio and restart to expand the quest view
-  while keeping the HUD, journal and menus in proportion. Original remains
-  the default. FSR disables expansion. Stretch is available separately.
-  Upgrading from 0.7.6 requires rebuilding the native game code once.
-
-## 0.7.6 (2026-12-11)
-
-### New
-
+  Choose Display → Aspect ratio → Expanded gameplay and restart. Quests
+  show more scenery on the sides on ultrawide displays and above and below
+  on taller screens such as Steam Deck. The HUD keeps its proportions,
+  and the journal, menus and movies keep their original framing.
+  Original remains the default. FSR disables expansion. Stretch is
+  available separately.
 * **The Android diagnostics report carries the device state**
   ([#75](https://github.com/vita-recomps/ss-delta/issues/75)): next to the log
   tails it already had, a report now records the diagnostic settings (an
