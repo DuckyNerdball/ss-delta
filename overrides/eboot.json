@@ -1,6 +1,6 @@
 {
   "_comment": "Fixes to the 1.30 eboot's code, applied by the recompiler (third_party/recomp/recomp/recompile.py --overrides; game.json recomp_overrides). The game's bytes stay as they are; the JIT runs the original code. docs/decisions.md D30, docs/01-research.md 'Blitz offerings at 60 fps', 'Falcon Feather / short-teleport evades above 30 fps', 'High frame rate physics and result screen (#69)', and 'The loading screen at 60 fps'.",
-  "features": ["blitz_frame_time", "short_teleport_frame_time", "loading_race", "graphics_pool", "high_fps_physics_and_result"],
+  "features": ["blitz_frame_time", "short_teleport_frame_time", "loading_race", "graphics_pool", "high_fps_physics_and_result", "quest_aspect"],
   "prelude": [
     "#include <cmath>",
     "#include <cstring>",
@@ -290,6 +290,37 @@
       "insn": "movs.w r0, #0x3800000",
       "code": ["ctx->r[0] = 0x4000000u;"],
       "why": "Graphics pool 56 -> 64 MB: full_3d's render targets take about 4.6 MB more of it, and a journal chapter after a quest ran it out (a null memcpy in 0x8183bbf6)"
+    },
+    {
+      "address": {
+        "c92b9c": "81767f4e",
+        "c92b1c": "81767ee6"
+      },
+      "insn": "vstr d3, [sl, #0x1f0]",
+      "why": "Expand the quest view without touching the source camera or journal cameras",
+      "code": [
+        "wr64(ctx->r[10] + 0x1f0u, ctx->vfp.d[3]);",
+        "if (ctx->reserved == 0x41535031u) {",
+        "    const auto camera = ctx->r[10] + 0x1e0u;",
+        "    const float base = 960.f / 544.f;",
+        "    if (rd32(camera + 0x64) == ssd_f2u(base)) {",
+        "        // ASP1 host query uses the reserved context word only. Older hosts leave it zero.",
+        "        call_import(ctx, 0xfffffff0u);",
+        "        float aspect;",
+        "        std::memcpy(&aspect, &ctx->reserved, sizeof(aspect));",
+        "        ctx->reserved = 0x41535031u;",
+        "        if (aspect > 0.f) {",
+        "            if (aspect < base) {",
+        "                const auto bits = rd32(camera + 0x60);",
+        "                float v;",
+        "                std::memcpy(&v, &bits, sizeof(v));",
+        "                wr32(camera + 0x60, ssd_f2u(2.f * std::atan(std::tan(v * 0.5f) * base / aspect)));",
+        "            }",
+        "            wr32(camera + 0x64, ssd_f2u(aspect));",
+        "        }",
+        "    }",
+        "}"
+      ]
     }
   ]
 }

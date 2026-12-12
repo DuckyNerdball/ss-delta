@@ -133,6 +133,16 @@
       "defaults": { "display/vsync": "true" }
     },
     {
+      "id": "aspect", "label": "Aspect ratio", "group": "Display",
+      "help": "Expanded gameplay widens or raises the quest view and preserves books and menus. FSR disables expansion. Restart to apply.",
+      "choices": [
+        { "label": "Original", "set": { "display/aspect": "original" } },
+        { "label": "Expanded gameplay", "set": { "display/aspect": "expanded" } },
+        { "label": "Stretch", "set": { "display/aspect": "stretch" } }
+      ],
+      "defaults": { "display/aspect": "original" }
+    },
+    {
       "id": "filter", "label": "Scaling filter", "group": "Display",
       "help": "How the picture is fitted to the window. FSR and CAS sharpen the picture. FXAA smooths edges. Nearest keeps pixels sharp.",
       "choices": [
