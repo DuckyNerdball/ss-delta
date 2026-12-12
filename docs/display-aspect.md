@@ -1,4 +1,31 @@
-# Display aspect proposal for [#55](https://github.com/vita-recomps/ss-delta/issues/55)
+# Display aspect experiment for [#55](https://github.com/vita-recomps/ss-delta/issues/55)
+
+## Windows prototype
+
+The prototype requires the matching Vita3K experimental frontend
+(`e843fcb2`) and a special native US/EU 1.30 eboot. Regular release
+overrides stay unchanged. From the project root in PowerShell 7, with
+the matching fork checked out and a decrypted US/EU ELF available, run
+
+```powershell
+python -I third_party/recomp/tools/build-vita3k.py --project . --games-only --target ss-delta
+python -I tools/quest-aspect.py > build/quest-aspect.json
+python -I third_party/recomp/recomp/recompile.py extracted/elf/eboot.elf build/aspect-gen/eboot --overrides build/quest-aspect.json
+. ./tools/devshell.ps1
+cmake -S third_party/recomp/recomp -B build/aspect-native -G Ninja -DCMAKE_BUILD_TYPE=Release -DRECOMP_TESTS=OFF -DRECOMP_MODULES=eboot "-DGENERATED_DIR=$PWD/build/aspect-gen"
+cmake --build build/aspect-native --target ssd_aot_eboot
+```
+
+In an isolated working installation, use the new games-only executable
+and `build/aspect-native/ssd_aot_eboot.dll` with the other modules and
+copied saves. Launch `ss-delta.exe --expanded-gameplay --fullscreen`.
+Use Bilinear and try scale 2 for better horizontal detail. Verify
+`Expanded gameplay enabled` in the log. Omit the flag for Original.
+The prototype handles drawable ratios from 1.3 to 3.6. FSR at launch,
+a missing experimental module or an unrecognized camera keeps Original.
+Use double-buffer mapping for the Mind's Eye quad check.
+
+The remaining sections describe the design and acceptance targets.
 
 Start with an opt-in **Expanded gameplay** mode. Keep **Original** as
 the default and as the fallback for unknown scenes. Expand the world in

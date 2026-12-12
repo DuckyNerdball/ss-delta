@@ -1823,14 +1823,16 @@ platforms.
     Eye, LT did), Square, Triangle, Reset all, the ini after each. Not
     checked: Android (built-in pad, `sendevent`), and the support spells
     themselves (the first quest has no use for D-pad up).
-* ☐ **Non-standard screen sizes**
+* ◐ **Non-standard screen sizes**
   ([#55](https://github.com/vita-recomps/ss-delta/issues/55), including
   [#28](https://github.com/vita-recomps/ss-delta/issues/28) and
   [#32](https://github.com/vita-recomps/ss-delta/issues/32)).
-  See the [proposed implementation and test plan](display-aspect.md).
-  * ☐ Trace quest cameras, culling, journal transitions and render passes.
-  * ☐ Prove Hor+ in one quest with a centered HUD and original book layout.
-  * ☐ Check narrow screens, effects, touch and Android controls.
+  See the [Windows experiment and test plan](display-aspect.md).
+  * ◐ Traced the quest camera, journal transitions and HUD passes. Check
+    culling and world markers across maps.
+  * ☑ Prove Hor+ in one quest with a centered HUD and original book layout.
+  * ◐ Checked 4:3 and Mind's Eye on Windows. Check other effects, touch
+    and Android controls.
   * ☐ Keep opt-in until map and menu sweeps pass. Revisit the Android
     default after device tests.
 * **The game pauses behind the settings menu**

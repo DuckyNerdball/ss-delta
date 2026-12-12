@@ -1152,6 +1152,20 @@ second calculation supplies frustum planes. Trace both consumers before
 changing either. The six constant sites alone do not identify which camera
 draws a quest, a book or a preview. See the [experiment plan](display-aspect.md).
 
+On Windows US 1.30 the ST03A trace showed callers returning to
+`0x81778667` and later `0x8176eb51`, each followed by `0x81767f57`
+on the second camera at +0x1e0. In `0x81766b1c`, stores at
+`0x81766be6` and `0x81766bee` refresh its FOV and aspect. Adjusting
+those fields just before the call at `0x81767f52` expanded gameplay
+while the separate introduction stayed fitted. This verifies the FOV
+and aspect interpretation for that camera. CPU culling remains unverified.
+
+The final ST03A surface used vertex program prefixes `fd8e9c7b025c887b`
+and `f13403754d1fe1c7` for HUD draws. ST01B's Mind's Eye also used the
+first program for a black overlay, with four 24-byte vertices spanning
+the 960×544 corners. Fitting every draw with that program left bright
+strips outside the HUD. Exempting the full-screen quad removed them.
+
 ### The 3D resolution modes: ResoDown 0-3
 
 From [#29](https://github.com/vita-recomps/ss-delta/issues/29) (ELLINDON,

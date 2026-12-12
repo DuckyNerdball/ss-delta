@@ -2402,3 +2402,26 @@ restored Spirits' Falconfeather name. Cancelling preserved the settings
 and existing install. Reimport after removal, the earlier converter's
 placeholder name, a damaged converted ZIP and rejection without an EU
 installation were checked on Windows. The standard packaged-mod CTest passed.
+
+### Expanded gameplay experiment (Windows, 2026-12-12)
+
+US 1.30, Vulkan double-buffer mapping, Bilinear, NativeCPU. The
+[experimental build](display-aspect.md) expanded ST03A and ST01B while
+keeping the compass and offering icons centered in the original HUD
+rectangle. Checked camera turns, a short walk and live window resizing.
+The first HUD correction confined Mind's Eye to the middle of the screen
+on both maps. After the full-screen quad exception the ST01B retest
+covered the full frame at 21:9, 32:9 and 4:3.
+
+At scale 2, ST01B window captures filled 2560×1080, 3440×1440, 5120×2160,
+3840×1080, 5120×1440, 2400×1080 and 1440×1080. The horizontal position
+of the red compass center relative to the fitted HUD varied by less than
+one Vita pixel from 960×544. These were window sizes, including windows
+larger than the desktop. Physical ultrawide output remains untested.
+
+Checked BookEpisode narration, R page turns into Portraiture and dialog
+placement at 32:9 and 4:3. The captured page folds stayed within the
+original picture. The quest and book runs logged zero native-to-JIT calls.
+The release eboot with the experimental flag fell back to Original.
+The map sweep, enemy marker alignment, end-to-end quest return, other
+regions and Android remain open.
