@@ -1828,8 +1828,10 @@ platforms.
   [#28](https://github.com/vita-recomps/ss-delta/issues/28) and
   [#32](https://github.com/vita-recomps/ss-delta/issues/32)).
   See the [Windows and Android experiment](display-aspect.md).
-  * ◐ Traced the quest camera, journal transitions and HUD passes. Check
-    culling and world markers across maps.
+  * ☑ Trace the quest camera, journal transitions and HUD passes. Sweep
+    all 50 US map IDs and sample enemy tracking on ST13B and SE01A.
+  * ☐ Check physical ultrawide output, culling at the edges and a full
+    quest return to the journal.
   * ☑ Prove Hor+ in one quest with a centered HUD and original book layout.
   * ☑ Check regional HUD programs on Windows and compare EU ST01B and
     BookEpisode on Android with gamepad and touch input.

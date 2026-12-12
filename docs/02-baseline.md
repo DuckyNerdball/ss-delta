@@ -2444,3 +2444,28 @@ camera and D-pad. BookEpisode, the white transition and Portraiture kept
 both margins. R advanced into Portraiture and touch activated Confirm.
 Dragging from the folded corner advanced the journal. A mid-page swipe
 did not advance it with either flag setting.
+
+### Expanded gameplay map sweep (Windows, 2026-12-12)
+
+US 1.30, scale 1, Bilinear, NativeCPU, invincibility on. Checked the
+Stage Select quest number and map ID against the first quest for each
+of the 50 maps. All 50 reached gameplay and logged zero native-to-JIT
+calls at shutdown. This includes ST17A, index 580 (`q_l1206`), which
+earlier sweeps did not reach. The reason for that difference is unknown.
+
+The ten samples per map were the initial view, Mind's Eye attempt, three
+camera turns and a short walk at 1280×360, then live resizes to 860×360,
+800×360, 640×360 and 480×360. All 500 captures matched the requested
+window sizes. The red compass center was present near its fitted position
+in 482. Reviewed the other 18 visually. SE01A has training prompts in
+place of a compass (10), ST20A entered a cinematic (5) and ST22A showed
+the Maze Offering Renewal tutorial (3). The cinematic and tutorial
+retained the original aspect. Repeat runs on ST20A and ST22A showed
+expanded gameplay after those scenes, including the 4:3 resize. The dark
+SE01A sky also makes a simple edge brightness test unreliable.
+
+On ST13B the enemy and its Mind's Eye highlight were visible beyond the
+right edge of the fitted HUD. Separate held-L captures on SE01A showed
+the target highlight on the enemy at 32:9, 960×544 and 4:3. These are
+sampled visual checks. They do not establish culling correctness for
+every camera or every type of world marker.
