@@ -1178,6 +1178,21 @@ ASCII shader hash. A US-only classifier stretched the EU compass.
 | EU | `f1719325d55f689b` | `89ec6d31b9b6a0e5` |
 | Asia | `1782d254a4440321` | `38b4c6bf118010d8` |
 
+US 1.30, ST03A with two NPCs. Ally names use the sprite program
+and fragment prefix `49d925`. Each name has a separate indexed draw.
+Venatar and Militar each used 378 indices for 252 vertices, stride 24.
+The first 224 vertices used RGB bits `0xd2dce1` at byte 12 and the
+last 28 used `0x000014`. The draw covers eight outline copies and
+one face per character. Scaling around the HUD center displaced the
+name by half its distance from the center at 32:9. Scaling around
+the name's bounds instead kept it over the ally through a camera pan.
+
+Off-screen indicators use fixed HUD positions. With one name the top
+was 225.5 and with two it was 195.5 and 255.5. The left edge for a
+left arrow was 42.8 and the right edge for a right arrow was 916.5.
+Applying the same bounds test to every script and party composition
+remains a **hypothesis**.
+
 ### The 3D resolution modes: ResoDown 0-3
 
 From [#29](https://github.com/vita-recomps/ss-delta/issues/29) (ELLINDON,

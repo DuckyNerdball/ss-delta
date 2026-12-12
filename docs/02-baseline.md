@@ -2469,3 +2469,50 @@ right edge of the fitted HUD. Separate held-L captures on SE01A showed
 the target highlight on the enemy at 32:9, 960×544 and 4:3. These are
 sampled visual checks. They do not establish culling correctness for
 every camera or every type of world marker.
+
+### Expanded gameplay integration rehearsal (2026-12-12)
+
+These checks used local builds. Repeat the publication checks on the
+actual downloads. The 50-map sweep above used the earlier prototype.
+The integrated Windows build repeated ST03A, ST01B, ST13B and SE01A.
+Their 40 frames matched the requested sizes. The 30 frames outside
+training passed the compass position check. All four logs reported
+NativeCPU, the quest_aspect feature and zero native-to-JIT calls.
+
+* Windows setup built a fresh US install from a dump and offline
+  firmware. Updating a copy of 0.7.6 rebuilt just the eboot with
+  matching kit line endings. A kit with different line endings changed
+  all ten fingerprints and rebuilt all ten. Both preserved the checked
+  system save and settings hashes, then reused all ten DLLs on a
+  second build-only launch.
+* In the corrected archive, ST01B ran at 960×544, 640×400, 780×360,
+  2560×1080, 3440×1440, 5120×2160, 3840×1080, 5120×1440, 1279×361
+  and 480×360. Checked the presented images during live resize.
+  At 300×300 and 1440×360 the view returned to fitted. These were
+  windowed checks. Physical ultrawide output remains unverified.
+  Original, Stretch, FSR fallback, EU ST01A and Asia ST01B were
+  checked separately.
+* US story replay with a copied save at 1280×360. The hub, Librom,
+  Mad Chronicle, chapter pages, loading screen and intro stayed
+  fitted. The Sorcerer's Ordeal Ch. 4 expanded in combat. Exit Quest
+  led to fitted results, save confirmation and the journal again.
+  Ch. 1 exposed ally name drift. After the correction, tested two
+  allies on ST03A, including names outside the central rectangle and
+  stacked off-screen arrows. See [camera findings](01-research.md#camera-aspect-and-projection).
+* Replayed Ch. 1 with the correction and a copied save at 1280×360.
+  Invincibility, one-hit kills and unlimited offering uses were on.
+  Sortiara's name followed her in combat. Checked the successful
+  results (200 points), rewards, journal updates, completed chapter
+  and return to Librom. The test slot was written and the shutdown
+  log reported zero native-to-JIT calls.
+* Android used two isolated test IDs and local signing. On the Thor
+  the EU test used 0.7.6 native libraries and setup payload with
+  the test shell. Updating rebuilt on device, preserved the seeded
+  save and settings hashes and ran ST01B. Another APK with unchanged
+  native inputs went directly to the game. Checked Mind's Eye, journal
+  text, a touch confirmation and a corner drag. The Windows
+  `--android` route deployed the US game to the other test ID and
+  ran ST01B. Both paths logged NativeCPU and the new eboot feature.
+  After the label fix, both ran ST03A with two named allies.
+* Linux x64 compiled in WSL and passed `--help`. No Vulkan driver
+  was available there. macOS gameplay remains unverified.

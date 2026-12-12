@@ -38,7 +38,7 @@ is available. Windowed tests establish coverage of aspect ratios only.
   Keep the HUD fitted and preserve journal and movie framing.
 * ☑ Test the camera override and regional HUD classification. See the
   [baseline](02-baseline.md) for the initial Windows map sweep.
-* ◐ Exercise the integrated builds on Windows and Android. Check fallback
+* ☑ Exercise the integrated builds on Windows and Android. Check fallback
   with FSR, live resize, combat markers, and the return to the book.
 * ☐ Publish the shared fork commits and update the parent pin before tagging.
   Stamp the launcher manifest and finalize the changelog and release notes.
