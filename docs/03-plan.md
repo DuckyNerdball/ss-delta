@@ -1823,32 +1823,16 @@ platforms.
     Eye, LT did), Square, Triangle, Reset all, the ini after each. Not
     checked: Android (built-in pad, `sendevent`), and the support spells
     themselves (the first quest has no use for D-pad up).
-* ☐ **Wider screens** (phones at 19.5:9–21:9, ultrawide monitors)
-  ([#28](https://github.com/vita-recomps/ss-delta/issues/28), 2026-11-25:
-  a player got the 3D proportions right on a phone with Codex, but the
-  menu page animations broke; asked for their changes, device and
-  screenshots). Today the 960×544 image (16:9) is pillarboxed. Needed:
-  * ☐ A wider image: the game's display buffers, render targets,
-    viewports and scissors are 960×544 (about 1216×544 for 20:9).
-    **Hypothesis**: the `ResoDown` switch between 720×408 and 960×544
-    (D13) is the place for another, wider mode. #29 found four modes
-    there (640×368 and 480×272 too; 01-research, "The 3D resolution
-    modes", not checked yet).
-  * ☐ Hor+ 3D: the projection's horizontal field of view widened, the
-    vertical kept; culling checked on every map (**hypothesis**: it
-    follows the projection).
-  * ☐ The 2D layer is laid out in 960×544, and menu pages slide in from
-    just past its edges, which a wider screen shows (very likely #28's
-    animation bug). Clip it to the centre 960 columns, or anchor the HUD
-    to the new edges; full-screen 2D (loading screens, fades, movies,
-    backgrounds) pillarboxed or stretched.
-  * ☐ Post-processing with fixed UV scales (as the depth of field in fork
-    patch 0033).
-  * ☐ Touch mapped back to the game's 960×544; the Android on-screen
-    controls, which sit mostly in the bars now, then cover the picture.
-  * ☐ An option, off until the map sweep and the menus pass at 16:9,
-    19.5:9, 20:9 and 21:9; on Android the screen's shape by default.
-    Fixes through `overrides/eboot.json` (D30) and the fork.
+* ☐ **Non-standard screen sizes**
+  ([#55](https://github.com/vita-recomps/ss-delta/issues/55), including
+  [#28](https://github.com/vita-recomps/ss-delta/issues/28) and
+  [#32](https://github.com/vita-recomps/ss-delta/issues/32)).
+  See the [proposed implementation and test plan](display-aspect.md).
+  * ☐ Trace quest cameras, culling, journal transitions and render passes.
+  * ☐ Prove Hor+ in one quest with a centered HUD and original book layout.
+  * ☐ Check narrow screens, effects, touch and Android controls.
+  * ☐ Keep opt-in until map and menu sweeps pass. Revisit the Android
+    default after device tests.
 * **The game pauses behind the settings menu**
   ([#29](https://github.com/vita-recomps/ss-delta/issues/29), 2026-11-25:
   a player's Android build; 02-baseline, "The settings menu's pause"):

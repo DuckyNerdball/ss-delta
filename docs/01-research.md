@@ -955,7 +955,7 @@ reading the code.
     chains, Sleeping Beauty's intercept projectile and Cinderella's
     throw counter. No direct read of the field was found.
 * **960/544** is built 6 times, each stored into a camera-like object
-  shortly before `0x81815d22` (**hypothesis:** the projection): `0x8105a55c`
+  associated with `0x81815d22` (see [camera aspect](#camera-aspect-and-projection)): `0x8105a55c`
   (`+0x5a4`), `0x812b71b4`, `0x817074aa` (`+0x12c`), `0x817923be`
   (`+0xb4`, a constructor that also sets near 0.5 and far 10000),
   `0x817fb16e` (`+0xac`), `0x817fd598`. These are the sites for the wider
@@ -1132,6 +1132,25 @@ Red ch. 3): the game died as the chapter's journal scene began.
   Vita's size and scales them only on the host GPU, so its higher
   resolutions cost the game no memory; for us that would mean ResoDown 1
   with a larger multiplier (D13), not tried.
+
+### Camera aspect and projection
+
+Static check for [#55](https://github.com/vita-recomps/ss-delta/issues/55)
+on the [1.30 ELF](hashes.md) with NID `0xD66AEBF4`. In Thumb code,
+`0x8105a560` stores the aspect at +0x5a4 and `0x8105a566` calls
+`0x81815d22`. Inside the latter, the word at +4 selects a path at
+`0x81816414`. For zero, the code reads +0x60 and +0x64 at `0x81816432`
+and `0x8181645a`, writes a matrix at +0xa8, then reads both fields
+again along with +0xe8 and +0xec at `0x818167dc` and calls `0x81805168`.
+That helper halves the first argument before a math call. It forms
+opposite bounds from the result times the third argument, then multiplies
+those by the second argument (aspect) for the other pair at
+`0x818051a8` and `0x818051ac` before calling `0x81805120`.
+
+**Hypothesis** — these are vertical FOV, aspect, near and far, and the
+second calculation supplies frustum planes. Trace both consumers before
+changing either. The six constant sites alone do not identify which camera
+draws a quest, a book or a preview. See the [experiment plan](display-aspect.md).
 
 ### The 3D resolution modes: ResoDown 0-3
 
