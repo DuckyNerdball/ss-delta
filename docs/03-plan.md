@@ -35,7 +35,10 @@ and [D1](decisions.md):
 * ☑ Expand the quest introduction and player arrival. Verify the loading
   flash at 21:9 and 32:9, including the camera initialization frame.
 
-* ☐ Verify draft downloads and both Android routes. Check that upgrades from 0.8.1 rebuild the eboot with `quest_intro_aspect` and preserve saves and settings.
+* ☑ Verified [v0.8.2](https://github.com/vita-recomps/ss-delta/releases/tag/v0.8.2)
+  checksums and provenance. Missions passed on Windows (clean and upgraded)
+  and Android (APK upgrade and Windows deployment). Upgrades from 0.8.1
+  rebuilt the eboot with `quest_intro_aspect` and preserved saves and settings.
 
 ## v0.8.1 release scope
 
