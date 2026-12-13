@@ -32,15 +32,22 @@ on a participating host requests the aspect, using synthetic stub
 `0xfffffff0`. The host returns float bits in that word and the override
 restores the capability before continuing. Older hosts initialize the
 word to zero. This keeps the module layout and export list unchanged.
-The renderer associates the camera with queued scenes and the presented
-frame separately. See [regional program hashes](01-research.md) and
+The renderer queues camera decisions in order. At 120 fps, two cameras
+can update between display submissions, followed by a submission with
+no update. Keeping just the latest aspect caused a single-frame return
+to Original. The first scene now takes one decision for the entire frame,
+including the HUD and presentation. An empty queue selects Original.
+The queue holds three decisions and drops the oldest on overflow.
+Set `VITA3K_TRACE_ASPECT=1` to log the submitted aspect and drawable
+ratio. A submitted aspect of zero means fitted framing. The logger
+coalesces repeated lines. See [regional program hashes](01-research.md) and
 [visual checks](02-baseline.md).
 
 Run `python -I tools/test_override_features.py` and
 `python -I tools/test_quest_aspect.py` in a developer shell. The latter
 compiles the actual camera override against a small host fixture.
-The fork's native resolution tests cover the regional HUD classifiers
-and full-frame overlay exception.
+The fork's native resolution tests cover the regional HUD classifiers,
+full-frame overlay exception, camera ordering, resize and queue drain.
 
 ## Design and verification checklist
 

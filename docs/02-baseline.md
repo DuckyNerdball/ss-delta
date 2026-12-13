@@ -2532,3 +2532,27 @@ The compass and offering icons retained their proportions. BookEpisode
 and Portraiture kept the 37-row margins with expansion enabled.
 All three runs reported zero native-to-JIT calls. Save hashes were
 unchanged. This covers Desktop Mode, leaving Gaming Mode unverified.
+
+### Expanded gameplay flicker (Windows, 2026-12-13)
+
+Reproduced [#55](https://github.com/vita-recomps/ss-delta/issues/55#issuecomment-7669426014)
+on v0.8.0 US at 1280×360, 1× Bilinear and 120 fps with VSync on. Four
+of 699 window samples showed the wide scene squeezed between black bars.
+An EU trace at 120 fps with VSync off recorded 963 submissions with two
+camera updates and 963 with none during 4,085 gameplay submissions.
+
+With queued camera decisions, EU ST01B kept the expanded aspect throughout
+gameplay at 30, 60, 90 and 120 fps with VSync off. No sidebar flashes
+appeared in 928, 976, 912 and 939 window samples, respectively. The US
+120 fps setting with VSync on also passed (864 samples). These are
+window samples, not a count of unique presented frames. All five runs
+reported zero native-to-JIT calls.
+
+At 30 fps the US trace included a single expanded submission during
+loading. The capture showed fitted loading art and introduction, then
+one visible change to expanded gameplay. In BookEpisode at 120 fps,
+Original and Expanded had matching picture bounds on text, a page turn
+and Portraiture. The prompt kept the same margins after resizing to
+640×400 and back. The title and main menu stayed fitted, and the
+settings overlay stayed centered over expanded gameplay. Physical
+ultrawide output still needs testing.
