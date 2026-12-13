@@ -4,6 +4,12 @@ The changes in each release of ss-delta. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
+## 0.8.2 (2026-12-13)
+
+* Added **Display → HUD placement** for Expanded gameplay on wide screens. Balanced keeps the HUD within a centered 21:9 area. Choose Centered for the original layout or Screen edges to use the full width. [#55](https://github.com/vita-recomps/ss-delta/issues/55)
+* Expanded real-time quest introductions and player arrival. Fixed flickering during the loading flash and the narrow dark overlay when entering or leaving Mind’s Eye.
+* Updated the native game code. Rebuild from the installed game to enable expanded introductions.
+
 ## 0.8.1 (2026-12-13)
 
 * Fixed a flicker in **Expanded gameplay** that briefly squeezed the quest view between black bars, especially at high frame rates. The world, HUD and final picture now use the same aspect ratio for each frame. [#55](https://github.com/vita-recomps/ss-delta/issues/55#issuecomment-7669426014)
