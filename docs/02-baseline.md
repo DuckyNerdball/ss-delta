@@ -2575,3 +2575,27 @@ with the fix showed no such edges in 564 window samples. A second run
 at 840×360 with the 120 fps setting also passed (616 samples). Samples
 can include repeated frames and miss intermediate frames. These runs
 used windowed mode on Windows. Physical ultrawide testing remains open.
+
+### Expanded quest introductions on Windows
+
+ST01B, Vulkan, Bilinear, 1×. Both 1.30 module variants regenerated with
+40 overrides and zero unsupported instructions. The Windows test builds
+linked the changed translation units and module table with the existing
+unchanged objects. Each final run logged one presentation aspect change
+from the fitted loading book to the full-width burst, then stayed wide
+through the opening shots, player arrival and gameplay. All reported
+zero native-to-JIT calls.
+
+| Region | Window | FPS setting | Window samples |
+|---|---|---:|---:|
+| US | 1280×360 | 30 | 1770 |
+| Asia | 840×360 | 60 | 1581 |
+| US | 840×360 | 90 | 1609 |
+| US | 1280×360 | 120 | 1570 |
+
+Earlier builds briefly returned to fitted framing as the burst layers
+shrank. At 30 fps a camera update also left a narrow bright rectangle
+inside a wide frame. Checked the final recordings for both returning
+side bars and internal vertical seams. Neither recurred. The burst
+itself scales to the window, including the brief loading indicator.
+US BookEpisode and the title menu stayed fitted in separate checks.

@@ -32,8 +32,8 @@ and [D1](decisions.md):
 * ☑ Add [HUD placement](display-aspect.md#hud-placement) and check all
   three layouts and journal pages at 21:9 and 32:9 on Windows.
 * ☑ Check full-width Mind's Eye transitions on entry and exit.
-* ☐ Investigate the quest introduction's loading effect and camera
-  handoff before enabling wider framing during introductions.
+* ☑ Expand the quest introduction and player arrival. Verify the loading
+  flash at 21:9 and 32:9, including the camera initialization frame.
 
 ## v0.8.1 release scope
 
