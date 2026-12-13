@@ -1173,13 +1173,24 @@ horizontal vertex order. A separate black quad also extends past the
 corners, for example from (−192, −108.8) to (1152, 652.8). Checking
 only the exact corners of a single quad misses the animated transition.
 
-An isolated US ST01B experiment requested the drawable aspect at
-`0x81815d22` for callers returning to `0x8165fef5` and `0x817621df`.
-The 32:9 capture showed extra terrain in the opening shots. The
-loading flash stayed centered over the expanded scene and the side
-bars returned before gameplay. **Hypothesis** — the player arrival
-needs a separate camera handoff. Keep these callers out of the
-shipping override until the transition and non-quest uses are checked.
+The US ST01B introduction uses a temporary camera at sp + 0x58, then
+an arrival camera at r5 + 0x10. The projection calls return to
+`0x8165fef5` and `0x817621df` respectively. The second camera persists.
+At 32:9 its aspect stayed at 32:9 after the first write, so the guard
+for an original 960:544 camera skipped all subsequent updates. The
+game also reads this field at `0x81761fea` before storing vertical FOV
+at `0x81762036`. Leaving it wide reduced FOV from 0.632 to 0.322 radians.
+
+The arrival override saves the original aspect in r4 before projection
+and restores the field at `0x817621de`. The no-camera branch reaches
+the same epilogue with r4 zero. The game pops r4 before returning.
+The corresponding Asia store and epilogue are at `0x8176216e` and
+`0x81762176`. Both versions use `0x8165feea` for the first camera.
+
+In the Windows ST01B trace, the loading effect used 32-byte vertices
+with rotating quads centered at (479.2, 262.2) and (469, 226.5).
+The reveal over the opening shot used (478.8, 269.2). Fitting these
+layers separately left hard vertical edges across the scenery.
 
 The 1.30 camera override matches `vstr d3, [sl, #0x1f0]` at
 `0x81767f4e` for US/EU and `0x81767ee6` for Asia. The regional HUD

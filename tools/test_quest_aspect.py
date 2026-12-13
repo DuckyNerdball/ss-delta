@@ -40,6 +40,16 @@ void call_import(GuestContext *ctx, uint32_t stub) {
     ++calls;
     ctx->reserved = ssd_f2u(requested);
 }
+// CAMERA_HELPER
+void intro(GuestContext *ctx) {
+    // INTRO
+}
+void arrival(GuestContext *ctx) {
+    // ARRIVAL
+}
+void finish(GuestContext *ctx) {
+    // FINISH
+}
 void apply(GuestContext *ctx) {
     // OVERRIDE
 }
@@ -55,7 +65,31 @@ int main() {
                     requested = aspect;
                     wr32(camera + 0x60, ssd_f2u(fov));
                     wr32(camera + 0x64, ssd_f2u(source));
+                    ctx.r[1] = 0x80;
+                    ctx.r[4] = camera;
+                    intro(&ctx);
+                    assert(calls == unsigned(tag == capability && source == base));
+                    assert(rd32(0x88) == 0x55667788 && rd32(0x8c) == 0x11223344);
+                    const auto projection = rd32(camera + 0x64);
+                    ctx.r[5] = camera - 0x10;
+                    for (int frame = 0; frame < 3; ++frame) {
+                        calls = 0;
+                        ctx.r[4] = 1;
+                        wr32(camera + 0x60, ssd_f2u(fov));
+                        wr32(camera + 0x64, ssd_f2u(source));
+                        arrival(&ctx);
+                        assert(calls == unsigned(tag == capability && source == base));
+                        assert(rd32(camera + 0x64) == projection);
+                        finish(&ctx);
+                        assert(rd32(camera + 0x64) == ssd_f2u(source));
+                    }
+                    ctx.r[4] = 0;
+                    finish(&ctx);
+                    assert(ctx.r[13] == 4 * 0x1e4 && rd32(camera + 0x64) == ssd_f2u(source));
+                    calls = 0;
+                    wr32(camera + 0x60, ssd_f2u(fov));
                     apply(&ctx);
+                    assert(rd32(camera + 0x64) == projection);
                     assert(rd32(0x1f0) == 0x55667788 && rd32(0x1f4) == 0x11223344);
                     assert(ctx.reserved == tag);
                     const bool query = tag == capability && source == base;
@@ -80,6 +114,12 @@ def main():
     entry, = (op for op in data["overrides"] if op["address"] == {
         "c92b9c": "81767f4e", "c92b1c": "81767ee6"})
     source = HARNESS.replace("// OVERRIDE", "\n".join(entry["code"]))
+    prelude = data["prelude"]
+    start = next(i for i, line in enumerate(prelude) if line.startswith("inline void ssd_expand_camera("))
+    source = source.replace("// CAMERA_HELPER", "\n".join(prelude[start:prelude.index("}", start) + 1]))
+    for key, address in (("INTRO", "8165feea"), ("ARRIVAL", "817621d6"), ("FINISH", "817621de")):
+        op, = (op for op in data["overrides"] if address in str(op["address"]))
+        source = source.replace("// " + key, "\n".join(op["code"]))
     include = ROOT / "third_party/recomp/recomp/runtime"
     with tempfile.TemporaryDirectory() as work:
         Path(work, "test.cpp").write_text(source, encoding="utf-8")

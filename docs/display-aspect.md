@@ -8,7 +8,8 @@ Set `aspect = expanded` under `[display]` in `ss-delta.ini` or pass
 `--expanded-gameplay` switch also requests expansion for one run.
 
 * **Original** fits the Vita picture into the window.
-* **Expanded gameplay** adjusts the quest camera and fits the HUD
+* **Expanded gameplay** widens supported real-time quest introductions,
+  player arrival and gameplay on wide displays. The HUD is fitted
   separately. Books, menus, movies and unknown scenes retain their
   original framing. Supported drawable ratios range from 1.3 to 3.6.
   FSR disables expansion. Choose Bilinear and restart to enable it.
@@ -38,9 +39,10 @@ touch target retains its original position. Books and menus stay fitted.
 
 Use the [normal build](BUILDING.md) and the standard
 `overrides/eboot.json` for the installed region. Rebuild the eboot
-when upgrading from 0.7.6. A current frontend with a stale eboot
-falls back to Original and reports the missing feature. Verify
-`quest_aspect` in the eboot feature list and `Expanded gameplay enabled`
+when upgrading from 0.8.1 or earlier to enable expanded introductions.
+A module with only `quest_aspect` still expands gameplay after arrival.
+Without that feature the frontend falls back to Original. Verify
+`quest_aspect` and `quest_intro_aspect` in the eboot feature list and `Expanded gameplay enabled`
 when testing. These messages confirm configuration. Check presented
 frames to verify the result.
 
@@ -54,11 +56,16 @@ The renderer queues camera decisions in order. At 120 fps, two cameras
 can update between display submissions, followed by a submission with
 no update. Keeping just the latest aspect caused a single-frame return
 to Original. The first scene now takes one decision for the entire frame,
-including the HUD and presentation. An empty queue selects Original.
+including the HUD and presentation. An empty queue selects Original
+unless the loading transition requests expanded framing. A frame drawing
+the loading book stays fitted even if a camera initializes behind it.
+Both overrides expire at the end of the frame.
 The queue holds three decisions and drops the oldest on overflow.
 Set `VITA3K_TRACE_ASPECT=1` to log the submitted aspect and drawable
-ratio. A submitted aspect of zero means fitted framing. The logger
-coalesces repeated lines. See [regional program hashes](01-research.md) and
+ratio. A submitted aspect of zero means no camera expansion.
+Check `Presentation aspect changed` for the actual framing, including
+the loading effect. The logger coalesces repeated lines. See
+[regional program hashes](01-research.md) and
 [visual checks](02-baseline.md).
 
 Run `python -I tools/test_override_features.py` and
