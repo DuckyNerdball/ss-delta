@@ -4,6 +4,14 @@ The changes in each release of ss-delta. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
+## 0.8.1 (2026-12-13)
+
+* Fixed a flicker in **Expanded gameplay** that briefly squeezed the quest view between black bars, especially at high frame rates. The world, HUD and final picture now use the same aspect ratio for each frame. [#55](https://github.com/vita-recomps/ss-delta/issues/55#issuecomment-7669426014)
+* Backported Vulkan fixes from upstream Vita3K through [utakata #5](https://github.com/vita-recomps/utakata/issues/5). The renderer now coordinates access to the graphics queue and waits for each display image to be ready before reusing its presentation semaphore.
+* Android now prefers FIFO presentation when VSync is on to avoid stalls on some Adreno devices.
+* Fixed resource leaks in shader cleanup, MJPEG decoding, texture replacement and Windows network adapter checks.
+* The menu language help now lists Russian and Japanese.
+
 ## 0.8.0 (2026-12-12)
 
 Updating from 0.7.5 triggers a one-time native code rebuild. Your saves

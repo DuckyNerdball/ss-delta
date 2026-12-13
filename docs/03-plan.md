@@ -27,6 +27,16 @@ and [D1](decisions.md):
 
 ---
 
+## v0.8.1 release scope
+
+* ☑ Fix the [expanded gameplay flicker](https://github.com/vita-recomps/ss-delta/issues/55#issuecomment-7669426014).
+  Check 30, 60, 90 and 120 fps, journal pages and the HUD.
+* ☑ Integrate the shared Vulkan backports from [utakata #5](https://github.com/vita-recomps/utakata/issues/5).
+* ☐ Verify the [draft downloads](BUILDING.md#before-publishing-a-draft),
+  including a clean Windows build, an upgrade from 0.8.0, a 120 fps
+  expanded quest, and both Android routes. Check FIFO with VSync on
+  and reuse of unchanged native code.
+
 ## v0.8.0 release scope
 
 Ship [expanded gameplay](display-aspect.md) as an opt-in setting for

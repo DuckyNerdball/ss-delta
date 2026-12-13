@@ -44,7 +44,7 @@
     "done": [
       "{install}/ss-delta/build.json"
     ],
-    "version": "v0.8.0",
+    "version": "v0.8.1",
     "options": []
   },
   "config": [
