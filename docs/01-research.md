@@ -1166,6 +1166,21 @@ first program for a black overlay, with four 24-byte vertices spanning
 the 960×544 corners. Fitting every draw with that program left bright
 strips outside the HUD. Exempting the full-screen quad removed them.
 
+On Windows US ST01B, tracing the transition also showed the sprite
+program drawing two black quads in a single batch of eight vertices
+with twelve indices. The halves meet at y = 272 and use opposite
+horizontal vertex order. A separate black quad also extends past the
+corners, for example from (−192, −108.8) to (1152, 652.8). Checking
+only the exact corners of a single quad misses the animated transition.
+
+An isolated US ST01B experiment requested the drawable aspect at
+`0x81815d22` for callers returning to `0x8165fef5` and `0x817621df`.
+The 32:9 capture showed extra terrain in the opening shots. The
+loading flash stayed centered over the expanded scene and the side
+bars returned before gameplay. **Hypothesis** — the player arrival
+needs a separate camera handoff. Keep these callers out of the
+shipping override until the transition and non-quest uses are checked.
+
 The 1.30 camera override matches `vstr d3, [sl, #0x1f0]` at
 `0x81767f4e` for US/EU and `0x81767ee6` for Asia. The regional HUD
 vertex programs have different guest hashes. Within each column the

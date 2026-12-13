@@ -2556,3 +2556,22 @@ and Portraiture. The prompt kept the same margins after resizing to
 640×400 and back. The title and main menu stayed fitted, and the
 settings overlay stayed centered over expanded gameplay. Physical
 ultrawide output still needs testing.
+
+### HUD placement and Mind's Eye on Windows
+
+US 1.30 ST01B, Vulkan, Bilinear, 1×. At 840×360 the compass and
+offering wheel moved 102 pixels right from Centered in both Balanced
+and Screen edges. At 1280×360 they moved 102 and 322 pixels respectively.
+The life gauge moved left. The settings panel stayed centered. The
+performance graph cleared the life gauge with Screen edges selected.
+
+All six BookEpisode runs reported fitted framing. The visible page
+bounds were x = 104–735 and 324–955 respectively for all three choices.
+Visually checked page turns, Portraiture, the title and main menu.
+
+At 1280×360 and the 30 fps setting, v0.8.1 showed sharp vertical edges
+during Mind's Eye entry and exit. Repeating five entries and four exits
+with the fix showed no such edges in 564 window samples. A second run
+at 840×360 with the 120 fps setting also passed (616 samples). Samples
+can include repeated frames and miss intermediate frames. These runs
+used windowed mode on Windows. Physical ultrawide testing remains open.

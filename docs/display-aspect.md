@@ -16,6 +16,24 @@ Set `aspect = expanded` under `[display]` in `ss-delta.ini` or pass
 * **Stretch** uses the renderer's existing stretch setting, including
   its fullscreen pixel-perfect exception. This can distort the picture.
 
+## HUD placement
+
+With **Expanded gameplay** selected, choose **Display → HUD placement**
+and restart. The setting applies to quests on displays wider than 16:9.
+Use `hud_placement` under `[display]` or pass, for example,
+`--set display.hud_placement=edges`.
+
+| Choice | Value | Placement |
+|---|---|---|
+| Centered | `centered` | Keep the original HUD centered. |
+| Balanced (default) | `balanced` | Use the available width up to a centered 21:9 area. |
+| Screen edges | `edges` | Use the full width, including at 32:9. |
+
+The life gauge moves left and the compass and offerings move right.
+Balanced and Screen edges coincide at exactly 21:9. The artwork keeps
+its proportions. World labels follow the camera, and the Black Rite
+touch target retains its original position. Books and menus stay fitted.
+
 ## Building and checking
 
 Use the [normal build](BUILDING.md) and the standard

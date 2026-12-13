@@ -27,6 +27,14 @@ and [D1](decisions.md):
 
 ---
 
+## Expanded gameplay follow-up
+
+* ☑ Add [HUD placement](display-aspect.md#hud-placement) and check all
+  three layouts and journal pages at 21:9 and 32:9 on Windows.
+* ☑ Check full-width Mind's Eye transitions on entry and exit.
+* ☐ Investigate the quest introduction's loading effect and camera
+  handoff before enabling wider framing during introductions.
+
 ## v0.8.1 release scope
 
 * ☑ Fix the [expanded gameplay flicker](https://github.com/vita-recomps/ss-delta/issues/55#issuecomment-7669426014).
