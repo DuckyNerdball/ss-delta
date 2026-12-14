@@ -1,6 +1,6 @@
 {
   "_comment": "Fixes to the 1.30 eboot's code, applied by the recompiler (third_party/recomp/recomp/recompile.py --overrides; game.json recomp_overrides). The game's bytes stay as they are; the JIT runs the original code. docs/decisions.md D30, docs/01-research.md 'Blitz offerings at 60 fps', 'Falcon Feather / short-teleport evades above 30 fps', 'High frame rate physics and result screen (#69)', and 'The loading screen at 60 fps'.",
-  "features": ["blitz_frame_time", "short_teleport_frame_time", "loading_race", "graphics_pool", "high_fps_physics_and_result", "quest_aspect", "quest_intro_aspect"],
+  "features": ["blitz_frame_time", "short_teleport_frame_time", "loading_race", "graphics_pool", "high_fps_physics_and_result", "quest_aspect", "quest_intro_aspect", "damage_fall"],
   "prelude": [
     "#include <cmath>",
     "#include <cstring>",
@@ -152,12 +152,12 @@
       "why": "Character mover f_8136b022: frame-rate-independent 0.85^k impulse damping on [chara+0x1418] (#69)"
     },
     {
-      "address": "8136b47a",
-      "insn": "vldr s0, [sp, #0x1c8]",
+      "address": "8136b030",
+      "insn": "vstr s4, [sp, #0x1c8]",
       "code": [
-        "{ ctx->vfp.s[0] = rd32(ctx->r[13] + 0x1c8u); ctx->vfp.f[0] = fp_mul(ctx->vfp.f[0], ssd_k30(ctx->vfp.f[23])); }"
+        "wr32(ctx->r[13] + 0x1c8u, ctx->r[14] == 0x815217cbu ? ctx->vfp.s[4] : ssd_f2u(fp_mul(ctx->vfp.f[4], ssd_k30(ctx->vfp.f[0]))));"
       ],
-      "why": "Character mover f_8136b022: scale unscaled per-frame gravity accumulation into [chara+0x13f8] by k (#69)"
+      "why": "At mover entry LR still identifies ControlDamageFall (BL at 0x815217c6). Keep its full downward step before the mover applies 5*dt (#81). Scale other callers by k as before (#69)."
     },
     {
       "address": "8136e2a8",

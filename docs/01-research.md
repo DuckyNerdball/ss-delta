@@ -875,8 +875,8 @@ doesn't specify the frame rate.
   `ControlRideUplift` has vtable `0x81c7c40c`. `ControlDamageFall`
   (`0x81c7c71c`) calls the shared mover at `0x815217c6` and tests for a
   landing in `0x8152169e` with a segment one unit either side of the
-  position along gravity. **Hypothesis:** the reported pose is
-  `ControlDamageFall`. A screenshot alone cannot identify the controller.
+  position along gravity. A ground hit advances controller `+0x34` from 0 to 1
+  at `0x8152181e` and starts the landing animation.
 * Windows NativeCPU, 60 fps setting, Stage Select 19 (`ST00B`), infinite
   health with knockback enabled. Shortening an active L platform's timer
   to 0.5 s at spawn returned the player from Y = 3.500 to 0.002. In the
@@ -884,6 +884,30 @@ doesn't specify the frame rate.
   0.000 and resumed standing. A separate hit during a cast produced a
   feet-up pose at 3.760, but the next check found the player standing at
   0.005. Neither test reproduced a persistent fall.
+* **Reproduced at 120 fps** on the same quest with 0.8.2 native code.
+  After the pillar broke, the player slid from X = 6.88 to 31.33 at
+  Y = 2.897, then rose against the boundary. The same `ControlDamageFall`
+  stayed active for over a minute with direction byte `+0x30 = 1`,
+  phase 0, normal gravity direction and zero vertical step.
+* **Fix.** This mover writes its displacement back to `+0x13f8` at
+  `0x8136b870`. For this fall, #69 scaled the downward input of 2 by
+  `k` before the mover multiplied by `5 × dt` at `0x8136b51c`. At 120 Hz
+  the initial downward step was only 0.0208 units. Keep the original
+  input for this call, giving 0.0833 units before collision. Apply #69
+  to the other callers at the argument spill (`0x8136b030`), where
+  `s0` still holds dt and LR identifies the call (`0x815217cb` including
+  the Thumb bit, checked in both US and Asia). At 30 Hz k is already 1.
+* **Regression check at 120 fps.** In an isolated US quest, cast all
+  three variants near Cerberus. The patched player landed and cast again
+  after a confirmed damage fall. To repeat the transition independently
+  of attack timing, set player Y (`+0x1364`) to 3.5 during a grounded
+  `ControlKnockdown` (vtable `0x81c7c59c`). Leave the controller, direction
+  and velocity alone. With the old module, direction 1 stayed airborne
+  through the end of the trace. With the fix, six trials reached the
+  landing phase at ground level, four in direction 1. One against the
+  arena wall took about three seconds. A fresh run confirmed three more
+  direction 0 landings. The last sample ended mid-fall. Both patched
+  runs logged zero native-to-JIT calls. Asia passed regeneration only.
 
 ### The loading screen at 60 fps [local, 2026-11-23]
 
