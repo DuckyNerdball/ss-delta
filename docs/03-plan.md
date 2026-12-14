@@ -27,7 +27,13 @@ and [D1](decisions.md):
 
 ---
 
-## Ultrawide follow-up to 0.8.2
+## v0.8.3 release scope
+
+* ☑ Fix [damage falls](https://github.com/vita-recomps/ss-delta/issues/81) and
+  [slash timing](https://github.com/vita-recomps/ss-delta/issues/82).
+* ☐ Verify draft downloads and provenance, clean Windows setup, the 0.8.2
+  upgrade, APK upgrade and Windows deployment to Android. Check that the
+  rebuilt eboot includes `damage_fall` and `slash_hit_timing`.
 
 * ☑ Reproduce [#55](https://github.com/vita-recomps/ss-delta/issues/55#issuecomment-7687085438)
   through the journal. Verify loading tips, pause, transformed spells and

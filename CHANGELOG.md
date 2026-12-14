@@ -4,7 +4,7 @@ The changes in each release of ss-delta. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
-## Unreleased
+## 0.8.3 (2026-12-14)
 
 * Fixed Princeling’s Claw+ and other multi-hit slashes dealing extra damage above 30 FPS. Rebuild the native game code to apply the fix. [#82](https://github.com/vita-recomps/ss-delta/issues/82)
 * Fixed a gravity bug that could leave the player stuck in midair after a knockdown, including when an archfiend broke Primordial Bedrock. This could also happen at 30 FPS. Rebuild the native game code to apply the fix. [#81](https://github.com/vita-recomps/ss-delta/issues/81) [#82](https://github.com/vita-recomps/ss-delta/issues/82)
