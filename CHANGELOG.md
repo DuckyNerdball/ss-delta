@@ -4,6 +4,10 @@ The changes in each release of ss-delta. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
+## Unreleased
+
+* Fixed ultrawide layout issues in **Expanded gameplay**. Loading tips and the sepia quest image in the journal keep their proportions. Offering names and icons stay inside the pause menu, and spell prompts follow the selected HUD placement. Both hands and their Life and Magic labels now appear together when choosing Save or Sacrifice. [#55](https://github.com/vita-recomps/ss-delta/issues/55)
+
 ## 0.8.2 (2026-12-13)
 
 * Added **Display → HUD placement** for Expanded gameplay on wide screens. Balanced keeps the HUD within a centered 21:9 area. Choose Centered for the original layout or Screen edges to use the full width. [#55](https://github.com/vita-recomps/ss-delta/issues/55)
