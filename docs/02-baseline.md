@@ -2576,6 +2576,21 @@ at 840×360 with the 120 fps setting also passed (616 samples). Samples
 can include repeated frames and miss intermediate frames. These runs
 used windowed mode on Windows. Physical ultrawide testing remains open.
 
+### Ultrawide quest interfaces on Windows
+
+US 1.30, Vulkan, Bilinear, 1×, 60 FPS setting. Opened The Sorcerer's
+Ordeal Ch. 1 through the journal at 840×360 and 1280×360 with Centered,
+Balanced and Screen edges. Inspected renderer captures at the logged
+presentation aspect. The loading tip kept its proportions over the wide
+burst. Pause kept offering labels and icons inside the frame. Giant's Arm
+kept action strips, lettering and button prompts together. The sepia
+quest image retained character proportions as it moved onto the right
+page. All six combinations reached the journal with NativeCPU and zero
+native-to-JIT calls. Used isolated profiles, invincibility and one-hit
+kills to exercise combat. Additional Stage Select runs filled in missing
+Save and Sacrifice views. Both thumbs and the attached Life and Magic
+labels were visible in all six combinations. These were windowed tests.
+
 ### Expanded quest introductions on Windows
 
 ST01B, Vulkan, Bilinear, 1×. Both 1.30 module variants regenerated with

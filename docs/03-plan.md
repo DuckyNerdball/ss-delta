@@ -27,6 +27,13 @@ and [D1](decisions.md):
 
 ---
 
+## Ultrawide follow-up to 0.8.2
+
+* ☑ Reproduce [#55](https://github.com/vita-recomps/ss-delta/issues/55#issuecomment-7687085438)
+  through the journal. Verify loading tips, pause, transformed spells and
+  the sepia quest image across all three HUD layouts at 21:9 and 32:9.
+* ☑ Check both hands and their Life and Magic labels in all six layouts.
+
 ## v0.8.2 release scope
 
 * ☑ Add [HUD placement](display-aspect.md#hud-placement) and check all

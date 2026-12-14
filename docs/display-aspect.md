@@ -34,6 +34,10 @@ The life gauge moves left and the compass and offerings move right.
 Balanced and Screen edges coincide at exactly 21:9. The artwork keeps
 its proportions. World labels follow the camera, and the Black Rite
 touch target retains its original position. Books and menus stay fitted.
+Spell controls follow the HUD placement. Pausing keeps the offering
+names and icons inside the menu frame. Save and Sacrifice stay together
+in the center. Loading tips keep their proportions over the wide flash.
+The journal crops the sides of the captured quest image to fit the page.
 
 ## Building and checking
 

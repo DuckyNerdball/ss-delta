@@ -1192,6 +1192,22 @@ with rotating quads centered at (479.2, 262.2) and (469, 226.5).
 The reveal over the opening shot used (478.8, 269.2). Fitting these
 layers separately left hard vertical edges across the scenery.
 
+On Windows US 1.30, entering ST03A from **The Sorcerer's Ordeal Ch. 1**
+showed a tip that Stage Select skipped. After the burst began, the sprite
+program drew a parchment from (212, 0) to (752, 512), then glyphs and
+the button prompt. The pause menu began with a 120×544 left border
+at (0, 0), before the offering names, icons and selection marker.
+Giant's Arm used three 40-unit-high action strips at y = 352, 417 and
+482. Its cancel hint used the same outline format as an ally name.
+
+The Save and Sacrifice hand quads extended to x = −53 and x = 1009.
+They need fitting before GPU clipping to preserve the thumbs. The
+sepia quest image used a separate full-UV sprite after the camera stopped,
+then slid across the journal. Its fragment program at file offset
+13393316 in the three local eboot ELF dumps had SHA-256 prefixes
+`d68345ed6181a6ce` (US), `a58520d08a691c0c` (EU) and
+`8650397e2961f63c` (Asia). Live draw traces were US only.
+
 The 1.30 camera override matches `vstr d3, [sl, #0x1f0]` at
 `0x81767f4e` for US/EU and `0x81767ee6` for Asia. The regional HUD
 vertex programs have different guest hashes. Within each column the
