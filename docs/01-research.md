@@ -890,13 +890,14 @@ doesn't specify the frame rate.
   stayed active for over a minute with direction byte `+0x30 = 1`,
   phase 0, normal gravity direction and zero vertical step.
 * **Fix.** This mover writes its displacement back to `+0x13f8` at
-  `0x8136b870`. For this fall, #69 scaled the downward input of 2 by
-  `k` before the mover multiplied by `5 × dt` at `0x8136b51c`. At 120 Hz
-  the initial downward step was only 0.0208 units. Keep the original
+  `0x8136b870`. The #69 override attempted to scale the downward input
+  of 2 by `k` before the mover multiplied by `5 × dt` at `0x8136b51c`.
+  At 120 Hz that formula would give 0.0208 units. The actual scale
+  depended on movement and could be zero (see #82 below). Keep the original
   input for this call, giving 0.0833 units before collision. Apply #69
   to the other callers at the argument spill (`0x8136b030`), where
   `s0` still holds dt and LR identifies the call (`0x815217cb` including
-  the Thumb bit, checked in both US and Asia). At 30 Hz k is already 1.
+  the Thumb bit, checked in both US and Asia).
 * **Regression check at 120 fps.** In an isolated US quest, cast all
   three variants near Cerberus. The patched player landed and cast again
   after a confirmed damage fall. To repeat the transition independently
@@ -908,6 +909,53 @@ doesn't specify the frame rate.
   arena wall took about three seconds. A fresh run confirmed three more
   direction 0 landings. The last sample ended mid-fall. Both patched
   runs logged zero native-to-JIT calls. Asia passed regeneration only.
+
+### Knockdown and claw strikes [local, 2026-12-14, GitHub issue #82]
+
+Windows, PCSD00079 1.30, Simplified Chinese, Stage Select 19, Cerberus.
+Used a native build with the pre-#81 overrides, no damage-number mod or
+rePatch, and separate launches for 30 and 120 fps.
+
+* **Knockdown at 30 fps.** Raise player Y to 3.5 during a grounded
+  knockdown as in #81, without casting Bedrock. In one direction 1 trial
+  the player travelled from Z = −26 to the arena boundary near −98,
+  still at Y ≈ 3.5 after 20 seconds. The Asia controller was
+  `ControlDamageFall` (vtable `0x81c7c69c`), phase 0, with zero vertical
+  displacement. Changing just its direction byte at +0x30 to 0 made the
+  impulse at player +0x1418 turn negative. Phase 1 followed within 0.36 s
+  and ground level within 0.46 s. This isolates the airborne state.
+  The test does not establish which ordinary enemy attacks trigger it.
+* **Why 30 fps is affected.** In `f_8136b022`, `s23` receives frame time
+  at `0x8136b0b2` and the game saves it at `sp + 0x1c4`. At `0x8136b468`,
+  `vdup.32 q5, d0[0]` copies a movement component into all four lanes
+  of `q5`, including `s23`. The old #69 override at `0x8136b47a` used
+  that component as frame time. Nonpositive values give `ssd_k30 = 0`,
+  cancelling gravity regardless of the frame cap. The #81 change
+  removes this read for every caller. It preserves the full gravity
+  input for damage falls and uses entry frame time for other callers.
+  In a 30 fps Asia build with #81 and tracing, set direction 1 and
+  restore the stalled yaw (2.5141 radians) during a raised knockdown.
+  One update entered with dt = 0.0511 s and had s23 = −0.5700 at
+  `0x8136b47e`. The patched mover kept the input of 2 and requested
+  a downward step of 0.6814. The player reached ground level in 0.31 s.
+* **Claws.** Equip Princeling's Claw+ (`915000`) and Chthonian Claws+
+  (`971000`), enable invincibility, reposition near Cerberus before
+  each tap and alternate the two offerings, leaving over two seconds
+  between presses. Sample the boss's HP (float at +0x58). At 30 fps,
+  three Princeling taps each produced two successive 70 HP losses.
+  At 120 fps, one tap produced losses of 70, 140 and 140 within 31 ms
+  (350 total). Other taps gave 210 or 280. Samples can span multiple
+  frames, so these are damage totals, not exact callback counts.
+  Chthonian produced one 168 HP loss per connecting tap at both rates.
+  Compare the same damage zone as individual hits can also deal 143.
+* Both use type 38. In `magic_gimmick_param_ply.csv`, records `1915000`
+  and `1971000` select different motions (`CH_ATCATBE01` and
+  `CH_ATONIBE01`) and generic parameter 2 differs (0 vs 1). In
+  `magic_explode_param_ply.csv` the corresponding attack records
+  `1915001` and `1971001` have identical hit radius, height and hit-stop
+  type. **Hypothesis** — repeated contact during an active animation
+  window depends on update count. The data alone cannot establish
+  intended hit counts. Check original 30 fps behaviour before limiting hits.
 
 ### The loading screen at 60 fps [local, 2026-11-23]
 
