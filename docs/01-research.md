@@ -855,6 +855,36 @@ down.
   | Large Falcon Feather (`292020`) evade (#52) | `16.14 u` | `15.95 u` | `16.47 u` |
   | Falcon Slash (`292020` + Sword `162000`) | `16.56 u` (`0.875 s`) | `16.79 u` (`0.859 s`) | `16.69 u` (`0.859 s`) |
 
+### Primordial Bedrock and falling [US 1.30, 2026-12-14; GitHub issue #81]
+
+[#81](https://github.com/vita-recomps/ss-delta/issues/81) reports a player
+stuck in a falling pose after an archfiend breaks the platform. The report
+doesn't specify the frame rate.
+
+* The S, L and + offerings (`480000`, `480010`, `838000`) use magic system
+  34. Their type 43 charge records (`1480000`, `1480010`, `1838000`) select
+  type 34 platform records in `magic_gimmick_param_ply.csv`.
+* `MagicUplift` (`0x81221988`, vtable `0x81c5b3f8`) has a state at
+  `+0x50`. In state 6, `0x81222e66` subtracts frame time from `+0xdd0`.
+  Expiry requests state 7 through vtable slot `+0x50` (`0x81223d3c`).
+  The state 7 branch at `0x812242be` disables collision and starts the
+  disappearance sequence.
+* To distinguish a stuck animation from continued descent, sample the
+  player's position (`+0x1360`), gravity accumulator (`+0x13f8`), gravity
+  direction (`+0x1408`) and controller (`+0x1700` when `+0x16ec == 4`).
+  `ControlRideUplift` has vtable `0x81c7c40c`. `ControlDamageFall`
+  (`0x81c7c71c`) calls the shared mover at `0x815217c6` and tests for a
+  landing in `0x8152169e` with a segment one unit either side of the
+  position along gravity. **Hypothesis:** the reported pose is
+  `ControlDamageFall`. A screenshot alone cannot identify the controller.
+* Windows NativeCPU, 60 fps setting, Stage Select 19 (`ST00B`), infinite
+  health with knockback enabled. Shortening an active L platform's timer
+  to 0.5 s at spawn returned the player from Y = 3.500 to 0.002. In the
+  Cerberus fight, an S pillar broke and the player went from 3.500 to
+  0.000 and resumed standing. A separate hit during a cast produced a
+  feet-up pose at 3.760, but the next check found the player standing at
+  0.005. Neither test reproduced a persistent fall.
+
 ### The loading screen at 60 fps [local, 2026-11-23]
 
 Why the quest-start loading screen never ended at 60 fps (02-baseline,
