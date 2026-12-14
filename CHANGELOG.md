@@ -6,6 +6,7 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ## Unreleased
 
+* Fixed Princeling’s Claw+ and other multi-hit slashes dealing extra damage above 30 FPS. Rebuild the native game code to apply the fix. [#82](https://github.com/vita-recomps/ss-delta/issues/82)
 * Fixed a gravity bug that could leave the player stuck in midair after a knockdown, including when an archfiend broke Primordial Bedrock. This could also happen at 30 FPS. Rebuild the native game code to apply the fix. [#81](https://github.com/vita-recomps/ss-delta/issues/81) [#82](https://github.com/vita-recomps/ss-delta/issues/82)
 * Fixed ultrawide layout issues in **Expanded gameplay**. Loading tips and the sepia quest image in the journal keep their proportions. Offering names and icons stay inside the pause menu, and spell prompts follow the selected HUD placement. Both hands and their Life and Magic labels now appear together when choosing Save or Sacrifice. [#55](https://github.com/vita-recomps/ss-delta/issues/55)
 

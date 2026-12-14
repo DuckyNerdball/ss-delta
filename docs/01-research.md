@@ -953,9 +953,40 @@ rePatch, and separate launches for 30 and 120 fps.
   `CH_ATONIBE01`) and generic parameter 2 differs (0 vs 1). In
   `magic_explode_param_ply.csv` the corresponding attack records
   `1915001` and `1971001` have identical hit radius, height and hit-stop
-  type. **Hypothesis** — repeated contact during an active animation
-  window depends on update count. The data alone cannot establish
-  intended hit counts. Check original 30 fps behaviour before limiting hits.
+  type. Running the original eboot via Vita3K's JIT at 30 fps produced
+  two 70 HP losses per connecting Princeling tap and one 168 HP loss
+  per Chthonian tap on the same target.
+* **Cause.** `ControlSlash` reads generic parameter 2 at `0x81502c0a`
+  and sets the flag at +0x7c. A nonzero flag keeps one attack ID per
+  swing. With zero, every call to `0x81502cf8` gets a new ID at
+  `0x81502d1c` from the counter in `0x8157026e`. The ID at +0x78
+  goes into the attack at `0x8150309c`. With a 120 fps cap, five
+  successive IDs 0x2a–0x2e each subtracted 70 HP from Cerberus at
+  motion frames 4.999, 5.251, 5.500, 5.749 and 5.999.
+* **Window.** The first Princeling motion has one interval, [5, 6],
+  in the record at controller +0x20 (count +4, start +8, end +0x1c).
+  The contact check at `0x814f6192` accepts both the inclusive interval
+  and a step that crosses its start (`0x818b5a32`). A 60 fps held combo
+  hit at 4.486, 5.023 and 5.534 when rounding to the nearest frame.
+  Rounding up puts the first contact in frame 5 and both later contacts
+  in frame 6.
+* **Fix.** The caller at `0x815030de` passes dt in s0 and still has
+  the 30 Hz motion position in s17 (`0x81502fca`, `0x818b59fe`).
+  For sub-frame updates, skip ID renewal on repeat visits to the same
+  motion frame. Contact checks still run each update. Store the last
+  frame at +0x7e in the trailing padding of each 0x80-byte controller
+  (allocation at `0x81535ab4`), initialized on construction. This
+  leaves the game's single-hit path, damage values and other players'
+  IDs independent. Run `python -I tools/test_slash_hit_timing.py` in
+  a C++20 developer shell for the frame and controller regression cases.
+* **Verification.** With the revised timing and damage tracing at 60 fps,
+  all 20 connecting Princeling swings (taps and held combos) applied
+  damage twice each. All four connecting Chthonian swings applied it
+  once each. With tracing removed, each of four connecting Princeling
+  taps at 30 fps gave two losses (70 or 84 each), and each of three at
+  120 fps gave 140 total. Both runs included 700 HP held combos and
+  logged zero native-to-JIT calls. US/EU and Asia modules both compiled.
+  Live checks used the Asia version on Windows.
 
 ### The loading screen at 60 fps [local, 2026-11-23]
 
