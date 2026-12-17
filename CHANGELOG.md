@@ -4,6 +4,10 @@ The changes in each release of ss-delta. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
+## Unreleased
+
+* Crash and terminate handlers now wait for the async log queue to flush (with a direct OS-level fallback on Windows) so `Crash summary:` is preserved in `vita3k.log` before the process exits. [#86](https://github.com/vita-recomps/ss-delta/issues/86)
+
 ## 0.8.3 (2026-12-14)
 
 * Fixed Princeling’s Claw+ and other multi-hit slashes dealing extra damage above 30 FPS. Rebuild the native game code to apply the fix. [#82](https://github.com/vita-recomps/ss-delta/issues/82)
