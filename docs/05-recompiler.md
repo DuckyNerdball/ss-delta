@@ -404,7 +404,15 @@ Bugs the suite found while it was brought up:
 Compile time doesn't follow source size: the largest source file,
 `bucket_008` (4.2 MB), compiles in 3 s. **Hypothesis:** the slow buckets
 hold very large functions with many labels, which the optimiser handles
-badly. Memory is not the limit: `RECOMP_JOBS` can go up to the core count.
+badly.
+
+Memory is the limit on PCs with little of it (measured 2026-12-17, zig
+0.17.1, the current 176-bucket eboot, 561 MB of generated C++): the
+largest buckets peak around 0.5–0.6 GB of private memory each, the
+six-job build peaks around 3.2 GB, and the eboot link around 1.3 GB. The
+setup therefore caps its parallel compiles by the memory the PC has, at
+about 2 GB per job; a PC with less exhausted it and Windows killed the
+compiler without a message (#84).
 
 ## Runtime in the fork (Phase 4)
 

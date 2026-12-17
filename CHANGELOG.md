@@ -6,6 +6,11 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ## Unreleased
 
+* The build no longer exhausts the memory of PCs that have little of it: the setup compiles with
+  as many parallel jobs as the memory allows (about 2 GB per job) and says the number in the log,
+  a compiler that stops without a message now names its exit code and suggests `--jobs 1` instead
+  of looking like a compile error of whatever file happened to be running, and the update window
+  keeps a `--jobs` given to it. [#84](https://github.com/vita-recomps/ss-delta/issues/84)
 * Crash and terminate handlers now wait for the async log queue to flush (with a direct OS-level fallback on Windows) so `Crash summary:` is preserved in `vita3k.log` before the process exits. [#86](https://github.com/vita-recomps/ss-delta/issues/86)
 
 ## 0.8.3 (2026-12-14)

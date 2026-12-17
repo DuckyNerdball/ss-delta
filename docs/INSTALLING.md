@@ -32,6 +32,7 @@ game on your computer or device from **your own dump** of it.
 | macOS | macOS 13.3 or newer on Apple Silicon (M1 and later) |
 | Android | Android 9 or newer, 64-bit ARM, Vulkan; about 10 GB free while it builds ([Android](#android)) |
 | Disk space | about 4 GB for the game's folder, and up to 2 GB more while it builds |
+| Memory | about 2 GB per parallel compile while the game's code builds; the setup uses as many jobs as the memory allows (`--jobs <n>` overrides) |
 | Internet | the first start downloads the PS Vita firmware from Sony (the compiler comes with the release), unless you kept it ([offline](#without-internet)) |
 
 **Your own copy of the game, at update 1.30**:
