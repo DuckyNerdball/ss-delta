@@ -7,7 +7,7 @@
 [![Release](https://img.shields.io/github/v/release/vita-recomps/ss-delta?style=flat-square&label=release)](https://github.com/vita-recomps/ss-delta/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/vita-recomps/ss-delta/total?style=flat-square)](https://github.com/vita-recomps/ss-delta/releases)
 [![Stars](https://img.shields.io/github/stars/vita-recomps/ss-delta?style=flat-square)](https://github.com/vita-recomps/ss-delta/stargazers)
-[![Licence](https://img.shields.io/badge/licence-MIT%20%C2%B7%20Vita3K%20fork%20GPL--2.0-blue?style=flat-square)](#licence)
+[![Licence](https://img.shields.io/badge/licence-MITNC--1.0%20%C2%B7%20Vita3K%20fork%20GPL--2.0-blue?style=flat-square)](#licence)
 [![Installer links](https://img.shields.io/github/actions/workflow/status/vita-recomps/ss-delta/links.yml?branch=main&style=flat-square&label=installer%20links)](https://github.com/vita-recomps/ss-delta/actions/workflows/links.yml)
 [![Issues](https://img.shields.io/github/issues/vita-recomps/ss-delta?style=flat-square)](https://github.com/vita-recomps/ss-delta/issues)
 
@@ -193,7 +193,7 @@ yourself, see **[BUILDING](docs/BUILDING.md)**.
 
 ## Licence
 
-MIT ([LICENSE](LICENSE)), except `patches/vita3k/`, which are changes to
+[MITNC-1.0](https://github.com/the-shop/mitnc) ([LICENSE](LICENSE)), except `patches/vita3k/`, which are changes to
 Vita3K, and `tools/texture-hashes.py`, which translates Vita3K's texture
 hashing. Like Vita3K, these are under the GNU GPL version 2 or later
 ([COPYING.GPL-2.0](COPYING.GPL-2.0)). The Vita3K fork (`third_party/vita3k`)

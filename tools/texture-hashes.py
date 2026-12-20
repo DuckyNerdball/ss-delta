@@ -15,7 +15,7 @@
 # with this program; if not, write to the Free Software Foundation, Inc.,
 # 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA.
 #
-# This script is GPL-2.0-or-later, not MIT like the rest of ss-delta (README, "Licence"): the hash
+# This script is GPL-2.0-or-later, not MITNC-1.0 like the rest of ss-delta (README, "Licence"): the hash
 # it computes, and hash_arbitrary_swizzled() and hash_unaligned_tiled() in particular, are
 # translated from Vita3K's vita3k/renderer/src/texture/cache.cpp.
 # The full license text is in COPYING.GPL-2.0 at the repository root.
