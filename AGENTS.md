@@ -62,14 +62,32 @@ If `AGENTS.local.md` exists alongside this file (untracked, ignored by Git), rea
   * `third_party/vita3k`: our Vita3K fork ([D5](docs/decisions.md)), branch
     `games` (`upstream` is Vita3K, `plus` is Vita3K-Plus). Shared single-game
     front end lives in `vita3k/game-frontend/` and game-specific code in
-    `vita3k/games/ss-delta/` (and `vita3k/games/shinobido2/`). The patch series
-    in `patches/vita3k/` through 0042 is historical; use the pinned submodule
+    `vita3k/games/ss-delta/` (and `vita3k/games/shinobido2/`, `re-nova/`,
+    `vekta-mercenary/`). Shared `game-frontend::Profile` capabilities default
+    to **opt-out** (guarded by the `profile_parity` CTest) so sibling games
+    inherit them automatically on submodule update. The patch series in
+    `patches/vita3k/` through 0042 is historical; use the pinned submodule
     source. Its `external/cubeb` may show local changes in two rust submodules:
     leave them.
   * `third_party/recomp`: `vita-recomp-kit` (branch `main`): the recompiler
     (`recomp/`), generic tools (`velf.py`, `vitaelf.py`, `inventory.py`,
-    `imix.py`, `v3kdrive.py`, `sfo.py`, `stackdump.py`, `leak-scan.py`, ...),
-    and the Python build, install, and packaging scripts reading `game.json`.
+    `imix.py`, `v3kdrive.py`, `sfo.py`, `stackdump.py`, `leak-scan.py`,
+    `fleet-audit.py`, `ci-retry.py`, `ci-wait-job.py`,
+    `stamp-recomplauncher.py`, ...), the reusable release workflow
+    (`.github/workflows/release-reusable.yml`), and the Python build, install,
+    and packaging scripts reading `game.json`.
+  * **Cross-project audit & sync (`fleet-audit.py`):**
+    - Run `python -I third_party/recomp/tools/fleet-audit.py status` (local
+      sibling checkouts) or add `--github` (queries `vita-recomps` via `gh api`)
+      to see which sibling repos (`ss-delta`, `utakata`, `re-nova`) lag behind
+      on shared `vita3k`/`recomp` commits and to inspect the `Profile`
+      capability matrix.
+    - `third_party/vita3k` and `third_party/recomp` include
+      `.github/workflows/sync-submodules.yml` to open/update rolling PRs
+      (`sync/vita3k`, `sync/recomp`) on sibling repos when `SYNC_REPOS_TOKEN`
+      is configured.
+    - Label cross-project bugs/features `shared` across game repos so they
+      appear together on the shared GitHub Project board.
 - **Building the fork:**
   `python -I third_party/recomp/tools/build-vita3k.py --project . [--target ss-delta]`
   (MSVC found via vswhere, Ninja Multi-Config, RelWithDebInfo) into
@@ -169,12 +187,17 @@ until all applicable checks below pass on the draft's own downloads** (whenever
 last release).
 
 - **Before tagging `v*`:**
+  - Run `python -I third_party/recomp/tools/fleet-audit.py pre-release --project . --fetch --fail-if-behind`
+    to confirm `third_party/vita3k` and `third_party/recomp` are not behind
+    upstream on shared commits and to list shared changes since the previous
+    tag (add `--markdown` to draft `CHANGELOG.md` / release-note bullets).
   - Write `.github/release-notes/<tag>.md`, update `CHANGELOG.md` (with issue
     links), and stamp the tag into `recomplauncher.json` via
-    `tools/stamp-recomplauncher.py`.
-  - Pushing a `v*` tag runs `.github/workflows/release.yml` and creates a
-    **draft** release; manual `release.yml` dispatch on GitHub `main` produces
-    workflow artifacts.
+    `third_party/recomp/tools/stamp-recomplauncher.py`.
+  - Pushing a `v*` tag runs `.github/workflows/release.yml` (which calls
+    `vita-recomps/vita-recomp-kit/.github/workflows/release-reusable.yml@main`)
+    and creates a **draft** release; manual `release.yml` dispatch on GitHub
+    `main` produces workflow artifacts.
 - **Before publishing the draft (on the draft's actual downloads, not local builds):**
   1. **Verify downloads:** check SHA-256 checksums and build
      attestations/provenance of the draft assets.
