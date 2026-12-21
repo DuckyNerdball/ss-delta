@@ -4,7 +4,7 @@ The changes in each release of ss-delta. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
-## Unreleased
+## 0.9.0 (2026-12-21)
 
 * Press **F4** or hold **L3 + R3** together for one second to open an
   exit prompt. Confirm with Cross or Enter, or resume with Circle or Esc.
@@ -21,6 +21,8 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
   of looking like a compile error of whatever file happened to be running, and the update window
   keeps a `--jobs` given to it. [#84](https://github.com/vita-recomps/ss-delta/issues/84)
 * Crash and terminate handlers now wait for the async log queue to flush (with a direct OS-level fallback on Windows) so `Crash summary:` is preserved in `vita3k.log` before the process exits. [#86](https://github.com/vita-recomps/ss-delta/issues/86)
+
+* Changed the project license to [MITNC-1.0](LICENSE).
 
 ## 0.8.3 (2026-12-14)
 
