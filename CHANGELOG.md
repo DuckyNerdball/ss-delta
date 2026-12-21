@@ -6,6 +6,10 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ## Unreleased
 
+* Press **F4** or hold **L3 + R3** together for one second to open an
+  exit prompt. Confirm with Cross or Enter, or resume with Circle or Esc.
+  You can remap or disable either shortcut in `ss-delta.ini`.
+  [#83](https://github.com/vita-recomps/ss-delta/issues/83)
 * Added a **Trophies** tab to the in-game settings menu (F1 or hold Select).
   Check your local player's progress by grade, browse trophy artwork and
   requirements, and see when you earned each trophy. Use Left/Right to filter

@@ -393,9 +393,15 @@ that add-on.
   Books, movies and menus keep their original framing, so bars can
   reappear. Use Bilinear or another filter besides FSR. Restart after
   changing filters in this mode. Stretch can distort the entire picture.
-* **Exit:** the settings menu's last page, Exit: Cross (X on the keyboard)
-  twice on Exit the game. Closing the window does the same. Progress since
-  the game last saved is lost.
+* **Quick exit.** Press **F4** or hold both stick buttons (**L3 + R3**) on
+  one controller for a second. The game pauses and asks before quitting.
+  Press Cross (A by default) or Enter to exit, or Circle (B) or Esc to
+  resume. Unsaved progress is lost on exit. The settings menu's **Exit**
+  page opens the same prompt. Steam Input can send F4 from any button.
+  In `ss-delta.ini` under `[controls]`, change `quick_exit_key = F4` or
+  `quick_exit_combo = leftstick+rightstick` to remap the shortcuts.
+  Use two gamepad button names joined by `+`. Set either value to `none`
+  to disable that shortcut. Restart the game after editing.
 * **Fullscreen:** F11 or Alt+Enter (Option+Return on a Mac). On a Mac
   keyboard the F keys need fn held, unless they are set as standard function
   keys.
@@ -466,11 +472,12 @@ The default bindings:
 | L2, R2 (only with PS TV controls) | U, O | LT, RT |
 | Black Rite (touch and hold its icon) | F | LT |
 
-Keys that do the same thing whatever the bindings are:
+Frontend shortcuts and their default bindings
 
 | Key | What it does |
 |---|---|
 | F1 (or View held for a second) | settings menu |
+| F4 (or both stick buttons held for a second) | exit confirmation, configurable in `[controls]` |
 | F11, Alt+Enter | fullscreen |
 | F12 | screenshot |
 | F5 | a mark in the log, for a bug report (a binding on F5 still works) |
