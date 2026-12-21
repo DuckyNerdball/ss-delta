@@ -6,6 +6,9 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ## Unreleased
 
+* Added a Trophies tab to the in-game settings menu. Browse locked and
+  unlocked trophies, view requirements and unlock dates, and reveal hidden
+  trophies individually. [#85](https://github.com/vita-recomps/ss-delta/issues/85)
 * The build no longer exhausts the memory of PCs that have little of it: the setup compiles with
   as many parallel jobs as the memory allows (about 2 GB per job) and says the number in the log,
   a compiler that stops without a message now names its exit code and suggests `--jobs 1` instead

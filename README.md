@@ -105,6 +105,10 @@ Compared with running the game in Vita3K:
   ally.
 * **An in-game settings menu** (F1, or Select held on a gamepad) over the
   paused game, and a commented `ss-delta.ini`.
+* **Trophies** in the settings menu. Use L1/R1 to reach the tab, Up/Down
+  to browse and Left/Right to filter by unlock status. Press Cross to reveal
+  a hidden trophy until you move away. Progress belongs to the current
+  local player and is shared across their save slots.
 * **The game's languages:** English, French, Spanish and Portuguese (Brazil)
   in the US game, English, French, Spanish, German and Italian in the EU
   one (Language in the settings menu).
