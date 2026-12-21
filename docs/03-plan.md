@@ -27,6 +27,22 @@ and [D1](decisions.md):
 
 ---
 
+## v0.9.0 release scope
+
+* ☑ Ship the trophy viewer, exit prompt, memory-aware build job limit, and
+  Windows crash log flush in the release build.
+* ☑ Verify SHA-256 and GitHub build provenance for all four draft downloads.
+  Inspect the Linux and macOS packages and check that all desktop archives
+  contain the same APK as the standalone download.
+* ☑ Build from a US 1.30 dump on Windows using the draft ZIP and offline
+  firmware. Run a mission with NativeCPU, the project's eboot fixes, and
+  zero native-to-JIT calls. Check the trophy viewer and F4 exit prompt.
+* ☑ Upgrade the Thor from v0.8.3 using the draft APK, reuse the existing
+  native modules, and run a US mission with NativeCPU. Deploy from the draft
+  Windows launcher with `--android` and run the mission again. All ten
+  deployed modules matched the Windows build. The checked saves and settings
+  matched their pre-upgrade backups.
+
 ## v0.8.3 release scope
 
 * ☑ Fix [damage falls](https://github.com/vita-recomps/ss-delta/issues/81) and
