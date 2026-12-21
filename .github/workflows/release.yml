@@ -492,27 +492,30 @@ jobs:
           python -I tools/stamp-recomplauncher.py recomplauncher.json "$version"
           python -I third_party/recomp/tools/make-setup.py build third_party/recomp/tools/setup-macos.json \
             --project . --bin build/vita3k-games/bin/RelWithDebInfo --out build/release/ss-delta \
-            $(ls build/apk/*.apk 2>/dev/null | head -1 | sed 's/^/--apk /') --zip --archive "build/release/$name"
-          tgz="build/release/$name.tar.gz"
-          (cd build/release && shasum -a 256 "$name.tar.gz" > "$name.tar.gz.sha256")
-          echo "TGZ=$tgz" >> "$GITHUB_ENV"
+            $(ls build/apk/*.apk 2>/dev/null | head -1 | sed 's/^/--apk /')
+          # Store symlinks as links so the bundled Python layout survives extraction.
+          (cd build/release && zip -qry "$name.zip" ss-delta && shasum -a 256 "$name.zip" > "$name.zip.sha256")
+          echo "ZIP=build/release/$name.zip" >> "$GITHUB_ENV"
 
       - name: Test the shipped macOS toolchain
         timeout-minutes: 8
-        run: build/release/ss-delta/setup/python/bin/python3 -I third_party/recomp/recomp/tests/smoke_module.py build/release/ss-delta/setup/toolchain
+        run: |
+          unzip -q "$ZIP" -d build/unpacked
+          test -x "build/unpacked/ss-delta/Soul Sacrifice Delta.app/Contents/MacOS/ss-delta"
+          build/unpacked/ss-delta/setup/python/bin/python3 -I third_party/recomp/recomp/tests/smoke_module.py build/unpacked/ss-delta/setup/toolchain
 
       - uses: actions/attest-build-provenance@v3
         timeout-minutes: 10
         with:
-          subject-path: ${{ env.TGZ }}
+          subject-path: ${{ env.ZIP }}
 
       - uses: actions/upload-artifact@v7
         timeout-minutes: 10
         with:
           name: setup-macos
           path: |
-            ${{ env.TGZ }}
-            ${{ env.TGZ }}.sha256
+            ${{ env.ZIP }}
+            ${{ env.ZIP }}.sha256
 
   release:
     if: github.ref_type == 'tag'
@@ -542,7 +545,7 @@ jobs:
           if [ -f "$notes" ]; then
             set -- --notes-file "$notes"
           else
-            set -- --notes "Unpack the archive for your system and start the game: Windows, ss-delta.exe in ss-delta-${{ github.ref_name }}-windows.zip; Linux and Steam Deck (desktop mode the first time), ss-delta.x86_64 in ss-delta-${{ github.ref_name }}-linux.tar.gz; macOS 13.3 or newer on Apple Silicon, the app in ss-delta-${{ github.ref_name }}-macos.tar.gz (macOS blocks it the first time: System Settings, Privacy & Security, Open Anyway). Android (64-bit ARM with Vulkan; made for Snapdragon handhelds such as the AYN Thor): install ss-delta-${{ github.ref_name }}-android.apk and start it; its setup screen builds the game on the device from your dump (a PC that has built the game can also put it on the device with --android). The first start builds the game from your own dump of Soul Sacrifice Delta (US PCSA00152 or EU PCSF00532, update 1.30); everything stays in its folder. README.txt explains. SHA-256 and the build attestations: see the files attached and 'gh attestation verify'."
+            set -- --notes "Unpack the archive for your system and start the game: Windows, ss-delta.exe in ss-delta-${{ github.ref_name }}-windows.zip; Linux and Steam Deck (desktop mode the first time), ss-delta.x86_64 in ss-delta-${{ github.ref_name }}-linux.tar.gz; macOS 13.3 or newer on Apple Silicon, the app in ss-delta-${{ github.ref_name }}-macos.zip (macOS blocks it the first time: System Settings, Privacy & Security, Open Anyway). Android (64-bit ARM with Vulkan; made for Snapdragon handhelds such as the AYN Thor): install ss-delta-${{ github.ref_name }}-android.apk and start it; its setup screen builds the game on the device from your dump (a PC that has built the game can also put it on the device with --android). The first start builds the game from your own dump of Soul Sacrifice Delta (US PCSA00152 or EU PCSF00532, update 1.30); everything stays in its folder. README.txt explains. SHA-256 and the build attestations: see the files attached and 'gh attestation verify'."
           fi
           gh release create '${{ github.ref_name }}' dist/* --repo '${{ github.repository }}' --draft \
             --title 'ss-delta ${{ github.ref_name }}' "$@"

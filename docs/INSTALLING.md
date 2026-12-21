@@ -222,7 +222,7 @@ Vita's front touchscreen.
 
 ## macOS (Apple Silicon)
 
-1. Download `ss-delta-<version>-macos.tar.gz` and open it (Archive Utility
+1. Download `ss-delta-<version>-macos.zip` and open it (Archive Utility
    unpacks it).
 2. Double-click **Soul Sacrifice Delta.app** in the folder. macOS refuses it
    the first time, as it does anything downloaded that isn't signed by a

@@ -152,7 +152,7 @@ It unpacks to the game's folder, `ss-delta`, with one program to start:
 |---|---|---|
 | Windows 10/11, x64 | `ss-delta-<version>-windows.zip` | `ss-delta.exe` |
 | Linux x64, Steam Deck | `ss-delta-<version>-linux.tar.gz` | `ss-delta.x86_64` |
-| macOS 13.3+, Apple Silicon | `ss-delta-<version>-macos.tar.gz` | `Soul Sacrifice Delta.app` |
+| macOS 13.3+, Apple Silicon | `ss-delta-<version>-macos.zip` | `Soul Sacrifice Delta.app` |
 | Android 9+, arm64 | `ss-delta-<version>-android.apk` | **ss-delta** (install the APK) |
 
 The first start builds the game from your own dump of it (at update 1.30):
