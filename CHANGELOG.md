@@ -6,9 +6,11 @@ full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/r
 
 ## Unreleased
 
-* Added a Trophies tab to the in-game settings menu. Browse locked and
-  unlocked trophies, view requirements and unlock dates, and reveal hidden
-  trophies individually. [#85](https://github.com/vita-recomps/ss-delta/issues/85)
+* Added a **Trophies** tab to the in-game settings menu (F1 or hold Select).
+  Check your local player's progress by grade, browse trophy artwork and
+  requirements, and see when you earned each trophy. Use Left/Right to filter
+  by unlock status or press Cross to reveal a hidden trophy until you move
+  away. [#85](https://github.com/vita-recomps/ss-delta/issues/85)
 * The build no longer exhausts the memory of PCs that have little of it: the setup compiles with
   as many parallel jobs as the memory allows (about 2 GB per job) and says the number in the log,
   a compiler that stops without a message now names its exit code and suggests `--jobs 1` instead
