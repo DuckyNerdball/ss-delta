@@ -85,7 +85,13 @@ If `AGENTS.local.md` exists alongside this file (untracked, ignored by Git), rea
     - `third_party/vita3k` and `third_party/recomp` include
       `.github/workflows/sync-submodules.yml` to open/update rolling PRs
       (`sync/vita3k`, `sync/recomp`) on sibling repos when `SYNC_REPOS_TOKEN`
-      is configured.
+      is configured. Merge open sync PRs before releasing a sibling, and close
+      any redundant auto-opened sync PR on the active repo after pinning the
+      submodule directly on `main`.
+    - Prefix shared submodule commit subjects by layer (`game-frontend:`,
+      `Vulkan:`, `install:`, `setup:`, `tools:`) and game-specific commits by
+      game (`ss-delta:`, `utakata:`/`shinobido2:`, `re-nova:`) so
+      `fleet-audit.py` filters shared vs. game-specific changes accurately.
     - Label cross-project bugs/features `shared` across game repos so they
       appear together on the shared GitHub Project board.
 - **Building the fork:**
