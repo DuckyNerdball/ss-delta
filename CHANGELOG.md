@@ -4,6 +4,10 @@ The changes in each release of ss-delta. The downloads and each release's
 full notes are on the [releases page](https://github.com/vita-recomps/ss-delta/releases);
 [INSTALLING](docs/INSTALLING.md#updating) explains how to update.
 
+## Unreleased
+
+* Fixed 16:9 clipping on stage load-in mist/streaks, hit blood splatters, and full-screen combat/completion flashes in **Expanded gameplay** on ultrawide displays. [#55](https://github.com/vita-recomps/ss-delta/issues/55)
+
 ## 0.9.0 (2026-12-21)
 
 * Press **F4** or hold **L3 + R3** together for one second to open an
